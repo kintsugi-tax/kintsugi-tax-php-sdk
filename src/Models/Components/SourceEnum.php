@@ -71,6 +71,7 @@ enum SourceEnum: string
     case Shopware = 'SHOPWARE';
     case Zoho = 'ZOHO';
     case ZohoBooks = 'ZOHO_BOOKS';
+    case ZohoBilling = 'ZOHO_BILLING';
     case SageIntacct = 'SAGE-INTACCT';
     case Airwallex = 'AIRWALLEX';
     case Orb = 'ORB';

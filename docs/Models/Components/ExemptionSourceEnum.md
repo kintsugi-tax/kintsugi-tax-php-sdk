@@ -29,6 +29,7 @@ multi-state exemptions
 | `Hyperline`             | HYPERLINE               |
 | `Odoo`                  | ODOO                    |
 | `ZohoBooks`             | ZOHO_BOOKS              |
+| `ZohoBilling`           | ZOHO_BILLING            |
 | `Unleashed`             | UNLEASHED               |
 | `Manual`                | MANUAL                  |
 | `BulkUpload`            | BULK_UPLOAD             |
