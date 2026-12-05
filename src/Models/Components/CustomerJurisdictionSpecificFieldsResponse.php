@@ -68,15 +68,25 @@ class CustomerJurisdictionSpecificFieldsResponse
     public array $taxTypes;
 
     /**
+     * Registrations this jurisdiction has, as tax type and home rule city pairs. Only the statewide entries (locality null) can be imported today; a city entry cannot.
+     *
+     * @var array<\KintsugiTax\SDK\Models\Components\RegistrationObligationRead> $obligations
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('obligations')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\KintsugiTax\SDK\Models\Components\RegistrationObligationRead>')]
+    public array $obligations;
+
+    /**
      * @param  string  $countryCode
      * @param  string  $stateCode
      * @param  bool  $defaultForm
      * @param  array<string, mixed>  $jurisdictionFieldsJsonSchema
      * @param  array<string, mixed>  $metadata
      * @param  array<\KintsugiTax\SDK\Models\Components\TaxTypeEnum>  $taxTypes
+     * @param  array<\KintsugiTax\SDK\Models\Components\RegistrationObligationRead>  $obligations
      * @phpstan-pure
      */
-    public function __construct(string $countryCode, string $stateCode, bool $defaultForm, array $jurisdictionFieldsJsonSchema, array $metadata, array $taxTypes)
+    public function __construct(string $countryCode, string $stateCode, bool $defaultForm, array $jurisdictionFieldsJsonSchema, array $metadata, array $taxTypes, array $obligations)
     {
         $this->countryCode = $countryCode;
         $this->stateCode = $stateCode;
@@ -84,5 +94,6 @@ class CustomerJurisdictionSpecificFieldsResponse
         $this->jurisdictionFieldsJsonSchema = $jurisdictionFieldsJsonSchema;
         $this->metadata = $metadata;
         $this->taxTypes = $taxTypes;
+        $this->obligations = $obligations;
     }
 }

@@ -37,6 +37,7 @@ enum ExemptionSourceEnum: string
     case Hyperline = 'HYPERLINE';
     case Odoo = 'ODOO';
     case ZohoBooks = 'ZOHO_BOOKS';
+    case ZohoBilling = 'ZOHO_BILLING';
     case Unleashed = 'UNLEASHED';
     case Manual = 'MANUAL';
     case BulkUpload = 'BULK_UPLOAD';
