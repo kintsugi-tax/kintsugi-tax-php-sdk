@@ -71,6 +71,15 @@ class TransactionPublicRequest
     public TransactionTypeEnum $type;
 
     /**
+     *
+     * @var ?\KintsugiTax\SDK\Models\Components\TransactionDirectionEnum $direction
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('direction')]
+    #[\Speakeasy\Serializer\Annotation\Type('\KintsugiTax\SDK\Models\Components\TransactionDirectionEnum|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?TransactionDirectionEnum $direction = null;
+
+    /**
      * Total amount of the transaction.
      *
      * @var float|string|null $totalAmount
@@ -418,6 +427,7 @@ class TransactionPublicRequest
      * @param  array<\KintsugiTax\SDK\Models\Components\TransactionItemBuilder>  $transactionItems
      * @param  \KintsugiTax\SDK\Models\Components\CustomerBaseBase|\KintsugiTax\SDK\Models\Components\TransactionImportCustomer  $customer
      * @param  \KintsugiTax\SDK\Models\Components\TransactionTypeEnum  $type
+     * @param  ?\KintsugiTax\SDK\Models\Components\TransactionDirectionEnum  $direction
      * @param  float|string|null  $totalAmount
      * @param  float|string|null  $totalTaxAmountImported
      * @param  float|string|null  $taxRateImported
@@ -456,7 +466,7 @@ class TransactionPublicRequest
      * @param  ?string  $createdFrom
      * @phpstan-pure
      */
-    public function __construct(string $organizationId, string $externalId, \DateTime $date, array $addresses, array $transactionItems, CustomerBaseBase|TransactionImportCustomer $customer, TransactionTypeEnum $type, float|string|null $totalAmount = null, float|string|null $totalTaxAmountImported = null, float|string|null $taxRateImported = null, float|string|null $totalTaxAmountCalculated = null, float|string|null $taxRateCalculated = null, float|string|null $totalTaxLiabilityAmount = null, float|string|null $taxableAmount = null, ?CurrencyEnum $currency = null, ?SourceEnum $source = null, ?TransactionStatusEnum $status = null, ?ExemptionRequired $requiresExemption = null, ?LocalDate $shopDate = null, ?string $shopDateTz = null, ?string $description = null, ?TransactionRefundStatus $refundStatus = null, ?string $customerId = null, ?bool $marketplace = null, ?TransactionExemptStatusEnum $exempt = null, ?array $exemptions = null, ?string $relatedTo = null, ?string $secondaryExternalId = null, ?string $secondarySource = null, ?string $externalFriendlyId = null, ?TaxLiabilitySourceEnum $taxLiabilitySource = null, ?bool $isTaxInclusive = null, ?string $connectionId = null, ?string $filingId = null, ?string $city = null, ?string $county = null, ?string $state = null, ?CountryCodeEnum $country = null, ?string $postalCode = null, ?string $taxId = null, ?DocumentTypeEnum $documentType = null, ?string $createdFrom = null, ?bool $locked = false)
+    public function __construct(string $organizationId, string $externalId, \DateTime $date, array $addresses, array $transactionItems, CustomerBaseBase|TransactionImportCustomer $customer, TransactionTypeEnum $type, ?TransactionDirectionEnum $direction = null, float|string|null $totalAmount = null, float|string|null $totalTaxAmountImported = null, float|string|null $taxRateImported = null, float|string|null $totalTaxAmountCalculated = null, float|string|null $taxRateCalculated = null, float|string|null $totalTaxLiabilityAmount = null, float|string|null $taxableAmount = null, ?CurrencyEnum $currency = null, ?SourceEnum $source = null, ?TransactionStatusEnum $status = null, ?ExemptionRequired $requiresExemption = null, ?LocalDate $shopDate = null, ?string $shopDateTz = null, ?string $description = null, ?TransactionRefundStatus $refundStatus = null, ?string $customerId = null, ?bool $marketplace = null, ?TransactionExemptStatusEnum $exempt = null, ?array $exemptions = null, ?string $relatedTo = null, ?string $secondaryExternalId = null, ?string $secondarySource = null, ?string $externalFriendlyId = null, ?TaxLiabilitySourceEnum $taxLiabilitySource = null, ?bool $isTaxInclusive = null, ?string $connectionId = null, ?string $filingId = null, ?string $city = null, ?string $county = null, ?string $state = null, ?CountryCodeEnum $country = null, ?string $postalCode = null, ?string $taxId = null, ?DocumentTypeEnum $documentType = null, ?string $createdFrom = null, ?bool $locked = false)
     {
         $this->organizationId = $organizationId;
         $this->externalId = $externalId;
@@ -465,6 +475,7 @@ class TransactionPublicRequest
         $this->transactionItems = $transactionItems;
         $this->customer = $customer;
         $this->type = $type;
+        $this->direction = $direction;
         $this->totalAmount = $totalAmount;
         $this->totalTaxAmountImported = $totalTaxAmountImported;
         $this->taxRateImported = $taxRateImported;
