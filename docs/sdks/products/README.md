@@ -165,7 +165,7 @@ $response = $sdk->products->getProductCategoriesV1ProductsCategoriesGet(
     xOrganizationId: 'org_12345'
 );
 
-if ($response->productCategoryRead !== null) {
+if ($response->responseGetProductCategoriesV1ProductsCategoriesGet !== null) {
     // handle response
 }
 ```
