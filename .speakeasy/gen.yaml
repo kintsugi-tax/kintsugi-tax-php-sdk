@@ -16,6 +16,7 @@ generation:
     sharedNestedComponentsJan2026: false
     nameOverrideFeb2026: false
     openSingleValueEnumsOct2026: false
+    binaryContentMediaTypeDec2026: false
   auth:
     oAuth2ClientCredentialsEnabled: false
     oAuth2PasswordEnabled: false
@@ -31,7 +32,7 @@ generation:
     generateNewTests: true
     skipResponseBodyAssertions: false
 php:
-  version: 0.7.1
+  version: 0.8.0
   additionalDependencies:
     autoload: {}
     autoload-dev: {}
@@ -41,7 +42,12 @@ php:
   baseErrorName: SDKError
   clientServerStatusCodesAsErrors: true
   defaultErrorName: APIException
+  enableOpenEnums: false
+  fixFlags:
+    encodePathParams: false
+    preserveEmptyObjects: false
   flattenGlobalSecurity: true
+  forwardCompatibleEnumsByDefault: false
   imports:
     option: openapi
     paths:

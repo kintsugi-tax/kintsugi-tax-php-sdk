@@ -13,16 +13,16 @@ class BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPo
 {
     /**
      *
-     * @var string $file
+     * @var \KintsugiTax\SDK\Models\Components\BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile $file
      */
-    #[SpeakeasyMetadata('multipartForm:name=file')]
-    public string $file;
+    #[SpeakeasyMetadata('multipartForm:file=true,name=file')]
+    public BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile $file;
 
     /**
-     * @param  string  $file
+     * @param  \KintsugiTax\SDK\Models\Components\BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile  $file
      * @phpstan-pure
      */
-    public function __construct(string $file)
+    public function __construct(BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile $file)
     {
         $this->file = $file;
     }

@@ -2668,7 +2668,10 @@ $sdk = SDK\SDK::builder()
     ->build();
 
 $bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost = new Components\BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost(
-    file: '<value>',
+    file: new Components\BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
 );
 
 $response = $sdk->registrations->uploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost(
