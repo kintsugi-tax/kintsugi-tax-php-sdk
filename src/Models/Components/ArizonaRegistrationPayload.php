@@ -65,11 +65,12 @@ class ArizonaRegistrationPayload
      *
      * Registrations and filings may be SALES_AND_USE_TAX: one state account and
      * one return can cover both taxes, and each is stored as a single row.
-     * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, or
-     * SMALL_PARCEL_VAT. Sales tax, use tax, the retail delivery fee, and the
-     * Swiss small-parcel threshold are separate obligations with their own met
-     * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales
-     * tax registration covers it, and it has no account and no return of its own.
+     * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, SMALL_PARCEL_VAT,
+     * or LEASE_TAX. Each of these is a separate obligation. Each has its own met
+     * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales tax
+     * registration covers it, and it has no account and no return of its own.
+     * LEASE_TAX is a city tax on leased goods, such as the
+     * Chicago lease tax. It has its own account and return.
      *
      * @var ?\KintsugiTax\SDK\Models\Components\TaxTypeEnum $taxType
      */
@@ -302,7 +303,16 @@ class ArizonaRegistrationPayload
     public ?string $requestId = null;
 
     /**
-     * PIN for AZTaxes.gov. Encrypted into pin_encrypted on save.
+     * Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response.
+     *
+     * @var ?string $locality
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('locality')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $locality = null;
+
+    /**
+     * PIN for AZTaxes.gov.
      *
      * @var ?string $pinPlainText
      */
@@ -371,10 +381,11 @@ class ArizonaRegistrationPayload
      * @param  ?string  $passwordPlainText
      * @param  ?string  $passwordMetadataPlainText
      * @param  ?string  $requestId
+     * @param  ?string  $locality
      * @param  ?string  $pinPlainText
      * @phpstan-pure
      */
-    public function __construct(CountryCodeEnum $countryCode, string $stateCode, string $stateName, ArizonaFields $jurisdictionSpecificFields, float|string|null $amountFees = null, ?TaxTypeEnum $taxType = null, ?LocalDate $registrationDate = null, ?string $registrationEmail = null, ?\DateTime $registrationRequested = null, ?\DateTime $registrationCompleted = null, ?\DateTime $deregistrationRequested = null, ?\DateTime $deregistrationCompleted = null, ?bool $autoRegistered = null, ?RegistrationsRegimeEnum $registrationsRegime = null, ?ChangeRegimeStatusEnum $changeRegimeStatus = null, ?FilingFrequencyEnum $filingFrequency = null, ?int $periodEndMonth = null, ?string $username = null, ?string $comment = null, ?LocalDate $createFilingsFrom = null, ?bool $initialSync = null, ?bool $vda = null, ?bool $imported = null, ?string $salesTaxId = null, ?string $iorNumber = null, ?bool $sstImport = null, ?string $taxId = null, ?string $passwordPlainText = null, ?string $passwordMetadataPlainText = null, ?string $requestId = null, ?string $pinPlainText = null, ?bool $doNotFile = false, ?bool $isPreCollecting = false, ?string $registrationImportType = 'REGULAR')
+    public function __construct(CountryCodeEnum $countryCode, string $stateCode, string $stateName, ArizonaFields $jurisdictionSpecificFields, float|string|null $amountFees = null, ?TaxTypeEnum $taxType = null, ?LocalDate $registrationDate = null, ?string $registrationEmail = null, ?\DateTime $registrationRequested = null, ?\DateTime $registrationCompleted = null, ?\DateTime $deregistrationRequested = null, ?\DateTime $deregistrationCompleted = null, ?bool $autoRegistered = null, ?RegistrationsRegimeEnum $registrationsRegime = null, ?ChangeRegimeStatusEnum $changeRegimeStatus = null, ?FilingFrequencyEnum $filingFrequency = null, ?int $periodEndMonth = null, ?string $username = null, ?string $comment = null, ?LocalDate $createFilingsFrom = null, ?bool $initialSync = null, ?bool $vda = null, ?bool $imported = null, ?string $salesTaxId = null, ?string $iorNumber = null, ?bool $sstImport = null, ?string $taxId = null, ?string $passwordPlainText = null, ?string $passwordMetadataPlainText = null, ?string $requestId = null, ?string $locality = null, ?string $pinPlainText = null, ?bool $doNotFile = false, ?bool $isPreCollecting = false, ?string $registrationImportType = 'REGULAR')
     {
         $this->countryCode = $countryCode;
         $this->stateCode = $stateCode;
@@ -406,6 +417,7 @@ class ArizonaRegistrationPayload
         $this->passwordPlainText = $passwordPlainText;
         $this->passwordMetadataPlainText = $passwordMetadataPlainText;
         $this->requestId = $requestId;
+        $this->locality = $locality;
         $this->pinPlainText = $pinPlainText;
         $this->doNotFile = $doNotFile;
         $this->isPreCollecting = $isPreCollecting;
