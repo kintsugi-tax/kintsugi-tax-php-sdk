@@ -278,7 +278,10 @@ $sdk = SDK\SDK::builder()
     ->build();
 
 $bodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost = new Components\BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost(
-    file: file_get_contents('example.file');,
+    file: new Components\BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
 );
 
 $response = $sdk->exemptions->uploadCertificate(

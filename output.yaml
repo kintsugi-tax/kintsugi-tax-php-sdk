@@ -2,10 +2,10 @@ openapi: "3.1.0"
 info:
   title: "Kintsugi Customer API"
   version: "1.0.0"
-  x-spec-synced-at: "2026-11-24T00:01:50.341Z"
+  x-spec-synced-at: "2026-12-20T00:02:25.455Z"
   description: "Publicly documented Kintsugi Customer API endpoints. The source (openapi/_source/openapi-master.json) is the platform spec filtered to the documented customer surface (openapi/customer-endpoints.json); scripts/build-specs.mjs re-applies that filter here. Do not edit by hand."
   x-spec-source: "committed openapi-master.json"
-  x-spec-checked-at: "2026-11-24T00:01:50.341Z"
+  x-spec-checked-at: "2026-12-20T00:02:25.455Z"
 paths:
   /v1/address_validation/search:
     post:
@@ -1082,6 +1082,7 @@ paths:
                       - "start_date"
                     msg: "Invalid date format. Expected 'YYYY-MM-DD'."
                     input: "2023/01/01"
+                    ctx: {}
               schema:
                 $ref: "#/components/schemas/backend__src__exemptions__responses__ValidationErrorResponse"
         "500":
@@ -1188,6 +1189,7 @@ paths:
                       - "start_date"
                     msg: "Invalid date format. Expected 'YYYY-MM-DD'."
                     input: "2023/01/01"
+                    ctx: {}
               schema:
                 $ref: "#/components/schemas/backend__src__exemptions__responses__ValidationErrorResponse"
         "500":
@@ -1317,6 +1319,7 @@ paths:
                       - "header"
                       - "x-organization-id"
                     msg: "Field required"
+                    ctx: {}
               schema:
                 $ref: "#/components/schemas/backend__src__exemptions__responses__ValidationErrorResponse"
         "500":
@@ -1393,6 +1396,7 @@ paths:
                       - "header"
                       - "x-organization-id"
                     msg: "Field required"
+                    ctx: {}
               schema:
                 $ref: "#/components/schemas/backend__src__exemptions__responses__ValidationErrorResponse"
       x-speakeasy-group: exemptions.attachments
@@ -1461,6 +1465,7 @@ paths:
                       - "body"
                       - "file"
                     msg: "Field required"
+                    ctx: {}
               schema:
                 $ref: "#/components/schemas/backend__src__exemptions__responses__ValidationErrorResponse"
         "500":
@@ -2885,6 +2890,8 @@ paths:
               example:
                 items:
                   - external_id: "prod_001"
+                    sku:
+                      - "SKU-1001"
                     code: "CODE_1001"
                     name: "Sample Product A"
                     description: "This is a sample product description."
@@ -2897,13 +2904,17 @@ paths:
                     classification_failed: true
                     id: "prod_abc123"
                   - external_id: "prod_002"
+                    sku:
+                      - "SKU-1002"
                     code: "CODE_1002"
                     name: "Sample Product B"
+                    description: "Sample service description."
                     status: "APPROVED"
                     product_category: "Services"
                     product_subcategory: "Professional Training and Seminar Services"
                     tax_exempt: false
                     source: "STRIPE"
+                    connection_id: "conn_67890"
                     classification_failed: false
                     id: "prod_def456"
                 total: 2
@@ -2937,6 +2948,7 @@ paths:
                       - "header"
                       - "x-organization-id"
                     msg: "Field required"
+                    ctx: {}
               schema:
                 $ref: "#/components/schemas/backend__src__products__schemas__responses__ValidationErrorResponse"
         "500":
@@ -2990,6 +3002,8 @@ paths:
               example:
                 id: "prod_xR9t8P1wMK6aQ"
                 external_id: "prod_123"
+                sku:
+                  - "SKU-1234"
                 code: "CODE_1234"
                 name: "Test Product"
                 description: "This is a test product description."
@@ -2998,6 +3012,7 @@ paths:
                 product_subcategory: "General Clothing"
                 tax_exempt: false
                 source: "SHOPIFY"
+                connection_id: "conn_12345"
                 classification_failed: false
               schema:
                 $ref: "#/components/schemas/ProductRead"
@@ -3010,6 +3025,8 @@ paths:
               example:
                 id: "prod_xR9t8P1wMK6aQ"
                 external_id: "prod_123"
+                sku:
+                  - "SKU-1234"
                 code: "CODE_1234"
                 name: "Test Product"
                 description: "This is a test product description."
@@ -3018,6 +3035,7 @@ paths:
                 product_subcategory: "General Clothing"
                 tax_exempt: false
                 source: "SHOPIFY"
+                connection_id: "conn_12345"
                 classification_failed: false
         "401":
           description: "Unauthenticated request."
@@ -3046,6 +3064,7 @@ paths:
                       product_subcategory: "General Clothing"
                       tax_exempt: false
                       source: "BIGCOMMERCE"
+                    ctx: {}
               schema:
                 $ref: "#/components/schemas/backend__src__products__schemas__responses__ValidationErrorResponse"
         "500":
@@ -3087,7 +3106,6 @@ paths:
                 items:
                   $ref: "#/components/schemas/ProductCategoryRead"
                 title: "Response Get Product Categories V1 Products Categories Get"
-                $ref: "#/components/schemas/ProductCategoryRead"
               example:
                 - name: "Physical"
                   subcategories:
@@ -3134,6 +3152,7 @@ paths:
                       - "header"
                       - "x-organization-id"
                     msg: "Field required"
+                    ctx: {}
               schema:
                 $ref: "#/components/schemas/backend__src__products__schemas__responses__ValidationErrorResponse"
         "500":
@@ -3183,6 +3202,8 @@ paths:
               example:
                 id: "prod_xR9t8P1wMK6aQ"
                 external_id: "prod_123"
+                sku:
+                  - "SKU-1234"
                 code: "CODE_1234"
                 name: "Test Product"
                 description: "This is a test product description."
@@ -3191,6 +3212,7 @@ paths:
                 product_subcategory: "General Clothing"
                 tax_exempt: false
                 source: "SHOPIFY"
+                connection_id: "conn_12345"
                 classification_failed: false
         "401":
           description: "Unauthenticated request."
@@ -3217,6 +3239,7 @@ paths:
                       - "header"
                       - "x-organization-id"
                     msg: "Field required"
+                    ctx: {}
               schema:
                 $ref: "#/components/schemas/backend__src__products__schemas__responses__ValidationErrorResponse"
         "500":
@@ -3284,6 +3307,8 @@ paths:
               example:
                 id: "prod_xR9t8P1wMK6aQ"
                 external_id: "prod_123"
+                sku:
+                  - "SKU-1234"
                 code: "CODE_1234"
                 name: "Test Product"
                 description: "This is a test product description."
@@ -3292,6 +3317,7 @@ paths:
                 product_subcategory: "General Clothing"
                 tax_exempt: false
                 source: "SHOPIFY"
+                connection_id: "conn_12345"
                 classification_failed: false
         "401":
           description: "Unauthenticated request."
@@ -3318,6 +3344,7 @@ paths:
                       - "header"
                       - "x-organization-id"
                     msg: "Field required"
+                    ctx: {}
               schema:
                 $ref: "#/components/schemas/backend__src__products__schemas__responses__ValidationErrorResponse"
         "500":
@@ -5578,10 +5605,10 @@ paths:
                     connection_id: "conn_ABC123XYZ"
                     filing_id: "file_1234567"
                     destination_currency: "USD"
-                    converted_total_amount: 1000
-                    converted_total_tax_amount_imported: 1200
-                    converted_total_tax_amount_calculated: 1200
-                    conversion_rate: 1
+                    converted_total_amount: "250.00"
+                    converted_total_tax_amount_imported: "15.00"
+                    converted_total_tax_amount_calculated: "15.00"
+                    conversion_rate: "1.00"
                     city: "Los Angeles"
                     county: "Los Angeles County"
                     state: "CA"
@@ -5793,110 +5820,106 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/TransactionRead"
-                type: "array"
-                items:
-                  $ref: "#/components/schemas/TransactionRead"
-                title: "Response 202 Create Transaction V1 Transactions Post"
               example:
-                - organization_id: "orgn_YOURORGID"
-                  external_id: "YourUniqueOrder123"
-                  date: "2024-01-15T14:30:00"
-                  status: "COMMITTED"
-                  description: "Order with one taxable book and one exempt service"
-                  processing_status: "QUEUED"
-                  total_amount: "200.00"
-                  customer_id: "cust_afXm2qPEycF83"
-                  marketplace: false
-                  exempt: "FULLY_EXEMPT"
-                  exemptions:
-                    - updated_at: "2025-05-22T14:48:46.056060"
-                      start_date: "2025-01-23"
-                      transaction_id: "tran_nc5Q4hLi97NRD"
-                      reseller: true
-                      status: "ACTIVE"
-                      created_at: "2025-05-22T14:48:46.193109"
-                      exemption_type: "transaction"
-                      customer_id: "cust_afXm2qPEycF83"
-                      id: "exmp_xfLpDHxxX4Cxv"
-                      organization_id: "orgn_UT7zEcgwt4Fhk"
-                  total_tax_amount_imported: "6.00"
-                  tax_rate_imported: "0.030000000"
-                  total_tax_amount_calculated: "0.00"
-                  tax_rate_calculated: "0E-9"
-                  total_tax_liability_amount: "6.00"
-                  tax_liability_source: "COLLECTED"
-                  taxable_amount: "200.00"
-                  currency: "USD"
-                  locked: false
-                  source: "API"
-                  address_status: "UNVERIFIED"
-                  id: "tran_g9WJFTdFjLzDv"
-                  addresses:
-                    - street_1: "123 Main St"
-                      city: "San Francisco"
-                      state: "CA"
-                      postal_code: "94107"
-                      country: "US"
-                      type: "SHIP_TO"
-                      status: "UNVERIFIED"
-                      id: "addr_tWqfSwDZK7aSt"
-                      transaction_id: "tran_g9WJFTdFjLzDv"
-                  transaction_items:
-                    - external_id: "LI_BOOK_TAXABLE_001"
-                      organization_id: "orgn_YOURORGID"
-                      date: "2025-01-24T11:00:00"
-                      external_product_id: "PROD_BOOK_SCIFI_HC"
-                      product: "Sci-Fi Hardcover Novel"
-                      product_id: "prod_AKczKRGnAe3d3"
-                      quantity: "1"
-                      amount: "100.00"
-                      tax_amount_imported: "6.00"
-                      tax_rate_imported: "0.060000000"
-                      tax_amount_calculated: "0.00"
-                      tax_rate_calculated: "0E-9"
-                      taxable_amount: "100.00"
-                      exempt: false
-                      id: "txim_c63o27oiEhLuA"
-                      tax_items:
-                        - rule_id: "0000"
-                          rate: "0.060000000"
-                          amount: "6.00"
-                          name: "PA State Sales Tax"
-                          type: "IMPORTED"
-                          jurisdiction_type: "STATE"
-                          jurisdiction_name: "PA"
-                      total_discount: "0.00"
-                      subtotal: "100.00"
-                    - external_id: "LI_SERVICE_EXEMPT_002"
-                      organization_id: "orgn_YOURORGID"
-                      date: "2025-01-24T11:00:00"
-                      external_product_id: "PROD_DIGITAL_SERVICE_EX"
-                      product: "Digital Marketing Service (Non-Taxable in PA)"
-                      product_id: "prod_zz2RshS8uweRe"
-                      quantity: "1"
-                      amount: "100.00"
-                      tax_amount_imported: "0.00"
-                      tax_rate_imported: "0E-9"
-                      tax_amount_calculated: "0.00"
-                      tax_rate_calculated: "0E-9"
-                      taxable_amount: "100.00"
-                      tax_exemption: "PRODUCT"
-                      exempt: false
-                      id: "txim_eqwAKmiDpgf2m"
-                      tax_items: []
-                      total_discount: "0.00"
-                      subtotal: "100.00"
-                  customer:
-                    name: "John Doe"
-                    external_id: "Cust456"
+                organization_id: "orgn_YOURORGID"
+                external_id: "YourUniqueOrder123"
+                date: "2024-01-15T14:30:00"
+                status: "COMMITTED"
+                description: "Order with one taxable book and one exempt service"
+                processing_status: "QUEUED"
+                total_amount: "200.00"
+                customer_id: "cust_afXm2qPEycF83"
+                marketplace: false
+                exempt: "FULLY_EXEMPT"
+                exemptions:
+                  - updated_at: "2025-05-22T14:48:46.056060"
+                    start_date: "2025-01-23"
+                    transaction_id: "tran_nc5Q4hLi97NRD"
+                    reseller: true
                     status: "ACTIVE"
-                    email: "buyer@example.com"
-                    address_status: "UNVERIFIED"
-                    id: "cust_afXm2qPEycF83"
+                    created_at: "2025-05-22T14:48:46.193109"
+                    exemption_type: "transaction"
+                    customer_id: "cust_afXm2qPEycF83"
+                    id: "exmp_xfLpDHxxX4Cxv"
+                    organization_id: "orgn_UT7zEcgwt4Fhk"
+                total_tax_amount_imported: "6.00"
+                tax_rate_imported: "0.030000000"
+                total_tax_amount_calculated: "0.00"
+                tax_rate_calculated: "0E-9"
+                total_tax_liability_amount: "6.00"
+                tax_liability_source: "COLLECTED"
+                taxable_amount: "200.00"
+                currency: "USD"
+                locked: false
+                source: "API"
+                address_status: "UNVERIFIED"
+                id: "tran_g9WJFTdFjLzDv"
+                addresses:
+                  - street_1: "123 Main St"
+                    city: "San Francisco"
+                    state: "CA"
+                    postal_code: "94107"
+                    country: "US"
+                    type: "SHIP_TO"
+                    status: "UNVERIFIED"
+                    id: "addr_tWqfSwDZK7aSt"
+                    transaction_id: "tran_g9WJFTdFjLzDv"
+                transaction_items:
+                  - external_id: "LI_BOOK_TAXABLE_001"
                     organization_id: "orgn_YOURORGID"
-                  type: "SALE"
-                  total_discount: "0.00"
-                  subtotal: "200.00"
+                    date: "2025-01-24T11:00:00"
+                    external_product_id: "PROD_BOOK_SCIFI_HC"
+                    product: "Sci-Fi Hardcover Novel"
+                    product_id: "prod_AKczKRGnAe3d3"
+                    quantity: "1"
+                    amount: "100.00"
+                    tax_amount_imported: "6.00"
+                    tax_rate_imported: "0.060000000"
+                    tax_amount_calculated: "0.00"
+                    tax_rate_calculated: "0E-9"
+                    taxable_amount: "100.00"
+                    exempt: false
+                    id: "txim_c63o27oiEhLuA"
+                    tax_items:
+                      - rule_id: "0000"
+                        rate: "0.060000000"
+                        amount: "6.00"
+                        name: "PA State Sales Tax"
+                        type: "IMPORTED"
+                        jurisdiction_type: "STATE"
+                        jurisdiction_name: "PA"
+                    total_discount: "0.00"
+                    subtotal: "100.00"
+                  - external_id: "LI_SERVICE_EXEMPT_002"
+                    organization_id: "orgn_YOURORGID"
+                    date: "2025-01-24T11:00:00"
+                    external_product_id: "PROD_DIGITAL_SERVICE_EX"
+                    product: "Digital Marketing Service (Non-Taxable in PA)"
+                    product_id: "prod_zz2RshS8uweRe"
+                    quantity: "1"
+                    amount: "100.00"
+                    tax_amount_imported: "0.00"
+                    tax_rate_imported: "0E-9"
+                    tax_amount_calculated: "0.00"
+                    tax_rate_calculated: "0E-9"
+                    taxable_amount: "100.00"
+                    tax_exemption: "PRODUCT"
+                    exempt: false
+                    id: "txim_eqwAKmiDpgf2m"
+                    tax_items: []
+                    total_discount: "0.00"
+                    subtotal: "100.00"
+                customer:
+                  name: "John Doe"
+                  external_id: "Cust456"
+                  status: "ACTIVE"
+                  email: "buyer@example.com"
+                  address_status: "UNVERIFIED"
+                  id: "cust_afXm2qPEycF83"
+                  organization_id: "orgn_YOURORGID"
+                type: "SALE"
+                total_discount: "0.00"
+                subtotal: "200.00"
         "400":
           description: "Bad Request - Invalid input or business rule violation"
           content:
@@ -6257,7 +6280,6 @@ paths:
                 title: "Response 200 Get Transactions By Filing Id V1 Transactions Filings  Filing Id  Get"
               example:
                 - updated_at: "2025-05-20T15:30:45.123456"
-                  refund_status: "NOT_REFUNDED"
                   total_amount: "250.00"
                   converted_total_amount: "250.00"
                   city: "Vancouver"
@@ -6295,6 +6317,38 @@ paths:
                   external_friendly_id: "ORDER456"
                   destination_currency: "CAD"
                   source: "SHOPIFY"
+                  addresses:
+                    - street_1: "123 Example St"
+                      city: "Vancouver"
+                      county: "Metro Vancouver"
+                      state: "BC"
+                      postal_code: "V6B 1A1"
+                      country: "CA"
+                      full_address: "123 Example St, Vancouver, BC V6B 1A1, CA"
+                      type: "SHIP_TO"
+                      status: "VERIFIED"
+                      id: "addr_ExampleAddr001"
+                      transaction_id: "tran_ABC123XYZ789"
+                  transaction_items:
+                    - external_id: "ITEM-001"
+                      organization_id: "orgn_ExampleOrg456"
+                      date: "2025-05-18T12:00:00"
+                      description: "Blue T-Shirt"
+                      external_product_id: "P001"
+                      product: "Blue T-Shirt"
+                      product_id: "prod_ExampleProd001"
+                      quantity: "1"
+                      amount: "250.00"
+                      tax_amount_imported: "15.00"
+                      tax_rate_imported: "0.0600"
+                      tax_amount_calculated: "15.00"
+                      tax_rate_calculated: "0.0600"
+                      taxable_amount: "235.00"
+                      exempt: false
+                      id: "txim_ExampleItem001"
+                      tax_items: []
+                      total_discount: "0.00"
+                      subtotal: "250.00"
         "401":
           description: "Unauthenticated request."
           content:
@@ -7912,7 +7966,7 @@ components:
           type: "string"
           pattern: "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,18}|(?=[\\d.]{1,21}0*$)\\d{0,18}\\.\\d{0,2}0*$)"
           title: "Total Recoverable Input Vat"
-          description: "Recoverable input VAT across this transaction's lines, in the transaction's currency. 0.00 for sales and outside the EU and UK."
+          description: "Recoverable input VAT or Canada ITC/ITR across this transaction's lines, in the transaction's currency. 0.00 for sales and outside EU/UK Input VAT and Canada reclaim countries."
           default: "0.00"
         converted_total_recoverable_input_vat:
           anyOf:
@@ -7920,14 +7974,14 @@ components:
               pattern: "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,18}|(?=[\\d.]{1,21}0*$)\\d{0,18}\\.\\d{0,2}0*$)"
             - type: "null"
           title: "Converted Total Recoverable Input Vat"
-          description: "Recoverable input VAT across this transaction's lines in the destination currency. Null when the transaction is unconverted."
+          description: "Recoverable input VAT or Canada ITC/ITR across this transaction's lines in the destination currency. Null when the transaction is unconverted, or when every Canada line has no IMPORTED GST/HST/QST item with a converted amount."
         input_vat_recovery_rate:
           anyOf:
             - type: "string"
               pattern: "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,18}|(?=[\\d.]{1,21}0*$)\\d{0,18}\\.\\d{0,2}0*$)"
             - type: "null"
           title: "Input Vat Recovery Rate"
-          description: "Pro-rata coefficient 0-100 used to scale recoverable input VAT on this purchase. Null for sales and outside the EU and UK. 100 when the organization has no partial exemption rate for the tax-point year."
+          description: "Pro-rata coefficient 0-100 used to scale recoverable input VAT or Canada ITC/ITR on this purchase. Null for sales and outside EU/UK Input VAT and Canada reclaim countries. 100 when the organization has no partial exemption rate for the tax-point year."
         customer:
           anyOf:
             - $ref: "#/components/schemas/CustomerRead"
@@ -8680,6 +8734,7 @@ components:
       properties:
         file:
           type: "string"
+          format: "binary"
           contentMediaType: "application/octet-stream"
           title: "File"
           description: "The file to be uploaded. Supported format: PDF. Max size: 10 MB."
@@ -8928,7 +8983,6 @@ components:
         approved_at:
           anyOf:
             - type: "string"
-              format: "date-time"
             - type: "null"
           title: "Approved At"
           description: "Timestamp when the filing was approved."
@@ -9029,6 +9083,29 @@ components:
             - type: "null"
           title: "Input Vat Recovery Rate Applied"
           description: "Rate actually used on this filing's reclaim. Null when this filing is not EU/UK VAT."
+        excluded_purchase_tax_estimate:
+          type: "string"
+          pattern: "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,18}|(?=[\\d.]{1,21}0*$)\\d{0,18}\\.\\d{0,2}0*$)"
+          title: "Excluded Purchase Tax Estimate"
+          description: "Estimated purchase tax this return leaves out because the org does not have Use Tax or Input VAT/GST. 0.00 when nothing is left out."
+          default: "0.00"
+        purchase_count:
+          type: "integer"
+          title: "Purchase Count"
+          description: "Number of purchases a sales and use tax return covers."
+          default: 0
+        amount_purchases:
+          type: "string"
+          pattern: "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,18}|(?=[\\d.]{1,21}0*$)\\d{0,18}\\.\\d{0,2}0*$)"
+          title: "Amount Purchases"
+          description: "Gross purchases a sales and use tax return covers."
+          default: "0.00"
+        total_taxable_purchases:
+          type: "string"
+          pattern: "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,18}|(?=[\\d.]{1,21}0*$)\\d{0,18}\\.\\d{0,2}0*$)"
+          title: "Total Taxable Purchases"
+          description: "Taxable purchases a sales and use tax return covers."
+          default: "0.00"
         amount_sales:
           type: "string"
           pattern: "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,18}|(?=[\\d.]{1,21}0*$)\\d{0,18}\\.\\d{0,2}0*$)"
@@ -9329,7 +9406,6 @@ components:
         approved_at:
           anyOf:
             - type: "string"
-              format: "date-time"
             - type: "null"
           title: "Approved At"
           description: "Timestamp when the filing was approved."
@@ -9430,6 +9506,29 @@ components:
             - type: "null"
           title: "Input Vat Recovery Rate Applied"
           description: "Rate actually used on this filing's reclaim. Null when this filing is not EU/UK VAT."
+        excluded_purchase_tax_estimate:
+          type: "string"
+          pattern: "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,18}|(?=[\\d.]{1,21}0*$)\\d{0,18}\\.\\d{0,2}0*$)"
+          title: "Excluded Purchase Tax Estimate"
+          description: "Estimated purchase tax this return leaves out because the org does not have Use Tax or Input VAT/GST. 0.00 when nothing is left out."
+          default: "0.00"
+        purchase_count:
+          type: "integer"
+          title: "Purchase Count"
+          description: "Number of purchases a sales and use tax return covers."
+          default: 0
+        amount_purchases:
+          type: "string"
+          pattern: "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,18}|(?=[\\d.]{1,21}0*$)\\d{0,18}\\.\\d{0,2}0*$)"
+          title: "Amount Purchases"
+          description: "Gross purchases a sales and use tax return covers."
+          default: "0.00"
+        total_taxable_purchases:
+          type: "string"
+          pattern: "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,18}|(?=[\\d.]{1,21}0*$)\\d{0,18}\\.\\d{0,2}0*$)"
+          title: "Total Taxable Purchases"
+          description: "Taxable purchases a sales and use tax return covers."
+          default: "0.00"
         amount_sales:
           type: "string"
           pattern: "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,18}|(?=[\\d.]{1,21}0*$)\\d{0,18}\\.\\d{0,2}0*$)"
@@ -9886,6 +9985,11 @@ components:
         use_tax_registration_path:
           $ref: "#/components/schemas/UseTaxRegistrationPath"
           default: "NONE"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
         threshold_sales:
           type: "integer"
           title: "Threshold Sales"
@@ -10754,6 +10858,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -10958,12 +11070,20 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
         pin_plain_text:
           anyOf:
             - type: "string"
             - type: "null"
           title: "Pin Plain Text"
-          description: "PIN for AZTaxes.gov. Encrypted into pin_encrypted on save."
+          description: "PIN for AZTaxes.gov."
       type: "object"
       required:
         - "country_code"
@@ -11168,6 +11288,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -11372,6 +11500,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -11576,6 +11712,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -11780,6 +11924,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -11984,6 +12136,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -12188,6 +12348,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -12392,6 +12560,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -12596,6 +12772,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -12800,6 +12984,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -13004,6 +13196,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -13208,6 +13408,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -13412,6 +13620,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -13616,6 +13832,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -13820,6 +14044,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -14024,6 +14256,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -14228,6 +14468,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -14432,6 +14680,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -14636,12 +14892,20 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
         pin_plain_text:
           anyOf:
             - type: "string"
             - type: "null"
           title: "Pin Plain Text"
-          description: "6-digit Sales Tax PIN from the Utah sales tax license or mailed separately. Encrypted into pin_encrypted on save."
+          description: "6-digit Sales Tax PIN from the Utah sales tax license or mailed separately."
       type: "object"
       required:
         - "country_code"
@@ -14846,6 +15110,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -15050,6 +15322,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -15254,6 +15534,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -15458,6 +15746,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -15662,6 +15958,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -15866,6 +16170,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -16070,6 +16382,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -16278,6 +16598,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -16556,6 +16884,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -16760,6 +17096,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -16964,12 +17308,20 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
         pin_plain_text:
           anyOf:
             - type: "string"
             - type: "null"
           title: "Pin Plain Text"
-          description: "Five-digit Nebraska PIN shown with the User ID on Form 10. Encrypted into pin_encrypted on save."
+          description: "Five-digit Nebraska PIN shown with the User ID on Form 10."
       type: "object"
       required:
         - "country_code"
@@ -17174,6 +17526,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -17378,6 +17738,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -17582,6 +17950,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -17786,6 +18162,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -17990,6 +18374,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -18194,6 +18586,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -18398,6 +18798,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -18602,6 +19010,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -18806,6 +19222,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -19010,6 +19434,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -19214,6 +19646,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -19418,6 +19858,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -19622,6 +20070,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -19826,6 +20282,14 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
       type: "object"
       required:
         - "country_code"
@@ -20030,12 +20494,20 @@ components:
           $ref: "#/components/schemas/TaxTypeEnum"
           description: "Tax obligation this registration covers."
           default: "SALES_TAX"
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."
+          examples:
+            - "DELTA"
         pin_plain_text:
           anyOf:
             - type: "string"
             - type: "null"
           title: "Pin Plain Text"
-          description: "Optional PIN for WYPath. Encrypted into pin_encrypted on save."
+          description: "Optional PIN for WYPath."
       type: "object"
       required:
         - "country_code"
@@ -20381,6 +20853,12 @@ components:
           type: "array"
           title: "Tax Types"
           description: "Tax types that can be imported for this jurisdiction."
+        obligations:
+          items:
+            $ref: "#/components/schemas/RegistrationObligationRead"
+          type: "array"
+          title: "Obligations"
+          description: "Registrations this jurisdiction has, as tax type and home rule city pairs. Send a city entry's `locality` in the import body to import that city's own registration."
       type: "object"
       required:
         - "country_code"
@@ -20389,6 +20867,7 @@ components:
         - "jurisdiction_fields_json_schema"
         - "metadata"
         - "tax_types"
+        - "obligations"
       title: "CustomerJurisdictionSpecificFieldsResponse"
       description: "Customer import fields, including the tax types that jurisdiction allows.\n\nThe partner and public jurisdiction-fields routes stay on the base response.\nAllowed tax types depend on the organization, and those contracts do not."
     RegistrationJurisdictionOptionRead:
@@ -20566,6 +21045,7 @@ components:
       properties:
         file:
           type: "string"
+          format: "binary"
           contentMediaType: "application/octet-stream"
           title: "File"
       type: "object"
@@ -20632,7 +21112,7 @@ components:
           type: "string"
           format: "date"
           title: "Closure Date"
-          description: "Effective date the permit closes with the jurisdiction (YYYY-MM-DD). Past and future dates are accepted."
+          description: "Effective date the permit closes with the jurisdiction (YYYY-MM-DD). Past and future dates are accepted, but not a date before the registration date."
         reason:
           $ref: "#/components/schemas/DeregistrationReasonEnum"
           description: "Why the permit is closing: full business closure, or closing nexus in this one state."
@@ -20687,6 +21167,10 @@ components:
       title: "OssRegistrationCountryRead"
     TransactionEstimatePublicRequest:
       properties:
+        direction:
+          $ref: "#/components/schemas/TransactionDirectionEnum"
+          description: "Whether the organization is the seller (`SALE`) or the buyer (`PURCHASE`). Defaults to `SALE` when omitted."
+          default: "SALE"
         date:
           type: "string"
           format: "date-time"
@@ -20983,6 +21467,10 @@ components:
       title: "ValidationErrorResponse"
     TransactionPublicRequest:
       properties:
+        direction:
+          $ref: "#/components/schemas/TransactionDirectionEnum"
+          description: "Whether the organization is the seller (`SALE`) or the buyer (`PURCHASE`). Defaults to `SALE` when omitted."
+          default: "SALE"
         requires_exemption:
           anyOf:
             - $ref: "#/components/schemas/ExemptionRequired"
@@ -21867,6 +22355,7 @@ components:
         - "SHOPWARE"
         - "ZOHO"
         - "ZOHO_BOOKS"
+        - "ZOHO_BILLING"
         - "SAGE-INTACCT"
         - "AIRWALLEX"
         - "ORB"
@@ -22612,7 +23101,7 @@ components:
           type: "string"
           pattern: "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,18}|(?=[\\d.]{1,21}0*$)\\d{0,18}\\.\\d{0,2}0*$)"
           title: "Recoverable Input Vat"
-          description: "VAT recoverable on this line in the transaction's currency, after the line's recoverability percentage and the organization's pro-rata recovery rate. 0.00 for sales and outside the EU and UK."
+          description: "VAT or Canada ITC/ITR recoverable on this line in the transaction's currency, after the line's recoverability percentage and the organization's pro-rata recovery rate. 0.00 for sales and outside EU/UK Input VAT and Canada reclaim countries."
           default: "0.00"
         converted_recoverable_input_vat:
           anyOf:
@@ -22620,7 +23109,7 @@ components:
               pattern: "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,18}|(?=[\\d.]{1,21}0*$)\\d{0,18}\\.\\d{0,2}0*$)"
             - type: "null"
           title: "Converted Recoverable Input Vat"
-          description: "Recoverable VAT on this line in the destination currency. Null when the line has no converted amount."
+          description: "Recoverable VAT or Canada ITC/ITR on this line in the destination currency. Null when the line has no converted amount, or when a Canada line has no IMPORTED GST/HST/QST item with a converted amount."
       type: "object"
       required:
         - "organization_id"
@@ -23016,19 +23505,17 @@ components:
           description: "Error message"
         input:
           title: "Input"
-          description: "Invalid input value"
+          description: "Invalid input value. Always sent, and null when the error has no input."
         ctx:
           additionalProperties: true
           type: "object"
           title: "Ctx"
-          description: "Additional context"
+          description: "Additional context. An empty object when the error has no context."
       type: "object"
       required:
         - "type"
         - "loc"
         - "msg"
-        - "input"
-        - "ctx"
       title: "ValidationErrorItem"
     ExemptionType:
       type: "string"
@@ -23152,8 +23639,9 @@ components:
         - "SALES_AND_USE_TAX"
         - "RETAIL_DELIVERY_FEE"
         - "SMALL_PARCEL_VAT"
+        - "LEASE_TAX"
       title: "TaxTypeEnum"
-      description: "Tax obligation on a nexus, registration, or filing row.\n\nRegistrations and filings may be SALES_AND_USE_TAX: one state account and\none return can cover both taxes, and each is stored as a single row.\nNexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, or\nSMALL_PARCEL_VAT. Sales tax, use tax, the retail delivery fee, and the\nSwiss small-parcel threshold are separate obligations with their own met\ndates and period models. SMALL_PARCEL_VAT is a threshold only. A sales\ntax registration covers it, and it has no account and no return of its own."
+      description: "Tax obligation on a nexus, registration, or filing row.\n\nRegistrations and filings may be SALES_AND_USE_TAX: one state account and\none return can cover both taxes, and each is stored as a single row.\nNexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, SMALL_PARCEL_VAT,\nor LEASE_TAX. Each of these is a separate obligation. Each has its own met\ndates and period models. SMALL_PARCEL_VAT is a threshold only. A sales tax\nregistration covers it, and it has no account and no return of its own.\nLEASE_TAX is a city tax on leased goods, such as the\nChicago lease tax. It has its own account and return."
     FeeTypeEnum:
       type: "string"
       enum:
@@ -23410,19 +23898,17 @@ components:
           description: "Error message"
         input:
           title: "Input"
-          description: "Invalid input value"
+          description: "Invalid input value. Always sent, and null when the error has no input."
         ctx:
           additionalProperties: true
           type: "object"
           title: "Ctx"
-          description: "Additional context"
+          description: "Additional context. An empty object when the error has no context."
       type: "object"
       required:
         - "type"
         - "loc"
         - "msg"
-        - "input"
-        - "ctx"
       title: "ValidationErrorItem"
     ProductStatusEnum:
       type: "string"
@@ -25394,6 +25880,23 @@ components:
         - "EU_OSS"
         - "OTHER"
       title: "RegistrationTypeEnum"
+    RegistrationObligationRead:
+      properties:
+        tax_type:
+          $ref: "#/components/schemas/TaxTypeEnum"
+          description: "Tax type of the registration."
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA. Null for a statewide registration."
+      type: "object"
+      required:
+        - "tax_type"
+        - "locality"
+      title: "RegistrationObligationRead"
+      description: "A registration that can be created: a tax type and, for a city, its code."
     AttachmentLocationType:
       type: "string"
       enum:
@@ -26506,7 +27009,10 @@ components:
         - "HYPERLINE"
         - "ODOO"
         - "ZOHO_BOOKS"
+        - "ZOHO_BILLING"
         - "UNLEASHED"
+        - "FULFIL"
+        - "RILLET"
         - "MANUAL"
         - "BULK_UPLOAD"
         - "EMAIL"

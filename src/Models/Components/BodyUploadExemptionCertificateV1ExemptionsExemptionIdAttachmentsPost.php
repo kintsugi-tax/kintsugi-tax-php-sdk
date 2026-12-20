@@ -14,16 +14,16 @@ class BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost
     /**
      * The file to be uploaded. Supported format: PDF. Max size: 10 MB.
      *
-     * @var string $file
+     * @var \KintsugiTax\SDK\Models\Components\BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile $file
      */
-    #[SpeakeasyMetadata('multipartForm:name=file')]
-    public string $file;
+    #[SpeakeasyMetadata('multipartForm:file=true,name=file')]
+    public BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile $file;
 
     /**
-     * @param  string  $file
+     * @param  \KintsugiTax\SDK\Models\Components\BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile  $file
      * @phpstan-pure
      */
-    public function __construct(string $file)
+    public function __construct(BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile $file)
     {
         $this->file = $file;
     }

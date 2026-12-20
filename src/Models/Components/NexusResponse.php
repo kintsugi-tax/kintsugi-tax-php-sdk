@@ -180,11 +180,12 @@ class NexusResponse
      *
      * Registrations and filings may be SALES_AND_USE_TAX: one state account and
      * one return can cover both taxes, and each is stored as a single row.
-     * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, or
-     * SMALL_PARCEL_VAT. Sales tax, use tax, the retail delivery fee, and the
-     * Swiss small-parcel threshold are separate obligations with their own met
-     * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales
-     * tax registration covers it, and it has no account and no return of its own.
+     * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, SMALL_PARCEL_VAT,
+     * or LEASE_TAX. Each of these is a separate obligation. Each has its own met
+     * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales tax
+     * registration covers it, and it has no account and no return of its own.
+     * LEASE_TAX is a city tax on leased goods, such as the
+     * Chicago lease tax. It has its own account and return.
      *
      * @var ?\KintsugiTax\SDK\Models\Components\TaxTypeEnum $taxType
      */
@@ -448,6 +449,14 @@ class NexusResponse
 
     /**
      *
+     * @var ?string $locality
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('locality')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $locality = null;
+
+    /**
+     *
      * @var ?int $thresholdSalesBigint
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('threshold_sales_bigint')]
@@ -621,9 +630,10 @@ class NexusResponse
      * @param  ?string  $disregardedAt
      * @param  ?string  $disregardedBy
      * @param  ?\KintsugiTax\SDK\Models\Components\DisregardedTypeEnum  $disregardedType
+     * @param  ?string  $locality
      * @phpstan-pure
      */
-    public function __construct(CountryCodeEnum $countryCode, string $stateCode, string $stateName, TreatmentEnum $treatmentOfExemptTransactions, string $trigger, SalesOrTransactionsEnum $salesOrTransactions, LocalDate $startDate, PeriodModelEnum $periodModel, LocalDate $periodStartDate, LocalDate $periodEndDate, string $id, string $organizationId, int $thresholdSales, bool $isVdaEligible, NexusTypeEnum $nexusType, int $totalTransactions, int $totalTransactionsIncluded, int $totalTransactionsExempted, int $totalTransactionsMarketplace, ?NexusStatusEnum $processingStatus = null, ?NexusStateEnum $status = null, ?int $thresholdTransactions = null, ?TaxTypeEnum $taxType = null, ?LocalDate $previousPeriodStartDate = null, ?LocalDate $previousPeriodEndDate = null, ?array $periods = null, ?string $createdAt = null, ?string $updatedAt = null, ?array $disregardedNexusTypes = null, ?UseTaxRegistrationPath $useTaxRegistrationPath = null, ?bool $marketplaceIncluded = null, ?string $calculatedTaxLiability = null, ?string $importedTaxLiability = null, ?LocalDate $nexusMetDate = null, ?LocalDate $economicNexusMetDate = null, ?LocalDate $physicalNexusMetDate = null, ?bool $collectedTaxNexusMet = null, ?LocalDate $collectedTaxNexusMetDate = null, ?string $earliestTransactionDate = null, ?string $mostRecentTransactionDate = null, ?FindThresholdCrossingTransactionState $findThresholdCrossingTransactionState = null, ?string $earliestCollectedDate = null, ?int $predictedMonthFromToday = null, ?bool $vdaEligible = null, ?float $confidenceLevel = null, ?string $lastProcessedAt = null, ?string $lastTaxLiabilityProcessedAt = null, ?CurrencyEnum $currency = null, ?array $registration = null, ?RegistrationsRegimeEnum $registrationRegime = null, ?string $disregardedAt = null, ?string $disregardedBy = null, ?DisregardedTypeEnum $disregardedType = null, ?int $thresholdSalesBigint = 0, ?int $transactionCount = 0, ?string $transactionsAmount = '0.00', ?int $previousTransactionCount = 0, ?string $previousTransactionsAmount = '0.00', ?string $taxLiability = '0.00', ?bool $nexusMet = false, ?bool $economicNexusMet = false, ?bool $physicalNexusMet = false, ?bool $isCurrentlyDisregarded = false, ?bool $iorOptOutEligible = false, ?bool $iorEligibleAtRegistration = false, ?bool $requiresIorNumberToRegister = false)
+    public function __construct(CountryCodeEnum $countryCode, string $stateCode, string $stateName, TreatmentEnum $treatmentOfExemptTransactions, string $trigger, SalesOrTransactionsEnum $salesOrTransactions, LocalDate $startDate, PeriodModelEnum $periodModel, LocalDate $periodStartDate, LocalDate $periodEndDate, string $id, string $organizationId, int $thresholdSales, bool $isVdaEligible, NexusTypeEnum $nexusType, int $totalTransactions, int $totalTransactionsIncluded, int $totalTransactionsExempted, int $totalTransactionsMarketplace, ?NexusStatusEnum $processingStatus = null, ?NexusStateEnum $status = null, ?int $thresholdTransactions = null, ?TaxTypeEnum $taxType = null, ?LocalDate $previousPeriodStartDate = null, ?LocalDate $previousPeriodEndDate = null, ?array $periods = null, ?string $createdAt = null, ?string $updatedAt = null, ?array $disregardedNexusTypes = null, ?UseTaxRegistrationPath $useTaxRegistrationPath = null, ?bool $marketplaceIncluded = null, ?string $calculatedTaxLiability = null, ?string $importedTaxLiability = null, ?LocalDate $nexusMetDate = null, ?LocalDate $economicNexusMetDate = null, ?LocalDate $physicalNexusMetDate = null, ?bool $collectedTaxNexusMet = null, ?LocalDate $collectedTaxNexusMetDate = null, ?string $earliestTransactionDate = null, ?string $mostRecentTransactionDate = null, ?FindThresholdCrossingTransactionState $findThresholdCrossingTransactionState = null, ?string $earliestCollectedDate = null, ?int $predictedMonthFromToday = null, ?bool $vdaEligible = null, ?float $confidenceLevel = null, ?string $lastProcessedAt = null, ?string $lastTaxLiabilityProcessedAt = null, ?CurrencyEnum $currency = null, ?array $registration = null, ?RegistrationsRegimeEnum $registrationRegime = null, ?string $disregardedAt = null, ?string $disregardedBy = null, ?DisregardedTypeEnum $disregardedType = null, ?string $locality = null, ?int $thresholdSalesBigint = 0, ?int $transactionCount = 0, ?string $transactionsAmount = '0.00', ?int $previousTransactionCount = 0, ?string $previousTransactionsAmount = '0.00', ?string $taxLiability = '0.00', ?bool $nexusMet = false, ?bool $economicNexusMet = false, ?bool $physicalNexusMet = false, ?bool $isCurrentlyDisregarded = false, ?bool $iorOptOutEligible = false, ?bool $iorEligibleAtRegistration = false, ?bool $requiresIorNumberToRegister = false)
     {
         $this->countryCode = $countryCode;
         $this->stateCode = $stateCode;
@@ -678,6 +688,7 @@ class NexusResponse
         $this->disregardedAt = $disregardedAt;
         $this->disregardedBy = $disregardedBy;
         $this->disregardedType = $disregardedType;
+        $this->locality = $locality;
         $this->thresholdSalesBigint = $thresholdSalesBigint;
         $this->transactionCount = $transactionCount;
         $this->transactionsAmount = $transactionsAmount;

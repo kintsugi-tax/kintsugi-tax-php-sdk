@@ -39,32 +39,34 @@ class BackendSrcProductsSchemasResponsesValidationErrorItem
     public string $msg;
 
     /**
-     * Invalid input value
+     * Invalid input value. Always sent, and null when the error has no input.
      *
      * @var mixed $input
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('input')]
     #[\Speakeasy\Serializer\Annotation\Type('mixed')]
-    public mixed $input;
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public mixed $input = null;
 
     /**
-     * Additional context
+     * Additional context. An empty object when the error has no context.
      *
-     * @var array<string, mixed> $ctx
+     * @var ?array<string, mixed> $ctx
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('ctx')]
-    #[\Speakeasy\Serializer\Annotation\Type('array<string, mixed>')]
-    public array $ctx;
+    #[\Speakeasy\Serializer\Annotation\Type('array<string, mixed>|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?array $ctx = null;
 
     /**
      * @param  string  $type
      * @param  array<string>  $loc
      * @param  string  $msg
      * @param  mixed  $input
-     * @param  array<string, mixed>  $ctx
+     * @param  ?array<string, mixed>  $ctx
      * @phpstan-pure
      */
-    public function __construct(string $type, array $loc, string $msg, mixed $input, array $ctx)
+    public function __construct(string $type, array $loc, string $msg, mixed $input = null, ?array $ctx = null)
     {
         $this->type = $type;
         $this->loc = $loc;

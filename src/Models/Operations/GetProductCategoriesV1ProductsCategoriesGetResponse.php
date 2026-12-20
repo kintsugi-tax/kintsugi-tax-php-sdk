@@ -35,22 +35,22 @@ class GetProductCategoriesV1ProductsCategoriesGetResponse
     /**
      * Successfully retrieved product categories
      *
-     * @var ?\KintsugiTax\SDK\Models\Components\ProductCategoryRead $productCategoryRead
+     * @var ?array<\KintsugiTax\SDK\Models\Components\ProductCategoryRead> $responseGetProductCategoriesV1ProductsCategoriesGet
      */
-    public ?Components\ProductCategoryRead $productCategoryRead = null;
+    public ?array $responseGetProductCategoriesV1ProductsCategoriesGet = null;
 
     /**
      * @param  string  $contentType
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
-     * @param  ?\KintsugiTax\SDK\Models\Components\ProductCategoryRead  $productCategoryRead
+     * @param  ?array<\KintsugiTax\SDK\Models\Components\ProductCategoryRead>  $responseGetProductCategoriesV1ProductsCategoriesGet
      * @phpstan-pure
      */
-    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\ProductCategoryRead $productCategoryRead = null)
+    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?array $responseGetProductCategoriesV1ProductsCategoriesGet = null)
     {
         $this->contentType = $contentType;
         $this->statusCode = $statusCode;
         $this->rawResponse = $rawResponse;
-        $this->productCategoryRead = $productCategoryRead;
+        $this->responseGetProductCategoriesV1ProductsCategoriesGet = $responseGetProductCategoriesV1ProductsCategoriesGet;
     }
 }
