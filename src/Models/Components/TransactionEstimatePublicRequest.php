@@ -60,6 +60,15 @@ class TransactionEstimatePublicRequest
     public array $addresses;
 
     /**
+     *
+     * @var ?\KintsugiTax\SDK\Models\Components\TransactionDirectionEnum $direction
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('direction')]
+    #[\Speakeasy\Serializer\Annotation\Type('\KintsugiTax\SDK\Models\Components\TransactionDirectionEnum|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?TransactionDirectionEnum $direction = null;
+
+    /**
      * An optional description of the transaction.
      *
      * @var ?string $description
@@ -104,19 +113,21 @@ class TransactionEstimatePublicRequest
      * @param  \KintsugiTax\SDK\Models\Components\CurrencyEnum  $currency
      * @param  array<\KintsugiTax\SDK\Models\Components\TransactionItemEstimateBase>  $transactionItems
      * @param  array<\KintsugiTax\SDK\Models\Components\TransactionEstimatePublicRequestAddress>  $addresses
+     * @param  ?\KintsugiTax\SDK\Models\Components\TransactionDirectionEnum  $direction
      * @param  ?string  $description
      * @param  ?\KintsugiTax\SDK\Models\Components\SourceEnum  $source
      * @param  ?bool  $marketplace
      * @param  ?\KintsugiTax\SDK\Models\Components\CustomerBasePublic  $customer
      * @phpstan-pure
      */
-    public function __construct(\DateTime $date, string $externalId, CurrencyEnum $currency, array $transactionItems, array $addresses, ?string $description = null, ?SourceEnum $source = null, ?bool $marketplace = null, ?CustomerBasePublic $customer = null)
+    public function __construct(\DateTime $date, string $externalId, CurrencyEnum $currency, array $transactionItems, array $addresses, ?TransactionDirectionEnum $direction = null, ?string $description = null, ?SourceEnum $source = null, ?bool $marketplace = null, ?CustomerBasePublic $customer = null)
     {
         $this->date = $date;
         $this->externalId = $externalId;
         $this->currency = $currency;
         $this->transactionItems = $transactionItems;
         $this->addresses = $addresses;
+        $this->direction = $direction;
         $this->description = $description;
         $this->source = $source;
         $this->marketplace = $marketplace;
