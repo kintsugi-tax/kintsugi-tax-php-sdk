@@ -1,0 +1,19 @@
+openapi: 3.1.0
+info:
+  title: fixture
+  version: 0.0.0
+paths:
+  /v1/address_validation/search:
+    post:
+      tags:
+        - Address Validation
+      responses:
+        "200":
+          description: ok
+  /internal/secret:
+    get:
+      tags:
+        - Internal
+      responses:
+        "200":
+          description: ok

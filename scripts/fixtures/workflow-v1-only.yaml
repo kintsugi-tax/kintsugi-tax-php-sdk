@@ -1,0 +1,7 @@
+workflowVersion: 1.0.0
+speakeasyVersion: latest
+sources:
+    kintsugi-overlay:
+        inputs:
+            - location: https://api-doc.trykintsugi.com/openapi.json
+        output: output.yaml

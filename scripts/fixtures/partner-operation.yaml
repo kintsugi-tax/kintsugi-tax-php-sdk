@@ -1,0 +1,12 @@
+openapi: 3.1.0
+info:
+  title: fixture
+  version: 0.0.0
+paths:
+  /portfolio/summary:
+    get:
+      tags:
+        - Portfolio
+      responses:
+        "200":
+          description: ok
