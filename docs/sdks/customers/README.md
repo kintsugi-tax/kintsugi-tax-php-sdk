@@ -69,12 +69,12 @@ if ($response->pageCustomerRead !== null) {
 
 ### Errors
 
-| Error Type                                                 | Status Code                                                | Content Type                                               |
-| ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
-| Errors\ErrorResponse                                       | 401, 404                                                   | application/json                                           |
-| Errors\BackendSrcCustomersResponsesValidationErrorResponse | 422                                                        | application/json                                           |
-| Errors\ErrorResponse                                       | 500                                                        | application/json                                           |
-| Errors\APIException                                        | 4XX, 5XX                                                   | \*/\*                                                      |
+| Error Type                                                                     | Status Code                                                                    | Content Type                                                                   |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                       | 401, 404                                                                       | application/json                                                               |
+| \KintsugiTax\SDK\Models\V1\BackendSrcCustomersResponsesValidationErrorResponse | 422                                                                            | application/json                                                               |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                       | 500                                                                            | application/json                                                               |
+| Errors\APIException                                                            | 4XX, 5XX                                                                       | \*/\*                                                                          |
 
 ## create
 
@@ -90,7 +90,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -98,7 +98,7 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$customerCreate = new Components\CustomerCreate(
+$customerCreate = new \KintsugiTax\SDK\Models\V1\CustomerCreate(
     phone: '987-654-3210',
     street1: '456 Elm St',
     street2: 'Suite 202',
@@ -106,13 +106,13 @@ $customerCreate = new Components\CustomerCreate(
     county: 'Wayne',
     state: 'NY',
     postalCode: '10001',
-    country: Components\CountryCodeEnum::Us,
+    country: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
     name: 'Jane Smith',
     externalId: 'cust_002',
-    status: Components\StatusEnum::Archived,
+    statusEnum: \KintsugiTax\SDK\Models\V1\StatusEnum::Archived,
     email: 'jane.smith@example.com',
-    source: Components\SourceEnum::Shopify,
-    addressStatus: Components\AddressStatus::PartiallyVerified,
+    source: \KintsugiTax\SDK\Models\V1\SourceEnum::Shopify,
+    addressStatus: \KintsugiTax\SDK\Models\V1\AddressStatus::PartiallyVerified,
 );
 
 $response = $sdk->customers->create(
@@ -128,10 +128,10 @@ if ($response->customerRead !== null) {
 
 ### Parameters
 
-| Parameter                                                              | Type                                                                   | Required                                                               | Description                                                            | Example                                                                |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `customerCreate`                                                       | [Components\CustomerCreate](../../Models/Components/CustomerCreate.md) | :heavy_check_mark:                                                     | N/A                                                                    |                                                                        |
-| `xOrganizationId`                                                      | *string*                                                               | :heavy_check_mark:                                                     | The unique identifier for the organization making the request          | org_12345                                                              |
+| Parameter                                                                      | Type                                                                           | Required                                                                       | Description                                                                    | Example                                                                        |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `customerCreate`                                                               | [\KintsugiTax\SDK\Models\V1\CustomerCreate](../../Models/v1/CustomerCreate.md) | :heavy_check_mark:                                                             | N/A                                                                            |                                                                                |
+| `xOrganizationId`                                                              | *string*                                                                       | :heavy_check_mark:                                                             | The unique identifier for the organization making the request                  | org_12345                                                                      |
 
 ### Response
 
@@ -139,12 +139,12 @@ if ($response->customerRead !== null) {
 
 ### Errors
 
-| Error Type                                                 | Status Code                                                | Content Type                                               |
-| ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
-| Errors\ErrorResponse                                       | 401, 404                                                   | application/json                                           |
-| Errors\BackendSrcCustomersResponsesValidationErrorResponse | 422                                                        | application/json                                           |
-| Errors\ErrorResponse                                       | 500                                                        | application/json                                           |
-| Errors\APIException                                        | 4XX, 5XX                                                   | \*/\*                                                      |
+| Error Type                                                                     | Status Code                                                                    | Content Type                                                                   |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                       | 401, 404                                                                       | application/json                                                               |
+| \KintsugiTax\SDK\Models\V1\BackendSrcCustomersResponsesValidationErrorResponse | 422                                                                            | application/json                                                               |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                       | 500                                                                            | application/json                                                               |
+| Errors\APIException                                                            | 4XX, 5XX                                                                       | \*/\*                                                                          |
 
 ## getByExternalId
 
@@ -194,10 +194,10 @@ if ($response->customerRead !== null) {
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| Errors\HTTPValidationError | 422                        | application/json           |
-| Errors\APIException        | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                     | Status Code                                    | Content Type                                   |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\HTTPValidationError | 422                                            | application/json                               |
+| Errors\APIException                            | 4XX, 5XX                                       | \*/\*                                          |
 
 ## getById
 
@@ -247,10 +247,10 @@ if ($response->customerRead !== null) {
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| Errors\HTTPValidationError | 422                        | application/json           |
-| Errors\APIException        | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                     | Status Code                                    | Content Type                                   |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\HTTPValidationError | 422                                            | application/json                               |
+| Errors\APIException                            | 4XX, 5XX                                       | \*/\*                                          |
 
 ## update
 
@@ -267,7 +267,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -275,7 +275,7 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$customerUpdate = new Components\CustomerUpdate(
+$customerUpdate = new \KintsugiTax\SDK\Models\V1\CustomerUpdate(
     phone: '987-654-3210',
     street1: '456 Elm St',
     street2: 'Suite 202',
@@ -283,13 +283,13 @@ $customerUpdate = new Components\CustomerUpdate(
     county: 'Wayne',
     state: 'NY',
     postalCode: '10001',
-    country: Components\CountryCodeEnum::Us,
+    country: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
     fullAddress: '456 Elm St, Suite 202, Metropolis, NY 10001, US',
     name: 'Jane Smith',
-    status: Components\StatusEnum::Active,
+    status: \KintsugiTax\SDK\Models\V1\StatusEnum::Active,
     email: 'john.doe@example.com',
-    source: Components\SourceEnum::Shopify,
-    addressStatus: Components\AddressStatus::Verified,
+    source: \KintsugiTax\SDK\Models\V1\SourceEnum::Shopify,
+    addressStatus: \KintsugiTax\SDK\Models\V1\AddressStatus::Verified,
     externalId: 'cust_002',
 );
 
@@ -307,11 +307,11 @@ if ($response->customerRead !== null) {
 
 ### Parameters
 
-| Parameter                                                              | Type                                                                   | Required                                                               | Description                                                            | Example                                                                |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `customerId`                                                           | *string*                                                               | :heavy_check_mark:                                                     | Unique identifier of the customer to be retrieved.                     |                                                                        |
-| `customerUpdate`                                                       | [Components\CustomerUpdate](../../Models/Components/CustomerUpdate.md) | :heavy_check_mark:                                                     | N/A                                                                    |                                                                        |
-| `xOrganizationId`                                                      | *string*                                                               | :heavy_check_mark:                                                     | The unique identifier for the organization making the request          | org_12345                                                              |
+| Parameter                                                                      | Type                                                                           | Required                                                                       | Description                                                                    | Example                                                                        |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `customerId`                                                                   | *string*                                                                       | :heavy_check_mark:                                                             | Unique identifier of the customer to be retrieved.                             |                                                                                |
+| `customerUpdate`                                                               | [\KintsugiTax\SDK\Models\V1\CustomerUpdate](../../Models/v1/CustomerUpdate.md) | :heavy_check_mark:                                                             | N/A                                                                            |                                                                                |
+| `xOrganizationId`                                                              | *string*                                                                       | :heavy_check_mark:                                                             | The unique identifier for the organization making the request                  | org_12345                                                                      |
 
 ### Response
 
@@ -319,12 +319,12 @@ if ($response->customerRead !== null) {
 
 ### Errors
 
-| Error Type                                                 | Status Code                                                | Content Type                                               |
-| ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
-| Errors\ErrorResponse                                       | 401, 404                                                   | application/json                                           |
-| Errors\BackendSrcCustomersResponsesValidationErrorResponse | 422                                                        | application/json                                           |
-| Errors\ErrorResponse                                       | 500                                                        | application/json                                           |
-| Errors\APIException                                        | 4XX, 5XX                                                   | \*/\*                                                      |
+| Error Type                                                                     | Status Code                                                                    | Content Type                                                                   |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                       | 401, 404                                                                       | application/json                                                               |
+| \KintsugiTax\SDK\Models\V1\BackendSrcCustomersResponsesValidationErrorResponse | 422                                                                            | application/json                                                               |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                       | 500                                                                            | application/json                                                               |
+| Errors\APIException                                                            | 4XX, 5XX                                                                       | \*/\*                                                                          |
 
 ## getTransactions
 
@@ -374,10 +374,10 @@ if ($response->responseGetTransactionsByCustomerIdV1CustomersCustomerIdTransacti
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| Errors\HTTPValidationError | 422                        | application/json           |
-| Errors\APIException        | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                     | Status Code                                    | Content Type                                   |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\HTTPValidationError | 422                                            | application/json                               |
+| Errors\APIException                            | 4XX, 5XX                                       | \*/\*                                          |
 
 ## createTransaction
 
@@ -392,7 +392,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 use KintsugiTax\SDK\Utils;
 
 $sdk = SDK\SDK::builder()
@@ -401,13 +401,13 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$transactionCreate = new Components\TransactionCreate(
+$transactionCreate = new \KintsugiTax\SDK\Models\V1\TransactionCreate(
     organizationId: '<id>',
     externalId: '<id>',
     date: Utils\Utils::parseDateTime('2023-02-16T04:36:50.697Z'),
     addresses: [],
     transactionItems: [
-        new Components\TransactionItemCreateUpdate(
+        new \KintsugiTax\SDK\Models\V1\TransactionItemCreateUpdate(
             organizationId: '<id>',
             date: Utils\Utils::parseDateTime('2024-05-13T04:49:24.946Z'),
             externalProductId: '<id>',
@@ -436,11 +436,11 @@ if ($response->transactionRead !== null) {
 
 ### Parameters
 
-| Parameter                                                                    | Type                                                                         | Required                                                                     | Description                                                                  | Example                                                                      |
-| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `customerId`                                                                 | *string*                                                                     | :heavy_check_mark:                                                           | N/A                                                                          |                                                                              |
-| `transactionCreate`                                                          | [Components\TransactionCreate](../../Models/Components/TransactionCreate.md) | :heavy_check_mark:                                                           | N/A                                                                          |                                                                              |
-| `xOrganizationId`                                                            | *string*                                                                     | :heavy_check_mark:                                                           | The unique identifier for the organization making the request                | org_12345                                                                    |
+| Parameter                                                                            | Type                                                                                 | Required                                                                             | Description                                                                          | Example                                                                              |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `customerId`                                                                         | *string*                                                                             | :heavy_check_mark:                                                                   | N/A                                                                                  |                                                                                      |
+| `transactionCreate`                                                                  | [\KintsugiTax\SDK\Models\V1\TransactionCreate](../../Models/v1/TransactionCreate.md) | :heavy_check_mark:                                                                   | N/A                                                                                  |                                                                                      |
+| `xOrganizationId`                                                                    | *string*                                                                             | :heavy_check_mark:                                                                   | The unique identifier for the organization making the request                        | org_12345                                                                            |
 
 ### Response
 
@@ -448,7 +448,7 @@ if ($response->transactionRead !== null) {
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| Errors\HTTPValidationError | 422                        | application/json           |
-| Errors\APIException        | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                     | Status Code                                    | Content Type                                   |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\HTTPValidationError | 422                                            | application/json                               |
+| Errors\APIException                            | 4XX, 5XX                                       | \*/\*                                          |

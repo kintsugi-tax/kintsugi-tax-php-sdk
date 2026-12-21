@@ -3,13 +3,13 @@
 
 ## Supported Types
 
-### `Components\CountryCodeEnum`
+### `\KintsugiTax\SDK\Models\V1\CountryCodeEnum`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\CountryCodeEnum
+* @var \KintsugiTax\SDK\Models\V1\CountryCodeEnum
 */
-Components\CountryCodeEnum $value = /* values here */
+\KintsugiTax\SDK\Models\V1\CountryCodeEnum $value = /* values here */
 ```
 
 ### `string`

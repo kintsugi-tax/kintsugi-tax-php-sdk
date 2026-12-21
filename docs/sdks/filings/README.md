@@ -74,12 +74,12 @@ if ($response->pageFilingRead !== null) {
 
 ### Errors
 
-| Error Type                                               | Status Code                                              | Content Type                                             |
-| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
-| Errors\ErrorResponse                                     | 401, 404                                                 | application/json                                         |
-| Errors\BackendSrcFilingsResponsesValidationErrorResponse | 422                                                      | application/json                                         |
-| Errors\ErrorResponse                                     | 500                                                      | application/json                                         |
-| Errors\APIException                                      | 4XX, 5XX                                                 | \*/\*                                                    |
+| Error Type                                                                   | Status Code                                                                  | Content Type                                                                 |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                     | 401, 404                                                                     | application/json                                                             |
+| \KintsugiTax\SDK\Models\V1\BackendSrcFilingsResponsesValidationErrorResponse | 422                                                                          | application/json                                                             |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                     | 500                                                                          | application/json                                                             |
+| Errors\APIException                                                          | 4XX, 5XX                                                                     | \*/\*                                                                        |
 
 ## createBackFilingRequestV1FilingsBackFilingRequestPost
 
@@ -95,7 +95,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -103,12 +103,12 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$backFilingRequestCreate = new Components\BackFilingRequestCreate(
+$backFilingRequestCreate = new \KintsugiTax\SDK\Models\V1\BackFilingRequestCreate(
     requests: [
-        new Components\BackFilingRequestRegistrationInput(
+        new \KintsugiTax\SDK\Models\V1\BackFilingRequestRegistrationInput(
             registrationId: '<id>',
             periods: [
-                new Components\BackFilingRequestPeriodInput(
+                new \KintsugiTax\SDK\Models\V1\BackFilingRequestPeriodInput(
                     startDate: LocalDate::parse('2026-03-03'),
                     endDate: LocalDate::parse('2026-08-19'),
                 ),
@@ -130,10 +130,10 @@ if ($response->backFilingRequestCreateResponse !== null) {
 
 ### Parameters
 
-| Parameter                                                                                | Type                                                                                     | Required                                                                                 | Description                                                                              |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `backFilingRequestCreate`                                                                | [Components\BackFilingRequestCreate](../../Models/Components/BackFilingRequestCreate.md) | :heavy_check_mark:                                                                       | N/A                                                                                      |
-| `xOrganizationId`                                                                        | *string*                                                                                 | :heavy_check_mark:                                                                       | N/A                                                                                      |
+| Parameter                                                                                        | Type                                                                                             | Required                                                                                         | Description                                                                                      |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `backFilingRequestCreate`                                                                        | [\KintsugiTax\SDK\Models\V1\BackFilingRequestCreate](../../Models/v1/BackFilingRequestCreate.md) | :heavy_check_mark:                                                                               | N/A                                                                                              |
+| `xOrganizationId`                                                                                | *string*                                                                                         | :heavy_check_mark:                                                                               | N/A                                                                                              |
 
 ### Response
 
@@ -141,10 +141,10 @@ if ($response->backFilingRequestCreateResponse !== null) {
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| Errors\HTTPValidationError | 422                        | application/json           |
-| Errors\APIException        | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                     | Status Code                                    | Content Type                                   |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\HTTPValidationError | 422                                            | application/json                               |
+| Errors\APIException                            | 4XX, 5XX                                       | \*/\*                                          |
 
 ## getBackFilingRequestOptionsV1FilingsBackFilingRequestOptionsGet
 
@@ -189,10 +189,10 @@ if ($response->backFilingRequestOptionsResponse !== null) {
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| Errors\HTTPValidationError | 422                        | application/json           |
-| Errors\APIException        | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                     | Status Code                                    | Content Type                                   |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\HTTPValidationError | 422                                            | application/json                               |
+| Errors\APIException                            | 4XX, 5XX                                       | \*/\*                                          |
 
 ## getCurrentBackFilingTermsV1FilingsBackFilingTermsCurrentGet
 
@@ -237,10 +237,10 @@ if ($response->backFilingTermsRead !== null) {
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| Errors\HTTPValidationError | 422                        | application/json           |
-| Errors\APIException        | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                     | Status Code                                    | Content Type                                   |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\HTTPValidationError | 422                                            | application/json                               |
+| Errors\APIException                            | 4XX, 5XX                                       | \*/\*                                          |
 
 ## getByRegistrationId
 
@@ -296,12 +296,12 @@ if ($response->pageFilingRead !== null) {
 
 ### Errors
 
-| Error Type                                               | Status Code                                              | Content Type                                             |
-| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
-| Errors\ErrorResponse                                     | 401, 404                                                 | application/json                                         |
-| Errors\BackendSrcFilingsResponsesValidationErrorResponse | 422                                                      | application/json                                         |
-| Errors\ErrorResponse                                     | 500                                                      | application/json                                         |
-| Errors\APIException                                      | 4XX, 5XX                                                 | \*/\*                                                    |
+| Error Type                                                                   | Status Code                                                                  | Content Type                                                                 |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                     | 401, 404                                                                     | application/json                                                             |
+| \KintsugiTax\SDK\Models\V1\BackendSrcFilingsResponsesValidationErrorResponse | 422                                                                          | application/json                                                             |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                     | 500                                                                          | application/json                                                             |
+| Errors\APIException                                                          | 4XX, 5XX                                                                     | \*/\*                                                                        |
 
 ## getById
 
@@ -350,12 +350,12 @@ if ($response->filingDetailsRead !== null) {
 
 ### Errors
 
-| Error Type                                               | Status Code                                              | Content Type                                             |
-| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
-| Errors\ErrorResponse                                     | 401, 404                                                 | application/json                                         |
-| Errors\BackendSrcFilingsResponsesValidationErrorResponse | 422                                                      | application/json                                         |
-| Errors\ErrorResponse                                     | 500                                                      | application/json                                         |
-| Errors\APIException                                      | 4XX, 5XX                                                 | \*/\*                                                    |
+| Error Type                                                                   | Status Code                                                                  | Content Type                                                                 |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                     | 401, 404                                                                     | application/json                                                             |
+| \KintsugiTax\SDK\Models\V1\BackendSrcFilingsResponsesValidationErrorResponse | 422                                                                          | application/json                                                             |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                     | 500                                                                          | application/json                                                             |
+| Errors\APIException                                                          | 4XX, 5XX                                                                     | \*/\*                                                                        |
 
 ## approveFilingV1FilingsFilingIdApprovePut
 
@@ -393,11 +393,11 @@ if ($response->filingRead !== null) {
 
 ### Parameters
 
-| Parameter                                                                           | Type                                                                                | Required                                                                            | Description                                                                         | Example                                                                             |
-| ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `filingId`                                                                          | *string*                                                                            | :heavy_check_mark:                                                                  | N/A                                                                                 |                                                                                     |
-| `xOrganizationId`                                                                   | *string*                                                                            | :heavy_check_mark:                                                                  | The unique identifier for the organization making the request                       | org_12345                                                                           |
-| `filingApproveRequest`                                                              | [?Components\FilingApproveRequest](../../Models/Components/FilingApproveRequest.md) | :heavy_minus_sign:                                                                  | N/A                                                                                 |                                                                                     |
+| Parameter                                                                                   | Type                                                                                        | Required                                                                                    | Description                                                                                 | Example                                                                                     |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `filingId`                                                                                  | *string*                                                                                    | :heavy_check_mark:                                                                          | N/A                                                                                         |                                                                                             |
+| `xOrganizationId`                                                                           | *string*                                                                                    | :heavy_check_mark:                                                                          | The unique identifier for the organization making the request                               | org_12345                                                                                   |
+| `filingApproveRequest`                                                                      | [?\KintsugiTax\SDK\Models\V1\FilingApproveRequest](../../Models/v1/FilingApproveRequest.md) | :heavy_minus_sign:                                                                          | N/A                                                                                         |                                                                                             |
 
 ### Response
 
@@ -405,8 +405,8 @@ if ($response->filingRead !== null) {
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| Errors\ErrorResponse       | 409                        | application/json           |
-| Errors\HTTPValidationError | 422                        | application/json           |
-| Errors\APIException        | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                     | Status Code                                    | Content Type                                   |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse       | 409                                            | application/json                               |
+| \KintsugiTax\SDK\Models\V1\HTTPValidationError | 422                                            | application/json                               |
+| Errors\APIException                            | 4XX, 5XX                                       | \*/\*                                          |

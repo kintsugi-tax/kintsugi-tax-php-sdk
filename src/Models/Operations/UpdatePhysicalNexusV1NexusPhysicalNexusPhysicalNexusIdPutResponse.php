@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
+
 class UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutResponse
 {
     /**
@@ -35,18 +35,18 @@ class UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutResponse
     /**
      * Successfully created physical nexus
      *
-     * @var ?\KintsugiTax\SDK\Models\Components\PhysicalNexusRead $physicalNexusRead
+     * @var ?\KintsugiTax\SDK\Models\V1\PhysicalNexusRead $physicalNexusRead
      */
-    public ?Components\PhysicalNexusRead $physicalNexusRead = null;
+    public ?\KintsugiTax\SDK\Models\V1\PhysicalNexusRead $physicalNexusRead = null;
 
     /**
      * @param  string  $contentType
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
-     * @param  ?\KintsugiTax\SDK\Models\Components\PhysicalNexusRead  $physicalNexusRead
+     * @param  ?\KintsugiTax\SDK\Models\V1\PhysicalNexusRead  $physicalNexusRead
      * @phpstan-pure
      */
-    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\PhysicalNexusRead $physicalNexusRead = null)
+    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?\KintsugiTax\SDK\Models\V1\PhysicalNexusRead $physicalNexusRead = null)
     {
         $this->contentType = $contentType;
         $this->statusCode = $statusCode;

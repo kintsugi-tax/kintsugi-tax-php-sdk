@@ -9,7 +9,6 @@ declare(strict_types=1);
 namespace KintsugiTax\SDK;
 
 use KintsugiTax\SDK\Hooks\HookContext;
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Models\Operations;
 use KintsugiTax\SDK\Utils\Options;
 use Speakeasy\Serializer\DeserializationContext;
@@ -51,13 +50,15 @@ class CustomerTaxRegistration
      * Creates or updates a customer tax registration record. If a registration already exists
      *     for this customer with the same tax type and country code, it will be updated.
      *
-     * @param  \KintsugiTax\SDK\Models\Components\CustomerTaxRegistrationCreateUpdate  $customerTaxRegistrationCreateUpdate
+     * If set, this operation will use `v1APIKeyHeader` from the global security.
+     *
+     * @param  \KintsugiTax\SDK\Models\V1\CustomerTaxRegistrationCreateUpdate  $customerTaxRegistrationCreateUpdate
      * @param  string  $customerId
      * @param  ?string  $xOrganizationId
      * @return \KintsugiTax\SDK\Models\Operations\UpsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsPostResponse
      * @throws \KintsugiTax\SDK\Models\Errors\APIException
      */
-    public function upsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsPost(Components\CustomerTaxRegistrationCreateUpdate $customerTaxRegistrationCreateUpdate, string $customerId, ?string $xOrganizationId = null, ?Options $options = null): Operations\UpsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsPostResponse
+    public function upsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsPost(\KintsugiTax\SDK\Models\V1\CustomerTaxRegistrationCreateUpdate $customerTaxRegistrationCreateUpdate, string $customerId, ?string $xOrganizationId = null, ?Options $options = null): Operations\UpsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsPostResponse
     {
         $request = new Operations\UpsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsPostRequest(
             customerId: $customerId,
@@ -80,12 +81,15 @@ class CustomerTaxRegistration
         $httpOptions['headers']['Accept'] = 'application/json';
         $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;
         $httpRequest = new \GuzzleHttp\Psr7\Request('POST', $url);
+        $client = $this->sdkConfiguration->securitySource !== null
+            ? Utils\Utils::configureSecurityClient($this->sdkConfiguration->defaultClient, $this->sdkConfiguration->getSecurity(), ['v1APIKeyHeader'])
+            : $this->sdkConfiguration->defaultClient;
         $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'upsert_customer_tax_registration_v1_customers__customer_id__tax_registrations_post', null, $this->sdkConfiguration->securitySource);
         $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
         $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
         $httpRequest = Utils\Utils::removeHeaders($httpRequest);
         try {
-            $httpResponse = $this->sdkConfiguration->client->send($httpRequest, $httpOptions);
+            $httpResponse = $client->send($httpRequest, $httpOptions);
         } catch (\GuzzleHttp\Exception\GuzzleException $error) {
             $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), null, $error);
             $httpResponse = $res;
@@ -104,7 +108,7 @@ class CustomerTaxRegistration
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Components\CustomerTaxRegistrationRead', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\V1\CustomerTaxRegistrationRead', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\UpsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsPostResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
@@ -121,7 +125,7 @@ class CustomerTaxRegistration
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Errors\HTTPValidationError', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\V1\HTTPValidationError', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $obj->rawResponse = $httpResponse;
                 throw $obj->toException();
             } else {

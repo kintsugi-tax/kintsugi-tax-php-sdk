@@ -8,16 +8,15 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Utils\SpeakeasyMetadata;
 class CreateTransactionV1TransactionsPostRequest
 {
     /**
      *
-     * @var \KintsugiTax\SDK\Models\Components\TransactionPublicRequest $transactionPublicRequest
+     * @var \KintsugiTax\SDK\Models\V1\TransactionPublicRequest $transactionPublicRequest
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
-    public Components\TransactionPublicRequest $transactionPublicRequest;
+    public \KintsugiTax\SDK\Models\V1\TransactionPublicRequest $transactionPublicRequest;
 
     /**
      * The unique identifier for the organization making the request
@@ -28,11 +27,11 @@ class CreateTransactionV1TransactionsPostRequest
     public ?string $xOrganizationId;
 
     /**
-     * @param  \KintsugiTax\SDK\Models\Components\TransactionPublicRequest  $transactionPublicRequest
+     * @param  \KintsugiTax\SDK\Models\V1\TransactionPublicRequest  $transactionPublicRequest
      * @param  ?string  $xOrganizationId
      * @phpstan-pure
      */
-    public function __construct(Components\TransactionPublicRequest $transactionPublicRequest, ?string $xOrganizationId = null)
+    public function __construct(\KintsugiTax\SDK\Models\V1\TransactionPublicRequest $transactionPublicRequest, ?string $xOrganizationId = null)
     {
         $this->transactionPublicRequest = $transactionPublicRequest;
         $this->xOrganizationId = $xOrganizationId;

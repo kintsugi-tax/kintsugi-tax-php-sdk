@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
+
 class EstimateTaxV1TaxEstimatePostResponse
 {
     /**
@@ -35,18 +35,18 @@ class EstimateTaxV1TaxEstimatePostResponse
     /**
      * Successfully retrieved data
      *
-     * @var ?\KintsugiTax\SDK\Models\Components\TransactionEstimateResponse $transactionEstimateResponse
+     * @var ?\KintsugiTax\SDK\Models\V1\TransactionEstimateResponse $transactionEstimateResponse
      */
-    public ?Components\TransactionEstimateResponse $transactionEstimateResponse = null;
+    public ?\KintsugiTax\SDK\Models\V1\TransactionEstimateResponse $transactionEstimateResponse = null;
 
     /**
      * @param  string  $contentType
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
-     * @param  ?\KintsugiTax\SDK\Models\Components\TransactionEstimateResponse  $transactionEstimateResponse
+     * @param  ?\KintsugiTax\SDK\Models\V1\TransactionEstimateResponse  $transactionEstimateResponse
      * @phpstan-pure
      */
-    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\TransactionEstimateResponse $transactionEstimateResponse = null)
+    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?\KintsugiTax\SDK\Models\V1\TransactionEstimateResponse $transactionEstimateResponse = null)
     {
         $this->contentType = $contentType;
         $this->statusCode = $statusCode;

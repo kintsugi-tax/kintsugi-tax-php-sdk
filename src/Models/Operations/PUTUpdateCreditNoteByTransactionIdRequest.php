@@ -8,7 +8,6 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Utils\SpeakeasyMetadata;
 class PUTUpdateCreditNoteByTransactionIdRequest
 {
@@ -28,10 +27,10 @@ class PUTUpdateCreditNoteByTransactionIdRequest
 
     /**
      *
-     * @var \KintsugiTax\SDK\Models\Components\CreditNoteCreate $creditNoteCreate
+     * @var \KintsugiTax\SDK\Models\V1\CreditNoteCreate $creditNoteCreate
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
-    public Components\CreditNoteCreate $creditNoteCreate;
+    public \KintsugiTax\SDK\Models\V1\CreditNoteCreate $creditNoteCreate;
 
     /**
      * The unique identifier for the organization making the request
@@ -44,11 +43,11 @@ class PUTUpdateCreditNoteByTransactionIdRequest
     /**
      * @param  string  $originalTransactionId
      * @param  string  $creditNoteId
-     * @param  \KintsugiTax\SDK\Models\Components\CreditNoteCreate  $creditNoteCreate
+     * @param  \KintsugiTax\SDK\Models\V1\CreditNoteCreate  $creditNoteCreate
      * @param  ?string  $xOrganizationId
      * @phpstan-pure
      */
-    public function __construct(string $originalTransactionId, string $creditNoteId, Components\CreditNoteCreate $creditNoteCreate, ?string $xOrganizationId = null)
+    public function __construct(string $originalTransactionId, string $creditNoteId, \KintsugiTax\SDK\Models\V1\CreditNoteCreate $creditNoteCreate, ?string $xOrganizationId = null)
     {
         $this->originalTransactionId = $originalTransactionId;
         $this->creditNoteId = $creditNoteId;

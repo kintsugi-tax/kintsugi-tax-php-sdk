@@ -8,7 +8,6 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Utils\SpeakeasyMetadata;
 class CreateTransactionByCustomerIdV1CustomersCustomerIdTransactionsPostRequest
 {
@@ -21,10 +20,10 @@ class CreateTransactionByCustomerIdV1CustomersCustomerIdTransactionsPostRequest
 
     /**
      *
-     * @var \KintsugiTax\SDK\Models\Components\TransactionCreate $transactionCreate
+     * @var \KintsugiTax\SDK\Models\V1\TransactionCreate $transactionCreate
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
-    public Components\TransactionCreate $transactionCreate;
+    public \KintsugiTax\SDK\Models\V1\TransactionCreate $transactionCreate;
 
     /**
      * The unique identifier for the organization making the request
@@ -36,11 +35,11 @@ class CreateTransactionByCustomerIdV1CustomersCustomerIdTransactionsPostRequest
 
     /**
      * @param  string  $customerId
-     * @param  \KintsugiTax\SDK\Models\Components\TransactionCreate  $transactionCreate
+     * @param  \KintsugiTax\SDK\Models\V1\TransactionCreate  $transactionCreate
      * @param  ?string  $xOrganizationId
      * @phpstan-pure
      */
-    public function __construct(string $customerId, Components\TransactionCreate $transactionCreate, ?string $xOrganizationId = null)
+    public function __construct(string $customerId, \KintsugiTax\SDK\Models\V1\TransactionCreate $transactionCreate, ?string $xOrganizationId = null)
     {
         $this->customerId = $customerId;
         $this->transactionCreate = $transactionCreate;

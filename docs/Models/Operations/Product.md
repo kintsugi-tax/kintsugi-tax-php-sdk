@@ -3,21 +3,21 @@
 
 ## Supported Types
 
-### `Components\ProductUpdate`
+### `\KintsugiTax\SDK\Models\V1\ProductUpdate`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\ProductUpdate
+* @var \KintsugiTax\SDK\Models\V1\ProductUpdate
 */
-Components\ProductUpdate $value = /* values here */
+\KintsugiTax\SDK\Models\V1\ProductUpdate $value = /* values here */
 ```
 
-### `Components\ProductUpdateV2`
+### `\KintsugiTax\SDK\Models\V1\ProductUpdateV2`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\ProductUpdateV2
+* @var \KintsugiTax\SDK\Models\V1\ProductUpdateV2
 */
-Components\ProductUpdateV2 $value = /* values here */
+\KintsugiTax\SDK\Models\V1\ProductUpdateV2 $value = /* values here */
 ```
 

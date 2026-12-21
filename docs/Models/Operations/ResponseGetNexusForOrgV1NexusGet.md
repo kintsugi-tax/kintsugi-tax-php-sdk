@@ -5,20 +5,20 @@ Successful Response
 
 ## Supported Types
 
-### `Components\PageNexusResponse`
+### `\KintsugiTax\SDK\Models\V1\PageNexusResponse`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\PageNexusResponse
+* @var \KintsugiTax\SDK\Models\V1\PageNexusResponse
 */
-Components\PageNexusResponse $value = /* values here */
+\KintsugiTax\SDK\Models\V1\PageNexusResponse $value = /* values here */
 ```
 
 ### `array`
 
 ```php
 /**
-* @var array<\KintsugiTax\SDK\Models\Components\NexusResponse>
+* @var array<\KintsugiTax\SDK\Models\V1\NexusResponse>
 */
 array $value = /* values here */
 ```

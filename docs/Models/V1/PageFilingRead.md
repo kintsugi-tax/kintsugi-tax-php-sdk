@@ -1,0 +1,12 @@
+# PageFilingRead
+
+
+## Fields
+
+| Field                                                                         | Type                                                                          | Required                                                                      | Description                                                                   |
+| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `items`                                                                       | array<[\KintsugiTax\SDK\Models\V1\FilingRead](../../Models/v1/FilingRead.md)> | :heavy_check_mark:                                                            | N/A                                                                           |
+| `total`                                                                       | *int*                                                                         | :heavy_check_mark:                                                            | N/A                                                                           |
+| `page`                                                                        | *int*                                                                         | :heavy_check_mark:                                                            | N/A                                                                           |
+| `size`                                                                        | *int*                                                                         | :heavy_check_mark:                                                            | N/A                                                                           |
+| `pages`                                                                       | *int*                                                                         | :heavy_check_mark:                                                            | N/A                                                                           |

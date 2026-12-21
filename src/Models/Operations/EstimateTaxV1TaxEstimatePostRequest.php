@@ -8,16 +8,15 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Utils\SpeakeasyMetadata;
 class EstimateTaxV1TaxEstimatePostRequest
 {
     /**
      *
-     * @var \KintsugiTax\SDK\Models\Components\TransactionEstimatePublicRequest $transactionEstimatePublicRequest
+     * @var \KintsugiTax\SDK\Models\V1\TransactionEstimatePublicRequest $transactionEstimatePublicRequest
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
-    public Components\TransactionEstimatePublicRequest $transactionEstimatePublicRequest;
+    public \KintsugiTax\SDK\Models\V1\TransactionEstimatePublicRequest $transactionEstimatePublicRequest;
 
     /**
      * **Deprecated:** Use `simulate_active_registration` in the request body instead.
@@ -37,12 +36,12 @@ class EstimateTaxV1TaxEstimatePostRequest
     public ?string $xOrganizationId;
 
     /**
-     * @param  \KintsugiTax\SDK\Models\Components\TransactionEstimatePublicRequest  $transactionEstimatePublicRequest
+     * @param  \KintsugiTax\SDK\Models\V1\TransactionEstimatePublicRequest  $transactionEstimatePublicRequest
      * @param  ?bool  $simulateNexusMet
      * @param  ?string  $xOrganizationId
      * @phpstan-pure
      */
-    public function __construct(Components\TransactionEstimatePublicRequest $transactionEstimatePublicRequest, ?bool $simulateNexusMet = null, ?string $xOrganizationId = null)
+    public function __construct(\KintsugiTax\SDK\Models\V1\TransactionEstimatePublicRequest $transactionEstimatePublicRequest, ?bool $simulateNexusMet = null, ?string $xOrganizationId = null)
     {
         $this->transactionEstimatePublicRequest = $transactionEstimatePublicRequest;
         $this->simulateNexusMet = $simulateNexusMet;

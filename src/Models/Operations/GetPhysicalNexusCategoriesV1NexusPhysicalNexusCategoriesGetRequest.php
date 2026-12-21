@@ -8,7 +8,6 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Utils\SpeakeasyMetadata;
 class GetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGetRequest
 {
@@ -22,10 +21,10 @@ class GetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGetRequest
 
     /**
      *
-     * @var ?\KintsugiTax\SDK\Models\Components\CountryCodeEnum $countryCode
+     * @var ?\KintsugiTax\SDK\Models\V1\CountryCodeEnum $countryCode
      */
     #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=country_code')]
-    public ?Components\CountryCodeEnum $countryCode = null;
+    public ?\KintsugiTax\SDK\Models\V1\CountryCodeEnum $countryCode = null;
 
     /**
      *
@@ -36,11 +35,11 @@ class GetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGetRequest
 
     /**
      * @param  ?string  $xOrganizationId
-     * @param  ?\KintsugiTax\SDK\Models\Components\CountryCodeEnum  $countryCode
+     * @param  ?\KintsugiTax\SDK\Models\V1\CountryCodeEnum  $countryCode
      * @param  ?string  $stateCode
      * @phpstan-pure
      */
-    public function __construct(?string $xOrganizationId = null, ?Components\CountryCodeEnum $countryCode = null, ?string $stateCode = null)
+    public function __construct(?string $xOrganizationId = null, ?\KintsugiTax\SDK\Models\V1\CountryCodeEnum $countryCode = null, ?string $stateCode = null)
     {
         $this->xOrganizationId = $xOrganizationId;
         $this->countryCode = $countryCode;

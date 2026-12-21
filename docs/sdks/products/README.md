@@ -56,12 +56,12 @@ if ($response->pageProductRead !== null) {
 
 ### Errors
 
-| Error Type                                                       | Status Code                                                      | Content Type                                                     |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
-| Errors\ErrorResponse                                             | 401, 404                                                         | application/json                                                 |
-| Errors\BackendSrcProductsSchemasResponsesValidationErrorResponse | 422                                                              | application/json                                                 |
-| Errors\ErrorResponse                                             | 500                                                              | application/json                                                 |
-| Errors\APIException                                              | 4XX, 5XX                                                         | \*/\*                                                            |
+| Error Type                                                                           | Status Code                                                                          | Content Type                                                                         |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                             | 401, 404                                                                             | application/json                                                                     |
+| \KintsugiTax\SDK\Models\V1\BackendSrcProductsSchemasResponsesValidationErrorResponse | 422                                                                                  | application/json                                                                     |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                             | 500                                                                                  | application/json                                                                     |
+| Errors\APIException                                                                  | 4XX, 5XX                                                                             | \*/\*                                                                                |
 
 ## createProductV1ProductsPost
 
@@ -87,7 +87,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -95,15 +95,15 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$productCreateManual = new Components\ProductCreateManual(
+$productCreateManual = new \KintsugiTax\SDK\Models\V1\ProductCreateManual(
     externalId: 'prod_001',
     name: 'T-shirts',
     description: 'Common items of everyday wearing apparel designed for human use, covering a wide variety of non-specialized garments.',
-    status: Components\ProductStatusEnum::Approved,
-    productCategory: Components\PublicProductCategoryEnum::Physical,
+    productStatusEnum: \KintsugiTax\SDK\Models\V1\ProductStatusEnum::Approved,
+    publicProductCategoryEnum: \KintsugiTax\SDK\Models\V1\PublicProductCategoryEnum::Physical,
     productSubcategory: 'General Clothing',
     taxExempt: false,
-    source: Components\SourceEnum::Bigcommerce,
+    sourceEnum: \KintsugiTax\SDK\Models\V1\SourceEnum::Bigcommerce,
 );
 
 $response = $sdk->products->createProductV1ProductsPost(
@@ -119,10 +119,10 @@ if ($response->productRead !== null) {
 
 ### Parameters
 
-| Parameter                                                                        | Type                                                                             | Required                                                                         | Description                                                                      | Example                                                                          |
-| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `productCreateManual`                                                            | [Components\ProductCreateManual](../../Models/Components/ProductCreateManual.md) | :heavy_check_mark:                                                               | N/A                                                                              |                                                                                  |
-| `xOrganizationId`                                                                | *string*                                                                         | :heavy_check_mark:                                                               | The unique identifier for the organization making the request                    | org_12345                                                                        |
+| Parameter                                                                                | Type                                                                                     | Required                                                                                 | Description                                                                              | Example                                                                                  |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `productCreateManual`                                                                    | [\KintsugiTax\SDK\Models\V1\ProductCreateManual](../../Models/v1/ProductCreateManual.md) | :heavy_check_mark:                                                                       | N/A                                                                                      |                                                                                          |
+| `xOrganizationId`                                                                        | *string*                                                                                 | :heavy_check_mark:                                                                       | The unique identifier for the organization making the request                            | org_12345                                                                                |
 
 ### Response
 
@@ -130,12 +130,12 @@ if ($response->productRead !== null) {
 
 ### Errors
 
-| Error Type                                                       | Status Code                                                      | Content Type                                                     |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
-| Errors\ErrorResponse                                             | 401                                                              | application/json                                                 |
-| Errors\BackendSrcProductsSchemasResponsesValidationErrorResponse | 422                                                              | application/json                                                 |
-| Errors\ErrorResponse                                             | 500                                                              | application/json                                                 |
-| Errors\APIException                                              | 4XX, 5XX                                                         | \*/\*                                                            |
+| Error Type                                                                           | Status Code                                                                          | Content Type                                                                         |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                             | 401                                                                                  | application/json                                                                     |
+| \KintsugiTax\SDK\Models\V1\BackendSrcProductsSchemasResponsesValidationErrorResponse | 422                                                                                  | application/json                                                                     |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                             | 500                                                                                  | application/json                                                                     |
+| Errors\APIException                                                                  | 4XX, 5XX                                                                             | \*/\*                                                                                |
 
 ## getProductCategoriesV1ProductsCategoriesGet
 
@@ -182,12 +182,12 @@ if ($response->responseGetProductCategoriesV1ProductsCategoriesGet !== null) {
 
 ### Errors
 
-| Error Type                                                       | Status Code                                                      | Content Type                                                     |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
-| Errors\ErrorResponse                                             | 401                                                              | application/json                                                 |
-| Errors\BackendSrcProductsSchemasResponsesValidationErrorResponse | 422                                                              | application/json                                                 |
-| Errors\ErrorResponse                                             | 500                                                              | application/json                                                 |
-| Errors\APIException                                              | 4XX, 5XX                                                         | \*/\*                                                            |
+| Error Type                                                                           | Status Code                                                                          | Content Type                                                                         |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                             | 401                                                                                  | application/json                                                                     |
+| \KintsugiTax\SDK\Models\V1\BackendSrcProductsSchemasResponsesValidationErrorResponse | 422                                                                                  | application/json                                                                     |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                             | 500                                                                                  | application/json                                                                     |
+| Errors\APIException                                                                  | 4XX, 5XX                                                                             | \*/\*                                                                                |
 
 ## get
 
@@ -237,12 +237,12 @@ if ($response->productRead !== null) {
 
 ### Errors
 
-| Error Type                                                       | Status Code                                                      | Content Type                                                     |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
-| Errors\ErrorResponse                                             | 401                                                              | application/json                                                 |
-| Errors\BackendSrcProductsSchemasResponsesValidationErrorResponse | 422                                                              | application/json                                                 |
-| Errors\ErrorResponse                                             | 500                                                              | application/json                                                 |
-| Errors\APIException                                              | 4XX, 5XX                                                         | \*/\*                                                            |
+| Error Type                                                                           | Status Code                                                                          | Content Type                                                                         |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                             | 401                                                                                  | application/json                                                                     |
+| \KintsugiTax\SDK\Models\V1\BackendSrcProductsSchemasResponsesValidationErrorResponse | 422                                                                                  | application/json                                                                     |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                             | 500                                                                                  | application/json                                                                     |
+| Errors\APIException                                                                  | 4XX, 5XX                                                                             | \*/\*                                                                                |
 
 ## update
 
@@ -262,7 +262,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -274,9 +274,9 @@ $sdk = SDK\SDK::builder()
 
 $response = $sdk->products->update(
     productId: '<id>',
-    requestBody: new Components\ProductUpdateV2(
+    requestBody: new \KintsugiTax\SDK\Models\V1\ProductUpdateV2(
         name: 'Updated T-Shirt',
-        status: Components\ProductStatusEnum::Approved,
+        productStatusEnum: \KintsugiTax\SDK\Models\V1\ProductStatusEnum::Approved,
         productCategory: 'Physical',
         productSubcategory: 'General Clothing',
         taxExempt: false,
@@ -295,11 +295,11 @@ if ($response->productRead !== null) {
 
 ### Parameters
 
-| Parameter                                                                                 | Type                                                                                      | Required                                                                                  | Description                                                                               | Example                                                                                   |
-| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `productId`                                                                               | *string*                                                                                  | :heavy_check_mark:                                                                        | Unique identifier of the product to be updated.                                           |                                                                                           |
-| `requestBody`                                                                             | [Components\ProductUpdate\|Components\ProductUpdateV2](../../Models/Operations/Product.md) | :heavy_check_mark:                                                                        | N/A                                                                                       |                                                                                           |
-| `xOrganizationId`                                                                         | *string*                                                                                  | :heavy_check_mark:                                                                        | The unique identifier for the organization making the request                             | org_12345                                                                                 |
+| Parameter                                                                                                                 | Type                                                                                                                      | Required                                                                                                                  | Description                                                                                                               | Example                                                                                                                   |
+| ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `productId`                                                                                                               | *string*                                                                                                                  | :heavy_check_mark:                                                                                                        | Unique identifier of the product to be updated.                                                                           |                                                                                                                           |
+| `requestBody`                                                                                                             | [\KintsugiTax\SDK\Models\V1\ProductUpdate\|\KintsugiTax\SDK\Models\V1\ProductUpdateV2](../../Models/Operations/Product.md) | :heavy_check_mark:                                                                                                        | N/A                                                                                                                       |                                                                                                                           |
+| `xOrganizationId`                                                                                                         | *string*                                                                                                                  | :heavy_check_mark:                                                                                                        | The unique identifier for the organization making the request                                                             | org_12345                                                                                                                 |
 
 ### Response
 
@@ -307,9 +307,9 @@ if ($response->productRead !== null) {
 
 ### Errors
 
-| Error Type                                                       | Status Code                                                      | Content Type                                                     |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
-| Errors\ErrorResponse                                             | 401                                                              | application/json                                                 |
-| Errors\BackendSrcProductsSchemasResponsesValidationErrorResponse | 422                                                              | application/json                                                 |
-| Errors\ErrorResponse                                             | 500                                                              | application/json                                                 |
-| Errors\APIException                                              | 4XX, 5XX                                                         | \*/\*                                                            |
+| Error Type                                                                           | Status Code                                                                          | Content Type                                                                         |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                             | 401                                                                                  | application/json                                                                     |
+| \KintsugiTax\SDK\Models\V1\BackendSrcProductsSchemasResponsesValidationErrorResponse | 422                                                                                  | application/json                                                                     |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                             | 500                                                                                  | application/json                                                                     |
+| Errors\APIException                                                                  | 4XX, 5XX                                                                             | \*/\*                                                                                |

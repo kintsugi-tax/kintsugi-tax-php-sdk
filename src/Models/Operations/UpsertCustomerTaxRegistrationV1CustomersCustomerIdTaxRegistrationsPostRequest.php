@@ -8,7 +8,6 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Utils\SpeakeasyMetadata;
 class UpsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsPostRequest
 {
@@ -21,10 +20,10 @@ class UpsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsPostRequ
 
     /**
      *
-     * @var \KintsugiTax\SDK\Models\Components\CustomerTaxRegistrationCreateUpdate $customerTaxRegistrationCreateUpdate
+     * @var \KintsugiTax\SDK\Models\V1\CustomerTaxRegistrationCreateUpdate $customerTaxRegistrationCreateUpdate
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
-    public Components\CustomerTaxRegistrationCreateUpdate $customerTaxRegistrationCreateUpdate;
+    public \KintsugiTax\SDK\Models\V1\CustomerTaxRegistrationCreateUpdate $customerTaxRegistrationCreateUpdate;
 
     /**
      * The unique identifier for the organization making the request
@@ -36,11 +35,11 @@ class UpsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsPostRequ
 
     /**
      * @param  string  $customerId
-     * @param  \KintsugiTax\SDK\Models\Components\CustomerTaxRegistrationCreateUpdate  $customerTaxRegistrationCreateUpdate
+     * @param  \KintsugiTax\SDK\Models\V1\CustomerTaxRegistrationCreateUpdate  $customerTaxRegistrationCreateUpdate
      * @param  ?string  $xOrganizationId
      * @phpstan-pure
      */
-    public function __construct(string $customerId, Components\CustomerTaxRegistrationCreateUpdate $customerTaxRegistrationCreateUpdate, ?string $xOrganizationId = null)
+    public function __construct(string $customerId, \KintsugiTax\SDK\Models\V1\CustomerTaxRegistrationCreateUpdate $customerTaxRegistrationCreateUpdate, ?string $xOrganizationId = null)
     {
         $this->customerId = $customerId;
         $this->customerTaxRegistrationCreateUpdate = $customerTaxRegistrationCreateUpdate;

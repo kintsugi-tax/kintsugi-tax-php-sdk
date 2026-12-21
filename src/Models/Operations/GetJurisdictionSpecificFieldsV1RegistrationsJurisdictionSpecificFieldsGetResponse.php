@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
+
 class GetJurisdictionSpecificFieldsV1RegistrationsJurisdictionSpecificFieldsGetResponse
 {
     /**
@@ -35,18 +35,18 @@ class GetJurisdictionSpecificFieldsV1RegistrationsJurisdictionSpecificFieldsGetR
     /**
      * Successful Response
      *
-     * @var ?\KintsugiTax\SDK\Models\Components\CustomerJurisdictionSpecificFieldsResponse $customerJurisdictionSpecificFieldsResponse
+     * @var ?\KintsugiTax\SDK\Models\V1\CustomerJurisdictionSpecificFieldsResponse $customerJurisdictionSpecificFieldsResponse
      */
-    public ?Components\CustomerJurisdictionSpecificFieldsResponse $customerJurisdictionSpecificFieldsResponse = null;
+    public ?\KintsugiTax\SDK\Models\V1\CustomerJurisdictionSpecificFieldsResponse $customerJurisdictionSpecificFieldsResponse = null;
 
     /**
      * @param  string  $contentType
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
-     * @param  ?\KintsugiTax\SDK\Models\Components\CustomerJurisdictionSpecificFieldsResponse  $customerJurisdictionSpecificFieldsResponse
+     * @param  ?\KintsugiTax\SDK\Models\V1\CustomerJurisdictionSpecificFieldsResponse  $customerJurisdictionSpecificFieldsResponse
      * @phpstan-pure
      */
-    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\CustomerJurisdictionSpecificFieldsResponse $customerJurisdictionSpecificFieldsResponse = null)
+    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?\KintsugiTax\SDK\Models\V1\CustomerJurisdictionSpecificFieldsResponse $customerJurisdictionSpecificFieldsResponse = null)
     {
         $this->contentType = $contentType;
         $this->statusCode = $statusCode;

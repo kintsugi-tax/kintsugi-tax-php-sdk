@@ -8,7 +8,6 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Utils\SpeakeasyMetadata;
 class UpdateTransactionV1TransactionsTransactionIdPutRequest
 {
@@ -21,10 +20,10 @@ class UpdateTransactionV1TransactionsTransactionIdPutRequest
 
     /**
      *
-     * @var \KintsugiTax\SDK\Models\Components\TransactionUpdate $transactionUpdate
+     * @var \KintsugiTax\SDK\Models\V1\TransactionUpdate $transactionUpdate
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
-    public Components\TransactionUpdate $transactionUpdate;
+    public \KintsugiTax\SDK\Models\V1\TransactionUpdate $transactionUpdate;
 
     /**
      * The unique identifier for the organization making the request
@@ -36,11 +35,11 @@ class UpdateTransactionV1TransactionsTransactionIdPutRequest
 
     /**
      * @param  string  $transactionId
-     * @param  \KintsugiTax\SDK\Models\Components\TransactionUpdate  $transactionUpdate
+     * @param  \KintsugiTax\SDK\Models\V1\TransactionUpdate  $transactionUpdate
      * @param  ?string  $xOrganizationId
      * @phpstan-pure
      */
-    public function __construct(string $transactionId, Components\TransactionUpdate $transactionUpdate, ?string $xOrganizationId = null)
+    public function __construct(string $transactionId, \KintsugiTax\SDK\Models\V1\TransactionUpdate $transactionUpdate, ?string $xOrganizationId = null)
     {
         $this->transactionId = $transactionId;
         $this->transactionUpdate = $transactionUpdate;

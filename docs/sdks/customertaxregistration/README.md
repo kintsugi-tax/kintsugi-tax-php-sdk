@@ -20,7 +20,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -28,7 +28,7 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$customerTaxRegistrationCreateUpdate = new Components\CustomerTaxRegistrationCreateUpdate(
+$customerTaxRegistrationCreateUpdate = new \KintsugiTax\SDK\Models\V1\CustomerTaxRegistrationCreateUpdate(
     taxId: '1234567890',
 );
 
@@ -46,11 +46,11 @@ if ($response->customerTaxRegistrationRead !== null) {
 
 ### Parameters
 
-| Parameter                                                                                                        | Type                                                                                                             | Required                                                                                                         | Description                                                                                                      | Example                                                                                                          |
-| ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `customerId`                                                                                                     | *string*                                                                                                         | :heavy_check_mark:                                                                                               | N/A                                                                                                              |                                                                                                                  |
-| `customerTaxRegistrationCreateUpdate`                                                                            | [Components\CustomerTaxRegistrationCreateUpdate](../../Models/Components/CustomerTaxRegistrationCreateUpdate.md) | :heavy_check_mark:                                                                                               | N/A                                                                                                              |                                                                                                                  |
-| `xOrganizationId`                                                                                                | *string*                                                                                                         | :heavy_check_mark:                                                                                               | The unique identifier for the organization making the request                                                    | org_12345                                                                                                        |
+| Parameter                                                                                                                | Type                                                                                                                     | Required                                                                                                                 | Description                                                                                                              | Example                                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `customerId`                                                                                                             | *string*                                                                                                                 | :heavy_check_mark:                                                                                                       | N/A                                                                                                                      |                                                                                                                          |
+| `customerTaxRegistrationCreateUpdate`                                                                                    | [\KintsugiTax\SDK\Models\V1\CustomerTaxRegistrationCreateUpdate](../../Models/v1/CustomerTaxRegistrationCreateUpdate.md) | :heavy_check_mark:                                                                                                       | N/A                                                                                                                      |                                                                                                                          |
+| `xOrganizationId`                                                                                                        | *string*                                                                                                                 | :heavy_check_mark:                                                                                                       | The unique identifier for the organization making the request                                                            | org_12345                                                                                                                |
 
 ### Response
 
@@ -58,7 +58,7 @@ if ($response->customerTaxRegistrationRead !== null) {
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| Errors\HTTPValidationError | 422                        | application/json           |
-| Errors\APIException        | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                     | Status Code                                    | Content Type                                   |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\HTTPValidationError | 422                                            | application/json                               |
+| Errors\APIException                            | 4XX, 5XX                                       | \*/\*                                          |

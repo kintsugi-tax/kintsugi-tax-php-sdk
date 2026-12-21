@@ -8,16 +8,15 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Utils\SpeakeasyMetadata;
 class CreateBackFilingRequestV1FilingsBackFilingRequestPostRequest
 {
     /**
      *
-     * @var \KintsugiTax\SDK\Models\Components\BackFilingRequestCreate $backFilingRequestCreate
+     * @var \KintsugiTax\SDK\Models\V1\BackFilingRequestCreate $backFilingRequestCreate
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
-    public Components\BackFilingRequestCreate $backFilingRequestCreate;
+    public \KintsugiTax\SDK\Models\V1\BackFilingRequestCreate $backFilingRequestCreate;
 
     /**
      *
@@ -27,11 +26,11 @@ class CreateBackFilingRequestV1FilingsBackFilingRequestPostRequest
     public ?string $xOrganizationId;
 
     /**
-     * @param  \KintsugiTax\SDK\Models\Components\BackFilingRequestCreate  $backFilingRequestCreate
+     * @param  \KintsugiTax\SDK\Models\V1\BackFilingRequestCreate  $backFilingRequestCreate
      * @param  ?string  $xOrganizationId
      * @phpstan-pure
      */
-    public function __construct(Components\BackFilingRequestCreate $backFilingRequestCreate, ?string $xOrganizationId = null)
+    public function __construct(\KintsugiTax\SDK\Models\V1\BackFilingRequestCreate $backFilingRequestCreate, ?string $xOrganizationId = null)
     {
         $this->backFilingRequestCreate = $backFilingRequestCreate;
         $this->xOrganizationId = $xOrganizationId;

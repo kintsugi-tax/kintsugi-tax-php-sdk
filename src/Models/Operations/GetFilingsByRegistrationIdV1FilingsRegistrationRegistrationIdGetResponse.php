@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
+
 class GetFilingsByRegistrationIdV1FilingsRegistrationRegistrationIdGetResponse
 {
     /**
@@ -35,18 +35,18 @@ class GetFilingsByRegistrationIdV1FilingsRegistrationRegistrationIdGetResponse
     /**
      * Successfully retrieved filings
      *
-     * @var ?\KintsugiTax\SDK\Models\Components\PageFilingRead $pageFilingRead
+     * @var ?\KintsugiTax\SDK\Models\V1\PageFilingRead $pageFilingRead
      */
-    public ?Components\PageFilingRead $pageFilingRead = null;
+    public ?\KintsugiTax\SDK\Models\V1\PageFilingRead $pageFilingRead = null;
 
     /**
      * @param  string  $contentType
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
-     * @param  ?\KintsugiTax\SDK\Models\Components\PageFilingRead  $pageFilingRead
+     * @param  ?\KintsugiTax\SDK\Models\V1\PageFilingRead  $pageFilingRead
      * @phpstan-pure
      */
-    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\PageFilingRead $pageFilingRead = null)
+    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?\KintsugiTax\SDK\Models\V1\PageFilingRead $pageFilingRead = null)
     {
         $this->contentType = $contentType;
         $this->statusCode = $statusCode;

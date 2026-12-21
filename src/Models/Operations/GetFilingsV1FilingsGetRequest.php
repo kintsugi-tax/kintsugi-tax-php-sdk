@@ -9,7 +9,6 @@ declare(strict_types=1);
 namespace KintsugiTax\SDK\Models\Operations;
 
 use Brick\DateTime\LocalDate;
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Utils\SpeakeasyMetadata;
 class GetFilingsV1FilingsGetRequest
 {
@@ -80,7 +79,7 @@ class GetFilingsV1FilingsGetRequest
     /**
      * Filter filings by country code in ISO 3166-1 alpha-2 format (e.g., US).
      *
-     * @var ?array<\KintsugiTax\SDK\Models\Components\CountryCodeEnum|string> $countryCode
+     * @var ?array<\KintsugiTax\SDK\Models\V1\CountryCodeEnum|string> $countryCode
      */
     #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=country_code')]
     public ?array $countryCode = null;
@@ -130,7 +129,7 @@ class GetFilingsV1FilingsGetRequest
      * @param  ?LocalDate  $dateFiledLte
      * @param  ?string  $orderBy
      * @param  ?string  $stateCode
-     * @param  ?array<\KintsugiTax\SDK\Models\Components\CountryCodeEnum|string>  $countryCode
+     * @param  ?array<\KintsugiTax\SDK\Models\V1\CountryCodeEnum|string>  $countryCode
      * @param  ?string  $filingCategoryIn
      * @param  ?string  $taxTypeIn
      * @phpstan-pure

@@ -10,7 +10,7 @@ namespace KintsugiTax\SDK;
 
 
 
-/** SDK - Kintsugi Customer API: Publicly documented Kintsugi Customer API endpoints. The source (openapi/_source/openapi-master.json) is the platform spec filtered to the documented customer surface (openapi/customer-endpoints.json); scripts/build-specs.mjs re-applies that filter here. Do not edit by hand. */
+/** SDK - Kintsugi Customer and Tenanted APIs: Publicly documented Kintsugi Customer API and Tenanted API operations. Customer operations follow developer-docs openapi/customer-endpoints.json. Tenanted operations follow openapi/tenanted-endpoints.json after excluding partner-only operations. Do not edit by hand. */
 class SDK
 {
     public const SERVERS = [
@@ -38,6 +38,8 @@ class SDK
 
     public Transactions $transactions;
 
+    public Tenanted $tenanted;
+
     /**
      * Returns a new instance of the SDK builder used to configure and create the SDK instance.
      *
@@ -64,6 +66,7 @@ class SDK
         $this->registrations = new Registrations($this->sdkConfiguration);
         $this->taxEstimation = new TaxEstimation($this->sdkConfiguration);
         $this->transactions = new Transactions($this->sdkConfiguration);
+        $this->tenanted = new Tenanted($this->sdkConfiguration);
         $this->initHooks();
 
     }

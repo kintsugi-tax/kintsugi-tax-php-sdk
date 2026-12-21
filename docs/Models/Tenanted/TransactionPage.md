@@ -1,0 +1,14 @@
+# TransactionPage
+
+A keyset-paginated page of transactions.
+
+
+## Fields
+
+| Field                                                                                       | Type                                                                                        | Required                                                                                    | Description                                                                                 |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `items`                                                                                     | array<[\KintsugiTax\SDK\Models\Tenanted\Transaction](../../Models/tenanted/Transaction.md)> | :heavy_check_mark:                                                                          | The transactions on this page.                                                              |
+| `nextCursor`                                                                                | *?string*                                                                                   | :heavy_minus_sign:                                                                          | Opaque cursor for the next page, or `null` on the last page. Pass it back as `cursor`.      |
+| `previousCursor`                                                                            | *?string*                                                                                   | :heavy_minus_sign:                                                                          | Opaque cursor for the previous page, or `null` on the first page. Pass it back as `cursor`. |
+| `hasMore`                                                                                   | *?bool*                                                                                     | :heavy_minus_sign:                                                                          | Whether a page exists after this one.                                                       |
+| `hasPrevious`                                                                               | *?bool*                                                                                     | :heavy_minus_sign:                                                                          | Whether a page exists before this one.                                                      |

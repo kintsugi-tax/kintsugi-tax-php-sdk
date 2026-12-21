@@ -8,16 +8,15 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Utils\SpeakeasyMetadata;
 class CreatePhysicalNexusV1NexusPhysicalNexusPostRequest
 {
     /**
      *
-     * @var \KintsugiTax\SDK\Models\Components\PhysicalNexusCreate $physicalNexusCreate
+     * @var \KintsugiTax\SDK\Models\V1\PhysicalNexusCreate $physicalNexusCreate
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
-    public Components\PhysicalNexusCreate $physicalNexusCreate;
+    public \KintsugiTax\SDK\Models\V1\PhysicalNexusCreate $physicalNexusCreate;
 
     /**
      * The unique identifier for the organization making the request
@@ -28,11 +27,11 @@ class CreatePhysicalNexusV1NexusPhysicalNexusPostRequest
     public ?string $xOrganizationId;
 
     /**
-     * @param  \KintsugiTax\SDK\Models\Components\PhysicalNexusCreate  $physicalNexusCreate
+     * @param  \KintsugiTax\SDK\Models\V1\PhysicalNexusCreate  $physicalNexusCreate
      * @param  ?string  $xOrganizationId
      * @phpstan-pure
      */
-    public function __construct(Components\PhysicalNexusCreate $physicalNexusCreate, ?string $xOrganizationId = null)
+    public function __construct(\KintsugiTax\SDK\Models\V1\PhysicalNexusCreate $physicalNexusCreate, ?string $xOrganizationId = null)
     {
         $this->physicalNexusCreate = $physicalNexusCreate;
         $this->xOrganizationId = $xOrganizationId;

@@ -8,7 +8,6 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Utils\SpeakeasyMetadata;
 class UploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostRequest
 {
@@ -22,10 +21,10 @@ class UploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostRequest
 
     /**
      *
-     * @var \KintsugiTax\SDK\Models\Components\BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost $bodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost
+     * @var \KintsugiTax\SDK\Models\V1\BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost $bodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost
      */
     #[SpeakeasyMetadata('request:mediaType=multipart/form-data')]
-    public Components\BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost $bodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost;
+    public \KintsugiTax\SDK\Models\V1\BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost $bodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost;
 
     /**
      * The unique identifier for the organization making the request
@@ -37,11 +36,11 @@ class UploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostRequest
 
     /**
      * @param  string  $exemptionId
-     * @param  \KintsugiTax\SDK\Models\Components\BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost  $bodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost
+     * @param  \KintsugiTax\SDK\Models\V1\BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost  $bodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost
      * @param  ?string  $xOrganizationId
      * @phpstan-pure
      */
-    public function __construct(string $exemptionId, Components\BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost $bodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost, ?string $xOrganizationId = null)
+    public function __construct(string $exemptionId, \KintsugiTax\SDK\Models\V1\BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost $bodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost, ?string $xOrganizationId = null)
     {
         $this->exemptionId = $exemptionId;
         $this->bodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost = $bodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost;

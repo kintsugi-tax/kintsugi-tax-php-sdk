@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
+
 class UploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostResponse
 {
     /**
@@ -35,18 +35,18 @@ class UploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostRe
     /**
      * Successful Response
      *
-     * @var ?\KintsugiTax\SDK\Models\Components\Attachment $attachment
+     * @var ?\KintsugiTax\SDK\Models\V1\Attachment $attachment
      */
-    public ?Components\Attachment $attachment = null;
+    public ?\KintsugiTax\SDK\Models\V1\Attachment $attachment = null;
 
     /**
      * @param  string  $contentType
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
-     * @param  ?\KintsugiTax\SDK\Models\Components\Attachment  $attachment
+     * @param  ?\KintsugiTax\SDK\Models\V1\Attachment  $attachment
      * @phpstan-pure
      */
-    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\Attachment $attachment = null)
+    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?\KintsugiTax\SDK\Models\V1\Attachment $attachment = null)
     {
         $this->contentType = $contentType;
         $this->statusCode = $statusCode;

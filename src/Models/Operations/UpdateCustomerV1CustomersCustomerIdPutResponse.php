@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
+
 class UpdateCustomerV1CustomersCustomerIdPutResponse
 {
     /**
@@ -35,18 +35,18 @@ class UpdateCustomerV1CustomersCustomerIdPutResponse
     /**
      * Successfully updated customer
      *
-     * @var ?\KintsugiTax\SDK\Models\Components\CustomerRead $customerRead
+     * @var ?\KintsugiTax\SDK\Models\V1\CustomerRead $customerRead
      */
-    public ?Components\CustomerRead $customerRead = null;
+    public ?\KintsugiTax\SDK\Models\V1\CustomerRead $customerRead = null;
 
     /**
      * @param  string  $contentType
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
-     * @param  ?\KintsugiTax\SDK\Models\Components\CustomerRead  $customerRead
+     * @param  ?\KintsugiTax\SDK\Models\V1\CustomerRead  $customerRead
      * @phpstan-pure
      */
-    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\CustomerRead $customerRead = null)
+    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?\KintsugiTax\SDK\Models\V1\CustomerRead $customerRead = null)
     {
         $this->contentType = $contentType;
         $this->statusCode = $statusCode;

@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
+
 class ListRegistrationJurisdictionsV1RegistrationsJurisdictionsGetResponse
 {
     /**
@@ -35,7 +35,7 @@ class ListRegistrationJurisdictionsV1RegistrationsJurisdictionsGetResponse
     /**
      * Successful Response
      *
-     * @var ?array<\KintsugiTax\SDK\Models\Components\RegistrationJurisdictionOptionRead> $responseListRegistrationJurisdictionsV1RegistrationsJurisdictionsGet
+     * @var ?array<\KintsugiTax\SDK\Models\V1\RegistrationJurisdictionOptionRead> $responseListRegistrationJurisdictionsV1RegistrationsJurisdictionsGet
      */
     public ?array $responseListRegistrationJurisdictionsV1RegistrationsJurisdictionsGet = null;
 
@@ -43,7 +43,7 @@ class ListRegistrationJurisdictionsV1RegistrationsJurisdictionsGetResponse
      * @param  string  $contentType
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
-     * @param  ?array<\KintsugiTax\SDK\Models\Components\RegistrationJurisdictionOptionRead>  $responseListRegistrationJurisdictionsV1RegistrationsJurisdictionsGet
+     * @param  ?array<\KintsugiTax\SDK\Models\V1\RegistrationJurisdictionOptionRead>  $responseListRegistrationJurisdictionsV1RegistrationsJurisdictionsGet
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?array $responseListRegistrationJurisdictionsV1RegistrationsJurisdictionsGet = null)

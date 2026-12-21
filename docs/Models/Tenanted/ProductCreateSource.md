@@ -1,0 +1,85 @@
+# ProductCreateSource
+
+Origin system of the product (e.g. API, SHOPIFY). Defaults to OTHER. Must be a supported public source; unsupported values are rejected.
+
+
+## Values
+
+| Name                    | Value                   |
+| ----------------------- | ----------------------- |
+| `Acumatica`             | ACUMATICA               |
+| `Airwallex`             | AIRWALLEX               |
+| `Amazon`                | AMAZON                  |
+| `Api`                   | API                     |
+| `AppleAppStore`         | APPLE_APP_STORE         |
+| `Bestbuy`               | BESTBUY                 |
+| `Bigcommerce`           | BIGCOMMERCE             |
+| `BillCom`               | BILL_COM                |
+| `Bunny`                 | BUNNY                   |
+| `Campfire`              | CAMPFIRE                |
+| `Chargebee`             | CHARGEBEE               |
+| `Checkoutchamp`         | CHECKOUTCHAMP           |
+| `Deel`                  | DEEL                    |
+| `Dualentry`             | DUALENTRY               |
+| `Ebay`                  | EBAY                    |
+| `Ecwid`                 | ECWID                   |
+| `Etsy`                  | ETSY                    |
+| `Facebook`              | FACEBOOK                |
+| `Faire`                 | FAIRE                   |
+| `Freshbooks`            | FRESHBOOKS              |
+| `FrisbiiBilling`        | FRISBII_BILLING         |
+| `Fulfil`                | FULFIL                  |
+| `GoogleAppStore`        | GOOGLE_APP_STORE        |
+| `GoogleExpress`         | GOOGLE_EXPRESS          |
+| `Groupon`               | GROUPON                 |
+| `Gusto`                 | GUSTO                   |
+| `Hyperline`             | HYPERLINE               |
+| `Instagram`             | INSTAGRAM               |
+| `IntuitEnterpriseSuite` | INTUIT_ENTERPRISE_SUITE |
+| `Kickstarter`           | KICKSTARTER             |
+| `KillBill`              | KILL_BILL               |
+| `Macys`                 | MACYS                   |
+| `Magento`               | MAGENTO                 |
+| `Maxio`                 | MAXIO                   |
+| `MercadoLibre`          | MERCADO_LIBRE           |
+| `MicrosoftDynamics365`  | MICROSOFT_DYNAMICS_365  |
+| `Modalyst`              | MODALYST                |
+| `Netsuite`              | NETSUITE                |
+| `Newegg`                | NEWEGG                  |
+| `Nocnoc`                | NOCNOC                  |
+| `Nordstrom`             | NORDSTROM               |
+| `Odoo`                  | ODOO                    |
+| `Openmeter`             | OPENMETER               |
+| `Orb`                   | ORB                     |
+| `Ordway`                | ORDWAY                  |
+| `Other`                 | OTHER                   |
+| `Paypal`                | PAYPAL                  |
+| `Pinterest`             | PINTEREST               |
+| `Plentyone`             | PLENTYONE               |
+| `Quickbooks`            | QUICKBOOKS              |
+| `Recurly`               | RECURLY                 |
+| `Rillet`                | RILLET                  |
+| `Rippling`              | RIPPLING                |
+| `SageIntacct`           | SAGE-INTACCT            |
+| `Saleor`                | SALEOR                  |
+| `Salesforce`            | SALESFORCE              |
+| `Shopify`               | SHOPIFY                 |
+| `Shopline`              | SHOPLINE                |
+| `Shopware`              | SHOPWARE                |
+| `Squarespace`           | SQUARESPACE             |
+| `Stripe`                | STRIPE                  |
+| `Target`                | TARGET                  |
+| `Tiktok`                | TIKTOK                  |
+| `Unleashed`             | UNLEASHED               |
+| `VertexOSeries`         | VERTEX_O_SERIES         |
+| `Walmart`               | WALMART                 |
+| `Wayfair`               | WAYFAIR                 |
+| `Wish`                  | WISH                    |
+| `Wix`                   | WIX                     |
+| `Woocommerce`           | WOOCOMMERCE             |
+| `Xero`                  | XERO                    |
+| `Zenskar`               | ZENSKAR                 |
+| `Zoho`                  | ZOHO                    |
+| `ZohoBilling`           | ZOHO_BILLING            |
+| `ZohoBooks`             | ZOHO_BOOKS              |
+| `Zuora`                 | ZUORA                   |

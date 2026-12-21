@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
+
 class GetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGetResponse
 {
     /**
@@ -35,7 +35,7 @@ class GetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGetResponse
     /**
      * Successful Response
      *
-     * @var ?array<\KintsugiTax\SDK\Models\Components\PhysicalNexusCategories> $responseGetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGet
+     * @var ?array<\KintsugiTax\SDK\Models\V1\PhysicalNexusCategories> $responseGetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGet
      */
     public ?array $responseGetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGet = null;
 
@@ -43,7 +43,7 @@ class GetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGetResponse
      * @param  string  $contentType
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
-     * @param  ?array<\KintsugiTax\SDK\Models\Components\PhysicalNexusCategories>  $responseGetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGet
+     * @param  ?array<\KintsugiTax\SDK\Models\V1\PhysicalNexusCategories>  $responseGetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGet
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?array $responseGetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGet = null)

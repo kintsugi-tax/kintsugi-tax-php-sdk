@@ -1,0 +1,12 @@
+# AddressesUpdate
+
+Any subset of company / business / mailing addresses.
+
+
+## Fields
+
+| Field                                                                                                   | Type                                                                                                    | Required                                                                                                | Description                                                                                             |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `company`                                                                                               | [?\KintsugiTax\SDK\Models\Tenanted\CompanyAddressUpdate](../../Models/tenanted/CompanyAddressUpdate.md) | :heavy_minus_sign:                                                                                      | Legal / company address. Absent means no change.                                                        |
+| `business`                                                                                              | [?\KintsugiTax\SDK\Models\Tenanted\AddressUpdate](../../Models/tenanted/AddressUpdate.md)               | :heavy_minus_sign:                                                                                      | Primary business address. Absent means no change.                                                       |
+| `mailing`                                                                                               | [?\KintsugiTax\SDK\Models\Tenanted\AddressUpdate](../../Models/tenanted/AddressUpdate.md)               | :heavy_minus_sign:                                                                                      | Mailing address. Absent means no change.                                                                |

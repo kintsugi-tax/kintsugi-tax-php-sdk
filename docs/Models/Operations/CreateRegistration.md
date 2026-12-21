@@ -3,435 +3,435 @@
 
 ## Supported Types
 
-### `Components\AlabamaRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\AlabamaRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\AlabamaRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\AlabamaRegistrationPayload
 */
-Components\AlabamaRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\AlabamaRegistrationPayload $value = /* values here */
 ```
 
-### `Components\ArizonaRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\ArizonaRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\ArizonaRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\ArizonaRegistrationPayload
 */
-Components\ArizonaRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\ArizonaRegistrationPayload $value = /* values here */
 ```
 
-### `Components\ArkansasRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\ArkansasRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\ArkansasRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\ArkansasRegistrationPayload
 */
-Components\ArkansasRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\ArkansasRegistrationPayload $value = /* values here */
 ```
 
-### `Components\CaliforniaRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\CaliforniaRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\CaliforniaRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\CaliforniaRegistrationPayload
 */
-Components\CaliforniaRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\CaliforniaRegistrationPayload $value = /* values here */
 ```
 
-### `Components\ConnecticutRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\ConnecticutRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\ConnecticutRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\ConnecticutRegistrationPayload
 */
-Components\ConnecticutRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\ConnecticutRegistrationPayload $value = /* values here */
 ```
 
-### `Components\DistrictOfColumbiaRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\DistrictOfColumbiaRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\DistrictOfColumbiaRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\DistrictOfColumbiaRegistrationPayload
 */
-Components\DistrictOfColumbiaRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\DistrictOfColumbiaRegistrationPayload $value = /* values here */
 ```
 
-### `Components\GeorgiaRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\GeorgiaRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\GeorgiaRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\GeorgiaRegistrationPayload
 */
-Components\GeorgiaRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\GeorgiaRegistrationPayload $value = /* values here */
 ```
 
-### `Components\HawaiiRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\HawaiiRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\HawaiiRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\HawaiiRegistrationPayload
 */
-Components\HawaiiRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\HawaiiRegistrationPayload $value = /* values here */
 ```
 
-### `Components\IdahoRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\IdahoRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\IdahoRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\IdahoRegistrationPayload
 */
-Components\IdahoRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\IdahoRegistrationPayload $value = /* values here */
 ```
 
-### `Components\IllinoisRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\IllinoisRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\IllinoisRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\IllinoisRegistrationPayload
 */
-Components\IllinoisRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\IllinoisRegistrationPayload $value = /* values here */
 ```
 
-### `Components\IndianaRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\IndianaRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\IndianaRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\IndianaRegistrationPayload
 */
-Components\IndianaRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\IndianaRegistrationPayload $value = /* values here */
 ```
 
-### `Components\IowaRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\IowaRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\IowaRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\IowaRegistrationPayload
 */
-Components\IowaRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\IowaRegistrationPayload $value = /* values here */
 ```
 
-### `Components\KansasRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\KansasRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\KansasRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\KansasRegistrationPayload
 */
-Components\KansasRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\KansasRegistrationPayload $value = /* values here */
 ```
 
-### `Components\MassachusettsRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\MassachusettsRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\MassachusettsRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\MassachusettsRegistrationPayload
 */
-Components\MassachusettsRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\MassachusettsRegistrationPayload $value = /* values here */
 ```
 
-### `Components\MississippiRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\MississippiRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\MississippiRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\MississippiRegistrationPayload
 */
-Components\MississippiRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\MississippiRegistrationPayload $value = /* values here */
 ```
 
-### `Components\MichiganRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\MichiganRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\MichiganRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\MichiganRegistrationPayload
 */
-Components\MichiganRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\MichiganRegistrationPayload $value = /* values here */
 ```
 
-### `Components\MissouriRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\MissouriRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\MissouriRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\MissouriRegistrationPayload
 */
-Components\MissouriRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\MissouriRegistrationPayload $value = /* values here */
 ```
 
-### `Components\TennesseeRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\TennesseeRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\TennesseeRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\TennesseeRegistrationPayload
 */
-Components\TennesseeRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\TennesseeRegistrationPayload $value = /* values here */
 ```
 
-### `Components\TexasRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\TexasRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\TexasRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\TexasRegistrationPayload
 */
-Components\TexasRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\TexasRegistrationPayload $value = /* values here */
 ```
 
-### `Components\UtahRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\UtahRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\UtahRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\UtahRegistrationPayload
 */
-Components\UtahRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\UtahRegistrationPayload $value = /* values here */
 ```
 
-### `Components\VermontRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\VermontRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\VermontRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\VermontRegistrationPayload
 */
-Components\VermontRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\VermontRegistrationPayload $value = /* values here */
 ```
 
-### `Components\VirginiaRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\VirginiaRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\VirginiaRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\VirginiaRegistrationPayload
 */
-Components\VirginiaRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\VirginiaRegistrationPayload $value = /* values here */
 ```
 
-### `Components\WashingtonRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\WashingtonRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\WashingtonRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\WashingtonRegistrationPayload
 */
-Components\WashingtonRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\WashingtonRegistrationPayload $value = /* values here */
 ```
 
-### `Components\WestVirginiaRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\WestVirginiaRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\WestVirginiaRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\WestVirginiaRegistrationPayload
 */
-Components\WestVirginiaRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\WestVirginiaRegistrationPayload $value = /* values here */
 ```
 
-### `Components\WisconsinRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\WisconsinRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\WisconsinRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\WisconsinRegistrationPayload
 */
-Components\WisconsinRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\WisconsinRegistrationPayload $value = /* values here */
 ```
 
-### `Components\MaineRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\MaineRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\MaineRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\MaineRegistrationPayload
 */
-Components\MaineRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\MaineRegistrationPayload $value = /* values here */
 ```
 
-### `Components\MinnesotaRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\MinnesotaRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\MinnesotaRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\MinnesotaRegistrationPayload
 */
-Components\MinnesotaRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\MinnesotaRegistrationPayload $value = /* values here */
 ```
 
-### `Components\RegistrationCreatePayload`
+### `\KintsugiTax\SDK\Models\V1\RegistrationCreatePayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\RegistrationCreatePayload
+* @var \KintsugiTax\SDK\Models\V1\RegistrationCreatePayload
 */
-Components\RegistrationCreatePayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\RegistrationCreatePayload $value = /* values here */
 ```
 
-### `Components\OSSRegistrationCreatePayload`
+### `\KintsugiTax\SDK\Models\V1\OSSRegistrationCreatePayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\OSSRegistrationCreatePayload
+* @var \KintsugiTax\SDK\Models\V1\OSSRegistrationCreatePayload
 */
-Components\OSSRegistrationCreatePayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\OSSRegistrationCreatePayload $value = /* values here */
 ```
 
-### `Components\SSTRegistrationCreatePayload`
+### `\KintsugiTax\SDK\Models\V1\SSTRegistrationCreatePayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\SSTRegistrationCreatePayload
+* @var \KintsugiTax\SDK\Models\V1\SSTRegistrationCreatePayload
 */
-Components\SSTRegistrationCreatePayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\SSTRegistrationCreatePayload $value = /* values here */
 ```
 
-### `Components\KentuckyRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\KentuckyRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\KentuckyRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\KentuckyRegistrationPayload
 */
-Components\KentuckyRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\KentuckyRegistrationPayload $value = /* values here */
 ```
 
-### `Components\MarylandRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\MarylandRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\MarylandRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\MarylandRegistrationPayload
 */
-Components\MarylandRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\MarylandRegistrationPayload $value = /* values here */
 ```
 
-### `Components\NebraskaRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\NebraskaRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\NebraskaRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\NebraskaRegistrationPayload
 */
-Components\NebraskaRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\NebraskaRegistrationPayload $value = /* values here */
 ```
 
-### `Components\NevadaRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\NevadaRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\NevadaRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\NevadaRegistrationPayload
 */
-Components\NevadaRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\NevadaRegistrationPayload $value = /* values here */
 ```
 
-### `Components\NewJerseyRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\NewJerseyRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\NewJerseyRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\NewJerseyRegistrationPayload
 */
-Components\NewJerseyRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\NewJerseyRegistrationPayload $value = /* values here */
 ```
 
-### `Components\NewMexicoRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\NewMexicoRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\NewMexicoRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\NewMexicoRegistrationPayload
 */
-Components\NewMexicoRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\NewMexicoRegistrationPayload $value = /* values here */
 ```
 
-### `Components\NewYorkRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\NewYorkRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\NewYorkRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\NewYorkRegistrationPayload
 */
-Components\NewYorkRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\NewYorkRegistrationPayload $value = /* values here */
 ```
 
-### `Components\NorthDakotaRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\NorthDakotaRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\NorthDakotaRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\NorthDakotaRegistrationPayload
 */
-Components\NorthDakotaRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\NorthDakotaRegistrationPayload $value = /* values here */
 ```
 
-### `Components\SouthCarolinaRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\SouthCarolinaRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\SouthCarolinaRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\SouthCarolinaRegistrationPayload
 */
-Components\SouthCarolinaRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\SouthCarolinaRegistrationPayload $value = /* values here */
 ```
 
-### `Components\OklahomaRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\OklahomaRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\OklahomaRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\OklahomaRegistrationPayload
 */
-Components\OklahomaRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\OklahomaRegistrationPayload $value = /* values here */
 ```
 
-### `Components\LouisianaRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\LouisianaRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\LouisianaRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\LouisianaRegistrationPayload
 */
-Components\LouisianaRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\LouisianaRegistrationPayload $value = /* values here */
 ```
 
-### `Components\OhioRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\OhioRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\OhioRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\OhioRegistrationPayload
 */
-Components\OhioRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\OhioRegistrationPayload $value = /* values here */
 ```
 
-### `Components\PennsylvaniaRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\PennsylvaniaRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\PennsylvaniaRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\PennsylvaniaRegistrationPayload
 */
-Components\PennsylvaniaRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\PennsylvaniaRegistrationPayload $value = /* values here */
 ```
 
-### `Components\RhodeIslandRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\RhodeIslandRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\RhodeIslandRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\RhodeIslandRegistrationPayload
 */
-Components\RhodeIslandRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\RhodeIslandRegistrationPayload $value = /* values here */
 ```
 
-### `Components\SouthDakotaRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\SouthDakotaRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\SouthDakotaRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\SouthDakotaRegistrationPayload
 */
-Components\SouthDakotaRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\SouthDakotaRegistrationPayload $value = /* values here */
 ```
 
-### `Components\FloridaRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\FloridaRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\FloridaRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\FloridaRegistrationPayload
 */
-Components\FloridaRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\FloridaRegistrationPayload $value = /* values here */
 ```
 
-### `Components\NorthCarolinaRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\NorthCarolinaRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\NorthCarolinaRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\NorthCarolinaRegistrationPayload
 */
-Components\NorthCarolinaRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\NorthCarolinaRegistrationPayload $value = /* values here */
 ```
 
-### `Components\WyomingRegistrationPayload`
+### `\KintsugiTax\SDK\Models\V1\WyomingRegistrationPayload`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\WyomingRegistrationPayload
+* @var \KintsugiTax\SDK\Models\V1\WyomingRegistrationPayload
 */
-Components\WyomingRegistrationPayload $value = /* values here */
+\KintsugiTax\SDK\Models\V1\WyomingRegistrationPayload $value = /* values here */
 ```
 

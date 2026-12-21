@@ -23,7 +23,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -31,7 +31,7 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$request = new Components\AddressBase(
+$request = new \KintsugiTax\SDK\Models\V1\AddressBase(
     phone: '555-123-4567',
     street1: '1600 Amphitheatre Parkway',
     street2: 'Building 40',
@@ -39,7 +39,7 @@ $request = new Components\AddressBase(
     county: 'Santa Clara',
     state: 'CA',
     postalCode: '94043',
-    country: Components\CountryCodeEnum::Us,
+    country: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
     fullAddress: '1600 Amphitheatre Parkway, Mountain View, CA 94043',
 );
 
@@ -54,9 +54,9 @@ if ($response->response200SearchV1AddressValidationSearchPost !== null) {
 
 ### Parameters
 
-| Parameter                                                        | Type                                                             | Required                                                         | Description                                                      |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
-| `$request`                                                       | [Components\AddressBase](../../Models/Components/AddressBase.md) | :heavy_check_mark:                                               | The request object to use for the request.                       |
+| Parameter                                                                | Type                                                                     | Required                                                                 | Description                                                              |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `$request`                                                               | [\KintsugiTax\SDK\Models\V1\AddressBase](../../Models/v1/AddressBase.md) | :heavy_check_mark:                                                       | The request object to use for the request.                               |
 
 ### Response
 
@@ -64,12 +64,12 @@ if ($response->response200SearchV1AddressValidationSearchPost !== null) {
 
 ### Errors
 
-| Error Type                                                         | Status Code                                                        | Content Type                                                       |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| Errors\ErrorResponse                                               | 401                                                                | application/json                                                   |
-| Errors\BackendSrcAddressValidationResponsesValidationErrorResponse | 422                                                                | application/json                                                   |
-| Errors\ErrorResponse                                               | 500                                                                | application/json                                                   |
-| Errors\APIException                                                | 4XX, 5XX                                                           | \*/\*                                                              |
+| Error Type                                                                             | Status Code                                                                            | Content Type                                                                           |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                               | 401                                                                                    | application/json                                                                       |
+| \KintsugiTax\SDK\Models\V1\BackendSrcAddressValidationResponsesValidationErrorResponse | 422                                                                                    | application/json                                                                       |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                               | 500                                                                                    | application/json                                                                       |
+| Errors\APIException                                                                    | 4XX, 5XX                                                                               | \*/\*                                                                                  |
 
 ## suggestions
 
@@ -88,7 +88,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -96,7 +96,7 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$validationAddress = new Components\ValidationAddress(
+$validationAddress = new \KintsugiTax\SDK\Models\V1\ValidationAddress(
     line1: '1600 Amphitheatre Parkway',
     line2: '',
     line3: '',
@@ -121,10 +121,10 @@ if ($response->any !== null) {
 
 ### Parameters
 
-| Parameter                                                                    | Type                                                                         | Required                                                                     | Description                                                                  | Example                                                                      |
-| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `validationAddress`                                                          | [Components\ValidationAddress](../../Models/Components/ValidationAddress.md) | :heavy_check_mark:                                                           | N/A                                                                          |                                                                              |
-| `xOrganizationId`                                                            | *string*                                                                     | :heavy_check_mark:                                                           | The unique identifier for the organization making the request                | org_12345                                                                    |
+| Parameter                                                                            | Type                                                                                 | Required                                                                             | Description                                                                          | Example                                                                              |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `validationAddress`                                                                  | [\KintsugiTax\SDK\Models\V1\ValidationAddress](../../Models/v1/ValidationAddress.md) | :heavy_check_mark:                                                                   | N/A                                                                                  |                                                                                      |
+| `xOrganizationId`                                                                    | *string*                                                                             | :heavy_check_mark:                                                                   | The unique identifier for the organization making the request                        | org_12345                                                                            |
 
 ### Response
 
@@ -132,9 +132,9 @@ if ($response->any !== null) {
 
 ### Errors
 
-| Error Type                                                         | Status Code                                                        | Content Type                                                       |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| Errors\ErrorResponse                                               | 401                                                                | application/json                                                   |
-| Errors\BackendSrcAddressValidationResponsesValidationErrorResponse | 422                                                                | application/json                                                   |
-| Errors\ErrorResponse                                               | 500                                                                | application/json                                                   |
-| Errors\APIException                                                | 4XX, 5XX                                                           | \*/\*                                                              |
+| Error Type                                                                             | Status Code                                                                            | Content Type                                                                           |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                               | 401                                                                                    | application/json                                                                       |
+| \KintsugiTax\SDK\Models\V1\BackendSrcAddressValidationResponsesValidationErrorResponse | 422                                                                                    | application/json                                                                       |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                               | 500                                                                                    | application/json                                                                       |
+| Errors\APIException                                                                    | 4XX, 5XX                                                                               | \*/\*                                                                                  |

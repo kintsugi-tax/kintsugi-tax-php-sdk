@@ -8,7 +8,6 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Utils\SpeakeasyMetadata;
 class GetCustomersV1Request
 {
@@ -31,7 +30,7 @@ class GetCustomersV1Request
     /**
      * Country code in ISO 3166-1 alpha-2 format (e.g., 'US')
      *
-     * @var ?array<\KintsugiTax\SDK\Models\Components\CountryCodeEnum|string> $country
+     * @var ?array<\KintsugiTax\SDK\Models\V1\CountryCodeEnum|string> $country
      */
     #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=country')]
     public ?array $country = null;
@@ -87,7 +86,7 @@ class GetCustomersV1Request
      * @param  ?int  $size
      * @param  ?string  $xOrganizationId
      * @param  ?string  $searchQuery
-     * @param  ?array<\KintsugiTax\SDK\Models\Components\CountryCodeEnum|string>  $country
+     * @param  ?array<\KintsugiTax\SDK\Models\V1\CountryCodeEnum|string>  $country
      * @param  ?string  $state
      * @param  ?string  $sourceIn
      * @param  ?string  $connectionIdIn

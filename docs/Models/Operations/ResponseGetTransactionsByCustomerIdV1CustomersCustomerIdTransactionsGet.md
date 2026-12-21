@@ -9,17 +9,17 @@ Successful Response
 
 ```php
 /**
-* @var array<\KintsugiTax\SDK\Models\Components\TransactionRead>
+* @var array<\KintsugiTax\SDK\Models\V1\TransactionRead>
 */
 array $value = /* values here */
 ```
 
-### `Components\PageTransactionRead`
+### `\KintsugiTax\SDK\Models\V1\PageTransactionRead`
 
 ```php
 /**
-* @var \KintsugiTax\SDK\Models\Components\PageTransactionRead
+* @var \KintsugiTax\SDK\Models\V1\PageTransactionRead
 */
-Components\PageTransactionRead $value = /* values here */
+\KintsugiTax\SDK\Models\V1\PageTransactionRead $value = /* values here */
 ```
 
