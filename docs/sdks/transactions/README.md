@@ -65,12 +65,12 @@ if ($response->pageTransactionRead !== null) {
 
 ### Errors
 
-| Error Type                                                    | Status Code                                                   | Content Type                                                  |
-| ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- |
-| Errors\ErrorResponse                                          | 401, 404                                                      | application/json                                              |
-| Errors\BackendSrcTransactionsResponsesValidationErrorResponse | 422                                                           | application/json                                              |
-| Errors\ErrorResponse                                          | 500                                                           | application/json                                              |
-| Errors\APIException                                           | 4XX, 5XX                                                      | \*/\*                                                         |
+| Error Type                                                                        | Status Code                                                                       | Content Type                                                                      |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                          | 401, 404                                                                          | application/json                                                                  |
+| \KintsugiTax\SDK\Models\V1\BackendSrcTransactionsResponsesValidationErrorResponse | 422                                                                               | application/json                                                                  |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                          | 500                                                                               | application/json                                                                  |
+| Errors\APIException                                                               | 4XX, 5XX                                                                          | \*/\*                                                                             |
 
 ## create
 
@@ -85,7 +85,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 use KintsugiTax\SDK\Utils;
 
 $sdk = SDK\SDK::builder()
@@ -94,16 +94,16 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$transactionPublicRequest = new Components\TransactionPublicRequest(
+$transactionPublicRequest = new \KintsugiTax\SDK\Models\V1\TransactionPublicRequest(
     organizationId: '<id>',
     externalId: '<id>',
     date: Utils\Utils::parseDateTime('2025-11-05T23:48:53.053Z'),
     addresses: [],
     transactionItems: [],
-    customer: new Components\CustomerBaseBase(
+    customer: new \KintsugiTax\SDK\Models\V1\CustomerBaseBase(
         organizationId: '<id>',
     ),
-    type: Components\TransactionTypeEnum::Archive,
+    transactionTypeEnum: \KintsugiTax\SDK\Models\V1\TransactionTypeEnum::Archive,
 );
 
 $response = $sdk->transactions->create(
@@ -125,7 +125,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 use KintsugiTax\SDK\Utils;
 
 $sdk = SDK\SDK::builder()
@@ -134,16 +134,16 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$transactionPublicRequest = new Components\TransactionPublicRequest(
+$transactionPublicRequest = new \KintsugiTax\SDK\Models\V1\TransactionPublicRequest(
     organizationId: '<id>',
     externalId: '<id>',
     date: Utils\Utils::parseDateTime('2025-11-05T23:48:53.053Z'),
     addresses: [],
     transactionItems: [],
-    customer: new Components\CustomerBaseBase(
+    customer: new \KintsugiTax\SDK\Models\V1\CustomerBaseBase(
         organizationId: '<id>',
     ),
-    type: Components\TransactionTypeEnum::Archive,
+    transactionTypeEnum: \KintsugiTax\SDK\Models\V1\TransactionTypeEnum::Archive,
 );
 
 $response = $sdk->transactions->create(
@@ -165,7 +165,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 use KintsugiTax\SDK\Utils;
 
 $sdk = SDK\SDK::builder()
@@ -174,16 +174,16 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$transactionPublicRequest = new Components\TransactionPublicRequest(
+$transactionPublicRequest = new \KintsugiTax\SDK\Models\V1\TransactionPublicRequest(
     organizationId: '<id>',
     externalId: '<id>',
     date: Utils\Utils::parseDateTime('2025-11-05T23:48:53.053Z'),
     addresses: [],
     transactionItems: [],
-    customer: new Components\CustomerBaseBase(
+    customer: new \KintsugiTax\SDK\Models\V1\CustomerBaseBase(
         organizationId: '<id>',
     ),
-    type: Components\TransactionTypeEnum::Archive,
+    transactionTypeEnum: \KintsugiTax\SDK\Models\V1\TransactionTypeEnum::Archive,
 );
 
 $response = $sdk->transactions->create(
@@ -205,7 +205,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 use KintsugiTax\SDK\Utils;
 
 $sdk = SDK\SDK::builder()
@@ -214,16 +214,16 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$transactionPublicRequest = new Components\TransactionPublicRequest(
+$transactionPublicRequest = new \KintsugiTax\SDK\Models\V1\TransactionPublicRequest(
     organizationId: '<id>',
     externalId: '<id>',
     date: Utils\Utils::parseDateTime('2025-11-05T23:48:53.053Z'),
     addresses: [],
     transactionItems: [],
-    customer: new Components\CustomerBaseBase(
+    customer: new \KintsugiTax\SDK\Models\V1\CustomerBaseBase(
         organizationId: '<id>',
     ),
-    type: Components\TransactionTypeEnum::Archive,
+    transactionTypeEnum: \KintsugiTax\SDK\Models\V1\TransactionTypeEnum::Archive,
 );
 
 $response = $sdk->transactions->create(
@@ -245,7 +245,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 use KintsugiTax\SDK\Utils;
 
 $sdk = SDK\SDK::builder()
@@ -254,16 +254,16 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$transactionPublicRequest = new Components\TransactionPublicRequest(
+$transactionPublicRequest = new \KintsugiTax\SDK\Models\V1\TransactionPublicRequest(
     organizationId: '<id>',
     externalId: '<id>',
     date: Utils\Utils::parseDateTime('2025-11-05T23:48:53.053Z'),
     addresses: [],
     transactionItems: [],
-    customer: new Components\CustomerBaseBase(
+    customer: new \KintsugiTax\SDK\Models\V1\CustomerBaseBase(
         organizationId: '<id>',
     ),
-    type: Components\TransactionTypeEnum::Archive,
+    transactionTypeEnum: \KintsugiTax\SDK\Models\V1\TransactionTypeEnum::Archive,
 );
 
 $response = $sdk->transactions->create(
@@ -285,7 +285,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 use KintsugiTax\SDK\Utils;
 
 $sdk = SDK\SDK::builder()
@@ -294,16 +294,16 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$transactionPublicRequest = new Components\TransactionPublicRequest(
+$transactionPublicRequest = new \KintsugiTax\SDK\Models\V1\TransactionPublicRequest(
     organizationId: '<id>',
     externalId: '<id>',
     date: Utils\Utils::parseDateTime('2025-11-05T23:48:53.053Z'),
     addresses: [],
     transactionItems: [],
-    customer: new Components\CustomerBaseBase(
+    customer: new \KintsugiTax\SDK\Models\V1\CustomerBaseBase(
         organizationId: '<id>',
     ),
-    type: Components\TransactionTypeEnum::Archive,
+    transactionTypeEnum: \KintsugiTax\SDK\Models\V1\TransactionTypeEnum::Archive,
 );
 
 $response = $sdk->transactions->create(
@@ -325,7 +325,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 use KintsugiTax\SDK\Utils;
 
 $sdk = SDK\SDK::builder()
@@ -334,16 +334,16 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$transactionPublicRequest = new Components\TransactionPublicRequest(
+$transactionPublicRequest = new \KintsugiTax\SDK\Models\V1\TransactionPublicRequest(
     organizationId: '<id>',
     externalId: '<id>',
     date: Utils\Utils::parseDateTime('2025-11-05T23:48:53.053Z'),
     addresses: [],
     transactionItems: [],
-    customer: new Components\CustomerBaseBase(
+    customer: new \KintsugiTax\SDK\Models\V1\CustomerBaseBase(
         organizationId: '<id>',
     ),
-    type: Components\TransactionTypeEnum::Archive,
+    transactionTypeEnum: \KintsugiTax\SDK\Models\V1\TransactionTypeEnum::Archive,
 );
 
 $response = $sdk->transactions->create(
@@ -365,7 +365,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 use KintsugiTax\SDK\Utils;
 
 $sdk = SDK\SDK::builder()
@@ -374,16 +374,16 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$transactionPublicRequest = new Components\TransactionPublicRequest(
+$transactionPublicRequest = new \KintsugiTax\SDK\Models\V1\TransactionPublicRequest(
     organizationId: '<id>',
     externalId: '<id>',
     date: Utils\Utils::parseDateTime('2025-11-05T23:48:53.053Z'),
     addresses: [],
     transactionItems: [],
-    customer: new Components\CustomerBaseBase(
+    customer: new \KintsugiTax\SDK\Models\V1\CustomerBaseBase(
         organizationId: '<id>',
     ),
-    type: Components\TransactionTypeEnum::Archive,
+    transactionTypeEnum: \KintsugiTax\SDK\Models\V1\TransactionTypeEnum::Archive,
 );
 
 $response = $sdk->transactions->create(
@@ -399,10 +399,10 @@ if ($response->transactionRead !== null) {
 
 ### Parameters
 
-| Parameter                                                                                  | Type                                                                                       | Required                                                                                   | Description                                                                                | Example                                                                                    |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| `transactionPublicRequest`                                                                 | [Components\TransactionPublicRequest](../../Models/Components/TransactionPublicRequest.md) | :heavy_check_mark:                                                                         | N/A                                                                                        |                                                                                            |
-| `xOrganizationId`                                                                          | *string*                                                                                   | :heavy_check_mark:                                                                         | The unique identifier for the organization making the request                              | org_12345                                                                                  |
+| Parameter                                                                                          | Type                                                                                               | Required                                                                                           | Description                                                                                        | Example                                                                                            |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `transactionPublicRequest`                                                                         | [\KintsugiTax\SDK\Models\V1\TransactionPublicRequest](../../Models/v1/TransactionPublicRequest.md) | :heavy_check_mark:                                                                                 | N/A                                                                                                |                                                                                                    |
+| `xOrganizationId`                                                                                  | *string*                                                                                           | :heavy_check_mark:                                                                                 | The unique identifier for the organization making the request                                      | org_12345                                                                                          |
 
 ### Response
 
@@ -410,12 +410,12 @@ if ($response->transactionRead !== null) {
 
 ### Errors
 
-| Error Type                                                    | Status Code                                                   | Content Type                                                  |
-| ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- |
-| Errors\ErrorResponse                                          | 400, 401                                                      | application/json                                              |
-| Errors\BackendSrcTransactionsResponsesValidationErrorResponse | 422                                                           | application/json                                              |
-| Errors\ErrorResponse                                          | 500                                                           | application/json                                              |
-| Errors\APIException                                           | 4XX, 5XX                                                      | \*/\*                                                         |
+| Error Type                                                                        | Status Code                                                                       | Content Type                                                                      |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                          | 400, 401                                                                          | application/json                                                                  |
+| \KintsugiTax\SDK\Models\V1\BackendSrcTransactionsResponsesValidationErrorResponse | 422                                                                               | application/json                                                                  |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                          | 500                                                                               | application/json                                                                  |
+| Errors\APIException                                                               | 4XX, 5XX                                                                          | \*/\*                                                                             |
 
 ## archiveTransactionByIdV1TransactionsArchivePost
 
@@ -463,10 +463,10 @@ if ($response->any !== null) {
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| Errors\HTTPValidationError | 422                        | application/json           |
-| Errors\APIException        | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                     | Status Code                                    | Content Type                                   |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\HTTPValidationError | 422                                            | application/json                               |
+| Errors\APIException                            | 4XX, 5XX                                       | \*/\*                                          |
 
 ## getByExternalId
 
@@ -515,12 +515,12 @@ if ($response->transactionRead !== null) {
 
 ### Errors
 
-| Error Type                                                    | Status Code                                                   | Content Type                                                  |
-| ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- |
-| Errors\ErrorResponse                                          | 401, 404                                                      | application/json                                              |
-| Errors\BackendSrcTransactionsResponsesValidationErrorResponse | 422                                                           | application/json                                              |
-| Errors\ErrorResponse                                          | 500                                                           | application/json                                              |
-| Errors\APIException                                           | 4XX, 5XX                                                      | \*/\*                                                         |
+| Error Type                                                                        | Status Code                                                                       | Content Type                                                                      |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                          | 401, 404                                                                          | application/json                                                                  |
+| \KintsugiTax\SDK\Models\V1\BackendSrcTransactionsResponsesValidationErrorResponse | 422                                                                               | application/json                                                                  |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                          | 500                                                                               | application/json                                                                  |
+| Errors\APIException                                                               | 4XX, 5XX                                                                          | \*/\*                                                                             |
 
 ## getByFilingId
 
@@ -568,12 +568,12 @@ if ($response->response200GetTransactionsByFilingIdV1TransactionsFilingsFilingId
 
 ### Errors
 
-| Error Type                                                    | Status Code                                                   | Content Type                                                  |
-| ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- |
-| Errors\ErrorResponse                                          | 401                                                           | application/json                                              |
-| Errors\BackendSrcTransactionsResponsesValidationErrorResponse | 422                                                           | application/json                                              |
-| Errors\ErrorResponse                                          | 500                                                           | application/json                                              |
-| Errors\APIException                                           | 4XX, 5XX                                                      | \*/\*                                                         |
+| Error Type                                                                        | Status Code                                                                       | Content Type                                                                      |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                          | 401                                                                               | application/json                                                                  |
+| \KintsugiTax\SDK\Models\V1\BackendSrcTransactionsResponsesValidationErrorResponse | 422                                                                               | application/json                                                                  |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                          | 500                                                                               | application/json                                                                  |
+| Errors\APIException                                                               | 4XX, 5XX                                                                          | \*/\*                                                                             |
 
 ## createCreditNote
 
@@ -588,7 +588,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 use KintsugiTax\SDK\Utils;
 
 $sdk = SDK\SDK::builder()
@@ -597,15 +597,15 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$creditNoteCreate = new Components\CreditNoteCreate(
+$creditNoteCreate = new \KintsugiTax\SDK\Models\V1\CreditNoteCreate(
     externalId: 'CN-12345',
     date: Utils\Utils::parseDateTime('2024-10-27T14:30:00Z'),
-    status: Components\Status::Pending,
+    status: V1\Status::Pending,
     description: 'Refund for damaged product',
     totalAmount: 50,
-    currency: Components\CurrencyEnum::Usd,
+    currencyEnum: \KintsugiTax\SDK\Models\V1\CurrencyEnum::Usd,
     transactionItems: [
-        new Components\CreditNoteItemCreateUpdate(
+        new \KintsugiTax\SDK\Models\V1\CreditNoteItemCreateUpdate(
             externalId: 'ITEM-1',
             date: Utils\Utils::parseDateTime('2024-10-27T14:30:00Z'),
             externalProductId: 'PROD-ABC',
@@ -629,11 +629,11 @@ if ($response->transactionRead !== null) {
 
 ### Parameters
 
-| Parameter                                                                  | Type                                                                       | Required                                                                   | Description                                                                | Example                                                                    |
-| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `originalTransactionId`                                                    | *string*                                                                   | :heavy_check_mark:                                                         | N/A                                                                        |                                                                            |
-| `creditNoteCreate`                                                         | [Components\CreditNoteCreate](../../Models/Components/CreditNoteCreate.md) | :heavy_check_mark:                                                         | N/A                                                                        |                                                                            |
-| `xOrganizationId`                                                          | *string*                                                                   | :heavy_check_mark:                                                         | The unique identifier for the organization making the request              | org_12345                                                                  |
+| Parameter                                                                          | Type                                                                               | Required                                                                           | Description                                                                        | Example                                                                            |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `originalTransactionId`                                                            | *string*                                                                           | :heavy_check_mark:                                                                 | N/A                                                                                |                                                                                    |
+| `creditNoteCreate`                                                                 | [\KintsugiTax\SDK\Models\V1\CreditNoteCreate](../../Models/v1/CreditNoteCreate.md) | :heavy_check_mark:                                                                 | N/A                                                                                |                                                                                    |
+| `xOrganizationId`                                                                  | *string*                                                                           | :heavy_check_mark:                                                                 | The unique identifier for the organization making the request                      | org_12345                                                                          |
 
 ### Response
 
@@ -641,10 +641,10 @@ if ($response->transactionRead !== null) {
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| Errors\HTTPValidationError | 422                        | application/json           |
-| Errors\APIException        | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                     | Status Code                                    | Content Type                                   |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\HTTPValidationError | 422                                            | application/json                               |
+| Errors\APIException                            | 4XX, 5XX                                       | \*/\*                                          |
 
 ## updateCreditNote
 
@@ -659,7 +659,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 use KintsugiTax\SDK\Utils;
 
 $sdk = SDK\SDK::builder()
@@ -668,14 +668,14 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$creditNoteCreate = new Components\CreditNoteCreate(
+$creditNoteCreate = new \KintsugiTax\SDK\Models\V1\CreditNoteCreate(
     externalId: '<id>',
     date: Utils\Utils::parseDateTime('2023-07-25T11:01:44.924Z'),
-    status: Components\Status::Cancelled,
+    status: V1\Status::Cancelled,
     totalAmount: 0,
-    currency: Components\CurrencyEnum::Spl,
+    currencyEnum: \KintsugiTax\SDK\Models\V1\CurrencyEnum::Spl,
     transactionItems: [
-        new Components\CreditNoteItemCreateUpdate(
+        new \KintsugiTax\SDK\Models\V1\CreditNoteItemCreateUpdate(
             externalId: '<id>',
             date: Utils\Utils::parseDateTime('2024-09-15T23:01:02.880Z'),
             externalProductId: '<id>',
@@ -700,12 +700,12 @@ if ($response->any !== null) {
 
 ### Parameters
 
-| Parameter                                                                  | Type                                                                       | Required                                                                   | Description                                                                | Example                                                                    |
-| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `originalTransactionId`                                                    | *string*                                                                   | :heavy_check_mark:                                                         | N/A                                                                        |                                                                            |
-| `creditNoteId`                                                             | *string*                                                                   | :heavy_check_mark:                                                         | N/A                                                                        |                                                                            |
-| `creditNoteCreate`                                                         | [Components\CreditNoteCreate](../../Models/Components/CreditNoteCreate.md) | :heavy_check_mark:                                                         | N/A                                                                        |                                                                            |
-| `xOrganizationId`                                                          | *string*                                                                   | :heavy_check_mark:                                                         | The unique identifier for the organization making the request              | org_12345                                                                  |
+| Parameter                                                                          | Type                                                                               | Required                                                                           | Description                                                                        | Example                                                                            |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `originalTransactionId`                                                            | *string*                                                                           | :heavy_check_mark:                                                                 | N/A                                                                                |                                                                                    |
+| `creditNoteId`                                                                     | *string*                                                                           | :heavy_check_mark:                                                                 | N/A                                                                                |                                                                                    |
+| `creditNoteCreate`                                                                 | [\KintsugiTax\SDK\Models\V1\CreditNoteCreate](../../Models/v1/CreditNoteCreate.md) | :heavy_check_mark:                                                                 | N/A                                                                                |                                                                                    |
+| `xOrganizationId`                                                                  | *string*                                                                           | :heavy_check_mark:                                                                 | The unique identifier for the organization making the request                      | org_12345                                                                          |
 
 ### Response
 
@@ -713,10 +713,10 @@ if ($response->any !== null) {
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| Errors\HTTPValidationError | 422                        | application/json           |
-| Errors\APIException        | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                     | Status Code                                    | Content Type                                   |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\HTTPValidationError | 422                                            | application/json                               |
+| Errors\APIException                            | 4XX, 5XX                                       | \*/\*                                          |
 
 ## get
 
@@ -765,12 +765,12 @@ if ($response->transactionRead !== null) {
 
 ### Errors
 
-| Error Type                                                    | Status Code                                                   | Content Type                                                  |
-| ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- |
-| Errors\ErrorResponse                                          | 401, 404                                                      | application/json                                              |
-| Errors\BackendSrcTransactionsResponsesValidationErrorResponse | 422                                                           | application/json                                              |
-| Errors\ErrorResponse                                          | 500                                                           | application/json                                              |
-| Errors\APIException                                           | 4XX, 5XX                                                      | \*/\*                                                         |
+| Error Type                                                                        | Status Code                                                                       | Content Type                                                                      |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                          | 401, 404                                                                          | application/json                                                                  |
+| \KintsugiTax\SDK\Models\V1\BackendSrcTransactionsResponsesValidationErrorResponse | 422                                                                               | application/json                                                                  |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                          | 500                                                                               | application/json                                                                  |
+| Errors\APIException                                                               | 4XX, 5XX                                                                          | \*/\*                                                                             |
 
 ## update
 
@@ -785,7 +785,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 use KintsugiTax\SDK\Utils;
 
 $sdk = SDK\SDK::builder()
@@ -794,23 +794,23 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$transactionUpdate = new Components\TransactionUpdate(
+$transactionUpdate = new \KintsugiTax\SDK\Models\V1\TransactionUpdate(
     organizationId: 'orgn_argaLQwMy2fJc',
     externalId: 'EXT12345',
     date: Utils\Utils::parseDateTime('2025-04-02T17:36:59.814Z'),
     addresses: [
-        new Components\TransactionAddressBuilder(
-            type: Components\AddressType::BillTo,
+        new \KintsugiTax\SDK\Models\V1\TransactionAddressBuilder(
+            addressType: \KintsugiTax\SDK\Models\V1\AddressType::BillTo,
         ),
     ],
     transactionItems: [
-        new Components\TransactionItemCreateUpdate(
+        new \KintsugiTax\SDK\Models\V1\TransactionItemCreateUpdate(
             organizationId: 'orgn_argaLQwMy2fJc',
             date: Utils\Utils::parseDateTime('2025-04-02T17:36:59.814Z'),
             externalProductId: '1186DUMMYITEM',
         ),
     ],
-    customer: new Components\CustomerUpdate(),
+    customerUpdate: new \KintsugiTax\SDK\Models\V1\CustomerUpdate(),
 );
 
 $response = $sdk->transactions->update(
@@ -827,11 +827,11 @@ if ($response->transactionRead !== null) {
 
 ### Parameters
 
-| Parameter                                                                    | Type                                                                         | Required                                                                     | Description                                                                  | Example                                                                      |
-| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `transactionId`                                                              | *string*                                                                     | :heavy_check_mark:                                                           | N/A                                                                          |                                                                              |
-| `transactionUpdate`                                                          | [Components\TransactionUpdate](../../Models/Components/TransactionUpdate.md) | :heavy_check_mark:                                                           | N/A                                                                          |                                                                              |
-| `xOrganizationId`                                                            | *string*                                                                     | :heavy_check_mark:                                                           | The unique identifier for the organization making the request                | org_12345                                                                    |
+| Parameter                                                                            | Type                                                                                 | Required                                                                             | Description                                                                          | Example                                                                              |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `transactionId`                                                                      | *string*                                                                             | :heavy_check_mark:                                                                   | N/A                                                                                  |                                                                                      |
+| `transactionUpdate`                                                                  | [\KintsugiTax\SDK\Models\V1\TransactionUpdate](../../Models/v1/TransactionUpdate.md) | :heavy_check_mark:                                                                   | N/A                                                                                  |                                                                                      |
+| `xOrganizationId`                                                                    | *string*                                                                             | :heavy_check_mark:                                                                   | The unique identifier for the organization making the request                        | org_12345                                                                            |
 
 ### Response
 
@@ -839,10 +839,10 @@ if ($response->transactionRead !== null) {
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| Errors\HTTPValidationError | 422                        | application/json           |
-| Errors\APIException        | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                     | Status Code                                    | Content Type                                   |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\HTTPValidationError | 422                                            | application/json                               |
+| Errors\APIException                            | 4XX, 5XX                                       | \*/\*                                          |
 
 ## setTransactionTaxOnlyV1TransactionsTransactionIdTaxOnlyPost
 
@@ -857,7 +857,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -865,7 +865,7 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$taxOnlyUpdate = new Components\TaxOnlyUpdate(
+$taxOnlyUpdate = new \KintsugiTax\SDK\Models\V1\TaxOnlyUpdate(
     taxOnly: false,
 );
 
@@ -883,11 +883,11 @@ if ($response->statusCode === 200) {
 
 ### Parameters
 
-| Parameter                                                            | Type                                                                 | Required                                                             | Description                                                          | Example                                                              |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `transactionId`                                                      | *string*                                                             | :heavy_check_mark:                                                   | N/A                                                                  |                                                                      |
-| `taxOnlyUpdate`                                                      | [Components\TaxOnlyUpdate](../../Models/Components/TaxOnlyUpdate.md) | :heavy_check_mark:                                                   | N/A                                                                  |                                                                      |
-| `xOrganizationId`                                                    | *string*                                                             | :heavy_check_mark:                                                   | The unique identifier for the organization making the request        | org_12345                                                            |
+| Parameter                                                                    | Type                                                                         | Required                                                                     | Description                                                                  | Example                                                                      |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `transactionId`                                                              | *string*                                                                     | :heavy_check_mark:                                                           | N/A                                                                          |                                                                              |
+| `taxOnlyUpdate`                                                              | [\KintsugiTax\SDK\Models\V1\TaxOnlyUpdate](../../Models/v1/TaxOnlyUpdate.md) | :heavy_check_mark:                                                           | N/A                                                                          |                                                                              |
+| `xOrganizationId`                                                            | *string*                                                                     | :heavy_check_mark:                                                           | The unique identifier for the organization making the request                | org_12345                                                                    |
 
 ### Response
 
@@ -895,7 +895,7 @@ if ($response->statusCode === 200) {
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| Errors\HTTPValidationError | 422                        | application/json           |
-| Errors\APIException        | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                     | Status Code                                    | Content Type                                   |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\HTTPValidationError | 422                                            | application/json                               |
+| Errors\APIException                            | 4XX, 5XX                                       | \*/\*                                          |

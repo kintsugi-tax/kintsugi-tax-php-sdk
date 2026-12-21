@@ -8,16 +8,15 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Utils\SpeakeasyMetadata;
 class CreateCustomerV1CustomersPostRequest
 {
     /**
      *
-     * @var \KintsugiTax\SDK\Models\Components\CustomerCreate $customerCreate
+     * @var \KintsugiTax\SDK\Models\V1\CustomerCreate $customerCreate
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
-    public Components\CustomerCreate $customerCreate;
+    public \KintsugiTax\SDK\Models\V1\CustomerCreate $customerCreate;
 
     /**
      * The unique identifier for the organization making the request
@@ -28,11 +27,11 @@ class CreateCustomerV1CustomersPostRequest
     public ?string $xOrganizationId;
 
     /**
-     * @param  \KintsugiTax\SDK\Models\Components\CustomerCreate  $customerCreate
+     * @param  \KintsugiTax\SDK\Models\V1\CustomerCreate  $customerCreate
      * @param  ?string  $xOrganizationId
      * @phpstan-pure
      */
-    public function __construct(Components\CustomerCreate $customerCreate, ?string $xOrganizationId = null)
+    public function __construct(\KintsugiTax\SDK\Models\V1\CustomerCreate $customerCreate, ?string $xOrganizationId = null)
     {
         $this->customerCreate = $customerCreate;
         $this->xOrganizationId = $xOrganizationId;

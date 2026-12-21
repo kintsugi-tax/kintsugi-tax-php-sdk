@@ -1,0 +1,12 @@
+# ImportValidationErrorRow
+
+One CSV row that failed validation, with its raw values and why.
+
+
+## Fields
+
+| Field                                                                                                                 | Type                                                                                                                  | Required                                                                                                              | Description                                                                                                           |
+| --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `rowNumber`                                                                                                           | *int*                                                                                                                 | :heavy_check_mark:                                                                                                    | 0-based row number in the uploaded file, excluding the header.                                                        |
+| `row`                                                                                                                 | array<string, *string*>                                                                                               | :heavy_check_mark:                                                                                                    | Raw, untransformed column values from the row, keyed by CSV header.                                                   |
+| `errors`                                                                                                              | array<[\KintsugiTax\SDK\Models\Tenanted\ImportRowValidationError](../../Models/tenanted/ImportRowValidationError.md)> | :heavy_check_mark:                                                                                                    | Field-level validation failures for this row.                                                                         |

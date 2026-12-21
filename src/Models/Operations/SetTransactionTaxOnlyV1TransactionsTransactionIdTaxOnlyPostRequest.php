@@ -8,7 +8,6 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Utils\SpeakeasyMetadata;
 class SetTransactionTaxOnlyV1TransactionsTransactionIdTaxOnlyPostRequest
 {
@@ -21,10 +20,10 @@ class SetTransactionTaxOnlyV1TransactionsTransactionIdTaxOnlyPostRequest
 
     /**
      *
-     * @var \KintsugiTax\SDK\Models\Components\TaxOnlyUpdate $taxOnlyUpdate
+     * @var \KintsugiTax\SDK\Models\V1\TaxOnlyUpdate $taxOnlyUpdate
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
-    public Components\TaxOnlyUpdate $taxOnlyUpdate;
+    public \KintsugiTax\SDK\Models\V1\TaxOnlyUpdate $taxOnlyUpdate;
 
     /**
      * The unique identifier for the organization making the request
@@ -36,11 +35,11 @@ class SetTransactionTaxOnlyV1TransactionsTransactionIdTaxOnlyPostRequest
 
     /**
      * @param  string  $transactionId
-     * @param  \KintsugiTax\SDK\Models\Components\TaxOnlyUpdate  $taxOnlyUpdate
+     * @param  \KintsugiTax\SDK\Models\V1\TaxOnlyUpdate  $taxOnlyUpdate
      * @param  ?string  $xOrganizationId
      * @phpstan-pure
      */
-    public function __construct(string $transactionId, Components\TaxOnlyUpdate $taxOnlyUpdate, ?string $xOrganizationId = null)
+    public function __construct(string $transactionId, \KintsugiTax\SDK\Models\V1\TaxOnlyUpdate $taxOnlyUpdate, ?string $xOrganizationId = null)
     {
         $this->transactionId = $transactionId;
         $this->taxOnlyUpdate = $taxOnlyUpdate;

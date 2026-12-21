@@ -8,7 +8,6 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Utils\SpeakeasyMetadata;
 class UploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostRequest
 {
@@ -21,10 +20,10 @@ class UploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostRe
 
     /**
      *
-     * @var \KintsugiTax\SDK\Models\Components\BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost $bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost
+     * @var \KintsugiTax\SDK\Models\V1\BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost $bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost
      */
     #[SpeakeasyMetadata('request:mediaType=multipart/form-data')]
-    public Components\BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost $bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost;
+    public \KintsugiTax\SDK\Models\V1\BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost $bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost;
 
     /**
      * The unique identifier for the organization making the request
@@ -36,11 +35,11 @@ class UploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostRe
 
     /**
      * @param  string  $registrationId
-     * @param  \KintsugiTax\SDK\Models\Components\BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost  $bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost
+     * @param  \KintsugiTax\SDK\Models\V1\BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost  $bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost
      * @param  ?string  $xOrganizationId
      * @phpstan-pure
      */
-    public function __construct(string $registrationId, Components\BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost $bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost, ?string $xOrganizationId = null)
+    public function __construct(string $registrationId, \KintsugiTax\SDK\Models\V1\BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost $bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost, ?string $xOrganizationId = null)
     {
         $this->registrationId = $registrationId;
         $this->bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost = $bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost;

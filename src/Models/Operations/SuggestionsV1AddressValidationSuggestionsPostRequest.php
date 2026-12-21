@@ -8,16 +8,15 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Utils\SpeakeasyMetadata;
 class SuggestionsV1AddressValidationSuggestionsPostRequest
 {
     /**
      *
-     * @var \KintsugiTax\SDK\Models\Components\ValidationAddress $validationAddress
+     * @var \KintsugiTax\SDK\Models\V1\ValidationAddress $validationAddress
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
-    public Components\ValidationAddress $validationAddress;
+    public \KintsugiTax\SDK\Models\V1\ValidationAddress $validationAddress;
 
     /**
      * The unique identifier for the organization making the request
@@ -28,11 +27,11 @@ class SuggestionsV1AddressValidationSuggestionsPostRequest
     public ?string $xOrganizationId;
 
     /**
-     * @param  \KintsugiTax\SDK\Models\Components\ValidationAddress  $validationAddress
+     * @param  \KintsugiTax\SDK\Models\V1\ValidationAddress  $validationAddress
      * @param  ?string  $xOrganizationId
      * @phpstan-pure
      */
-    public function __construct(Components\ValidationAddress $validationAddress, ?string $xOrganizationId = null)
+    public function __construct(\KintsugiTax\SDK\Models\V1\ValidationAddress $validationAddress, ?string $xOrganizationId = null)
     {
         $this->validationAddress = $validationAddress;
         $this->xOrganizationId = $xOrganizationId;

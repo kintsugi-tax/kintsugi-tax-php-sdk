@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
+
 class CreateExemptionV1ExemptionsPostResponse
 {
     /**
@@ -35,18 +35,18 @@ class CreateExemptionV1ExemptionsPostResponse
     /**
      * Successfully created exemption
      *
-     * @var ?\KintsugiTax\SDK\Models\Components\BackendSrcExemptionsSerializersExemptionRead $backendSrcExemptionsSerializersExemptionRead
+     * @var ?\KintsugiTax\SDK\Models\V1\BackendSrcExemptionsSerializersExemptionRead $backendSrcExemptionsSerializersExemptionRead
      */
-    public ?Components\BackendSrcExemptionsSerializersExemptionRead $backendSrcExemptionsSerializersExemptionRead = null;
+    public ?\KintsugiTax\SDK\Models\V1\BackendSrcExemptionsSerializersExemptionRead $backendSrcExemptionsSerializersExemptionRead = null;
 
     /**
      * @param  string  $contentType
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
-     * @param  ?\KintsugiTax\SDK\Models\Components\BackendSrcExemptionsSerializersExemptionRead  $backendSrcExemptionsSerializersExemptionRead
+     * @param  ?\KintsugiTax\SDK\Models\V1\BackendSrcExemptionsSerializersExemptionRead  $backendSrcExemptionsSerializersExemptionRead
      * @phpstan-pure
      */
-    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\BackendSrcExemptionsSerializersExemptionRead $backendSrcExemptionsSerializersExemptionRead = null)
+    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?\KintsugiTax\SDK\Models\V1\BackendSrcExemptionsSerializersExemptionRead $backendSrcExemptionsSerializersExemptionRead = null)
     {
         $this->contentType = $contentType;
         $this->statusCode = $statusCode;

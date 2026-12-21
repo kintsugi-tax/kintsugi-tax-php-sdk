@@ -9,7 +9,6 @@ declare(strict_types=1);
 namespace KintsugiTax\SDK;
 
 use KintsugiTax\SDK\Hooks\HookContext;
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Models\Operations;
 use KintsugiTax\SDK\Utils\Options;
 use Speakeasy\Serializer\DeserializationContext;
@@ -51,12 +50,14 @@ class Registrations
      * The Create Registration API allows users to create a new registration
      *     for tracking and managing tax filings efficiently across multiple jurisdictions.
      *
-     * @param  \KintsugiTax\SDK\Models\Components\AlabamaRegistrationPayload|\KintsugiTax\SDK\Models\Components\ArizonaRegistrationPayload|\KintsugiTax\SDK\Models\Components\ArkansasRegistrationPayload|\KintsugiTax\SDK\Models\Components\CaliforniaRegistrationPayload|\KintsugiTax\SDK\Models\Components\ConnecticutRegistrationPayload|\KintsugiTax\SDK\Models\Components\DistrictOfColumbiaRegistrationPayload|\KintsugiTax\SDK\Models\Components\GeorgiaRegistrationPayload|\KintsugiTax\SDK\Models\Components\HawaiiRegistrationPayload|\KintsugiTax\SDK\Models\Components\IdahoRegistrationPayload|\KintsugiTax\SDK\Models\Components\IllinoisRegistrationPayload|\KintsugiTax\SDK\Models\Components\IndianaRegistrationPayload|\KintsugiTax\SDK\Models\Components\IowaRegistrationPayload|\KintsugiTax\SDK\Models\Components\KansasRegistrationPayload|\KintsugiTax\SDK\Models\Components\MassachusettsRegistrationPayload|\KintsugiTax\SDK\Models\Components\MississippiRegistrationPayload|\KintsugiTax\SDK\Models\Components\MichiganRegistrationPayload|\KintsugiTax\SDK\Models\Components\MissouriRegistrationPayload|\KintsugiTax\SDK\Models\Components\TennesseeRegistrationPayload|\KintsugiTax\SDK\Models\Components\TexasRegistrationPayload|\KintsugiTax\SDK\Models\Components\UtahRegistrationPayload|\KintsugiTax\SDK\Models\Components\VermontRegistrationPayload|\KintsugiTax\SDK\Models\Components\VirginiaRegistrationPayload|\KintsugiTax\SDK\Models\Components\WashingtonRegistrationPayload|\KintsugiTax\SDK\Models\Components\WestVirginiaRegistrationPayload|\KintsugiTax\SDK\Models\Components\WisconsinRegistrationPayload|\KintsugiTax\SDK\Models\Components\MaineRegistrationPayload|\KintsugiTax\SDK\Models\Components\MinnesotaRegistrationPayload|\KintsugiTax\SDK\Models\Components\RegistrationCreatePayload|\KintsugiTax\SDK\Models\Components\OSSRegistrationCreatePayload|\KintsugiTax\SDK\Models\Components\SSTRegistrationCreatePayload|\KintsugiTax\SDK\Models\Components\KentuckyRegistrationPayload|\KintsugiTax\SDK\Models\Components\MarylandRegistrationPayload|\KintsugiTax\SDK\Models\Components\NebraskaRegistrationPayload|\KintsugiTax\SDK\Models\Components\NevadaRegistrationPayload|\KintsugiTax\SDK\Models\Components\NewJerseyRegistrationPayload|\KintsugiTax\SDK\Models\Components\NewMexicoRegistrationPayload|\KintsugiTax\SDK\Models\Components\NewYorkRegistrationPayload|\KintsugiTax\SDK\Models\Components\NorthDakotaRegistrationPayload|\KintsugiTax\SDK\Models\Components\SouthCarolinaRegistrationPayload|\KintsugiTax\SDK\Models\Components\OklahomaRegistrationPayload|\KintsugiTax\SDK\Models\Components\LouisianaRegistrationPayload|\KintsugiTax\SDK\Models\Components\OhioRegistrationPayload|\KintsugiTax\SDK\Models\Components\PennsylvaniaRegistrationPayload|\KintsugiTax\SDK\Models\Components\RhodeIslandRegistrationPayload|\KintsugiTax\SDK\Models\Components\SouthDakotaRegistrationPayload|\KintsugiTax\SDK\Models\Components\FloridaRegistrationPayload|\KintsugiTax\SDK\Models\Components\NorthCarolinaRegistrationPayload|\KintsugiTax\SDK\Models\Components\WyomingRegistrationPayload  $requestBody
+     * If set, this operation will use `v1APIKeyHeader` from the global security.
+     *
+     * @param  \KintsugiTax\SDK\Models\V1\AlabamaRegistrationPayload|\KintsugiTax\SDK\Models\V1\ArizonaRegistrationPayload|\KintsugiTax\SDK\Models\V1\ArkansasRegistrationPayload|\KintsugiTax\SDK\Models\V1\CaliforniaRegistrationPayload|\KintsugiTax\SDK\Models\V1\ConnecticutRegistrationPayload|\KintsugiTax\SDK\Models\V1\DistrictOfColumbiaRegistrationPayload|\KintsugiTax\SDK\Models\V1\GeorgiaRegistrationPayload|\KintsugiTax\SDK\Models\V1\HawaiiRegistrationPayload|\KintsugiTax\SDK\Models\V1\IdahoRegistrationPayload|\KintsugiTax\SDK\Models\V1\IllinoisRegistrationPayload|\KintsugiTax\SDK\Models\V1\IndianaRegistrationPayload|\KintsugiTax\SDK\Models\V1\IowaRegistrationPayload|\KintsugiTax\SDK\Models\V1\KansasRegistrationPayload|\KintsugiTax\SDK\Models\V1\MassachusettsRegistrationPayload|\KintsugiTax\SDK\Models\V1\MississippiRegistrationPayload|\KintsugiTax\SDK\Models\V1\MichiganRegistrationPayload|\KintsugiTax\SDK\Models\V1\MissouriRegistrationPayload|\KintsugiTax\SDK\Models\V1\TennesseeRegistrationPayload|\KintsugiTax\SDK\Models\V1\TexasRegistrationPayload|\KintsugiTax\SDK\Models\V1\UtahRegistrationPayload|\KintsugiTax\SDK\Models\V1\VermontRegistrationPayload|\KintsugiTax\SDK\Models\V1\VirginiaRegistrationPayload|\KintsugiTax\SDK\Models\V1\WashingtonRegistrationPayload|\KintsugiTax\SDK\Models\V1\WestVirginiaRegistrationPayload|\KintsugiTax\SDK\Models\V1\WisconsinRegistrationPayload|\KintsugiTax\SDK\Models\V1\MaineRegistrationPayload|\KintsugiTax\SDK\Models\V1\MinnesotaRegistrationPayload|\KintsugiTax\SDK\Models\V1\RegistrationCreatePayload|\KintsugiTax\SDK\Models\V1\OSSRegistrationCreatePayload|\KintsugiTax\SDK\Models\V1\SSTRegistrationCreatePayload|\KintsugiTax\SDK\Models\V1\KentuckyRegistrationPayload|\KintsugiTax\SDK\Models\V1\MarylandRegistrationPayload|\KintsugiTax\SDK\Models\V1\NebraskaRegistrationPayload|\KintsugiTax\SDK\Models\V1\NevadaRegistrationPayload|\KintsugiTax\SDK\Models\V1\NewJerseyRegistrationPayload|\KintsugiTax\SDK\Models\V1\NewMexicoRegistrationPayload|\KintsugiTax\SDK\Models\V1\NewYorkRegistrationPayload|\KintsugiTax\SDK\Models\V1\NorthDakotaRegistrationPayload|\KintsugiTax\SDK\Models\V1\SouthCarolinaRegistrationPayload|\KintsugiTax\SDK\Models\V1\OklahomaRegistrationPayload|\KintsugiTax\SDK\Models\V1\LouisianaRegistrationPayload|\KintsugiTax\SDK\Models\V1\OhioRegistrationPayload|\KintsugiTax\SDK\Models\V1\PennsylvaniaRegistrationPayload|\KintsugiTax\SDK\Models\V1\RhodeIslandRegistrationPayload|\KintsugiTax\SDK\Models\V1\SouthDakotaRegistrationPayload|\KintsugiTax\SDK\Models\V1\FloridaRegistrationPayload|\KintsugiTax\SDK\Models\V1\NorthCarolinaRegistrationPayload|\KintsugiTax\SDK\Models\V1\WyomingRegistrationPayload  $requestBody
      * @param  ?string  $xOrganizationId
      * @return \KintsugiTax\SDK\Models\Operations\CreateRegistrationV1RegistrationsPostResponse
      * @throws \KintsugiTax\SDK\Models\Errors\APIException
      */
-    public function create(Components\AlabamaRegistrationPayload|Components\ArizonaRegistrationPayload|Components\ArkansasRegistrationPayload|Components\CaliforniaRegistrationPayload|Components\ConnecticutRegistrationPayload|Components\DistrictOfColumbiaRegistrationPayload|Components\GeorgiaRegistrationPayload|Components\HawaiiRegistrationPayload|Components\IdahoRegistrationPayload|Components\IllinoisRegistrationPayload|Components\IndianaRegistrationPayload|Components\IowaRegistrationPayload|Components\KansasRegistrationPayload|Components\MassachusettsRegistrationPayload|Components\MississippiRegistrationPayload|Components\MichiganRegistrationPayload|Components\MissouriRegistrationPayload|Components\TennesseeRegistrationPayload|Components\TexasRegistrationPayload|Components\UtahRegistrationPayload|Components\VermontRegistrationPayload|Components\VirginiaRegistrationPayload|Components\WashingtonRegistrationPayload|Components\WestVirginiaRegistrationPayload|Components\WisconsinRegistrationPayload|Components\MaineRegistrationPayload|Components\MinnesotaRegistrationPayload|Components\RegistrationCreatePayload|Components\OSSRegistrationCreatePayload|Components\SSTRegistrationCreatePayload|Components\KentuckyRegistrationPayload|Components\MarylandRegistrationPayload|Components\NebraskaRegistrationPayload|Components\NevadaRegistrationPayload|Components\NewJerseyRegistrationPayload|Components\NewMexicoRegistrationPayload|Components\NewYorkRegistrationPayload|Components\NorthDakotaRegistrationPayload|Components\SouthCarolinaRegistrationPayload|Components\OklahomaRegistrationPayload|Components\LouisianaRegistrationPayload|Components\OhioRegistrationPayload|Components\PennsylvaniaRegistrationPayload|Components\RhodeIslandRegistrationPayload|Components\SouthDakotaRegistrationPayload|Components\FloridaRegistrationPayload|Components\NorthCarolinaRegistrationPayload|Components\WyomingRegistrationPayload $requestBody, ?string $xOrganizationId = null, ?Options $options = null): Operations\CreateRegistrationV1RegistrationsPostResponse
+    public function create(\KintsugiTax\SDK\Models\V1\AlabamaRegistrationPayload|\KintsugiTax\SDK\Models\V1\ArizonaRegistrationPayload|\KintsugiTax\SDK\Models\V1\ArkansasRegistrationPayload|\KintsugiTax\SDK\Models\V1\CaliforniaRegistrationPayload|\KintsugiTax\SDK\Models\V1\ConnecticutRegistrationPayload|\KintsugiTax\SDK\Models\V1\DistrictOfColumbiaRegistrationPayload|\KintsugiTax\SDK\Models\V1\GeorgiaRegistrationPayload|\KintsugiTax\SDK\Models\V1\HawaiiRegistrationPayload|\KintsugiTax\SDK\Models\V1\IdahoRegistrationPayload|\KintsugiTax\SDK\Models\V1\IllinoisRegistrationPayload|\KintsugiTax\SDK\Models\V1\IndianaRegistrationPayload|\KintsugiTax\SDK\Models\V1\IowaRegistrationPayload|\KintsugiTax\SDK\Models\V1\KansasRegistrationPayload|\KintsugiTax\SDK\Models\V1\MassachusettsRegistrationPayload|\KintsugiTax\SDK\Models\V1\MississippiRegistrationPayload|\KintsugiTax\SDK\Models\V1\MichiganRegistrationPayload|\KintsugiTax\SDK\Models\V1\MissouriRegistrationPayload|\KintsugiTax\SDK\Models\V1\TennesseeRegistrationPayload|\KintsugiTax\SDK\Models\V1\TexasRegistrationPayload|\KintsugiTax\SDK\Models\V1\UtahRegistrationPayload|\KintsugiTax\SDK\Models\V1\VermontRegistrationPayload|\KintsugiTax\SDK\Models\V1\VirginiaRegistrationPayload|\KintsugiTax\SDK\Models\V1\WashingtonRegistrationPayload|\KintsugiTax\SDK\Models\V1\WestVirginiaRegistrationPayload|\KintsugiTax\SDK\Models\V1\WisconsinRegistrationPayload|\KintsugiTax\SDK\Models\V1\MaineRegistrationPayload|\KintsugiTax\SDK\Models\V1\MinnesotaRegistrationPayload|\KintsugiTax\SDK\Models\V1\RegistrationCreatePayload|\KintsugiTax\SDK\Models\V1\OSSRegistrationCreatePayload|\KintsugiTax\SDK\Models\V1\SSTRegistrationCreatePayload|\KintsugiTax\SDK\Models\V1\KentuckyRegistrationPayload|\KintsugiTax\SDK\Models\V1\MarylandRegistrationPayload|\KintsugiTax\SDK\Models\V1\NebraskaRegistrationPayload|\KintsugiTax\SDK\Models\V1\NevadaRegistrationPayload|\KintsugiTax\SDK\Models\V1\NewJerseyRegistrationPayload|\KintsugiTax\SDK\Models\V1\NewMexicoRegistrationPayload|\KintsugiTax\SDK\Models\V1\NewYorkRegistrationPayload|\KintsugiTax\SDK\Models\V1\NorthDakotaRegistrationPayload|\KintsugiTax\SDK\Models\V1\SouthCarolinaRegistrationPayload|\KintsugiTax\SDK\Models\V1\OklahomaRegistrationPayload|\KintsugiTax\SDK\Models\V1\LouisianaRegistrationPayload|\KintsugiTax\SDK\Models\V1\OhioRegistrationPayload|\KintsugiTax\SDK\Models\V1\PennsylvaniaRegistrationPayload|\KintsugiTax\SDK\Models\V1\RhodeIslandRegistrationPayload|\KintsugiTax\SDK\Models\V1\SouthDakotaRegistrationPayload|\KintsugiTax\SDK\Models\V1\FloridaRegistrationPayload|\KintsugiTax\SDK\Models\V1\NorthCarolinaRegistrationPayload|\KintsugiTax\SDK\Models\V1\WyomingRegistrationPayload $requestBody, ?string $xOrganizationId = null, ?Options $options = null): Operations\CreateRegistrationV1RegistrationsPostResponse
     {
         $request = new Operations\CreateRegistrationV1RegistrationsPostRequest(
             xOrganizationId: $xOrganizationId,
@@ -78,12 +79,15 @@ class Registrations
         $httpOptions['headers']['Accept'] = 'application/json';
         $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;
         $httpRequest = new \GuzzleHttp\Psr7\Request('POST', $url);
+        $client = $this->sdkConfiguration->securitySource !== null
+            ? Utils\Utils::configureSecurityClient($this->sdkConfiguration->defaultClient, $this->sdkConfiguration->getSecurity(), ['v1APIKeyHeader'])
+            : $this->sdkConfiguration->defaultClient;
         $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'create_registration_v1_registrations_post', null, $this->sdkConfiguration->securitySource);
         $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
         $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
         $httpRequest = Utils\Utils::removeHeaders($httpRequest);
         try {
-            $httpResponse = $this->sdkConfiguration->client->send($httpRequest, $httpOptions);
+            $httpResponse = $client->send($httpRequest, $httpOptions);
         } catch (\GuzzleHttp\Exception\GuzzleException $error) {
             $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), null, $error);
             $httpResponse = $res;
@@ -102,7 +106,7 @@ class Registrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Components\RegistrationRead', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\V1\RegistrationRead', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\CreateRegistrationV1RegistrationsPostResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
@@ -119,7 +123,7 @@ class Registrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Errors\ErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\V1\ErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $obj->rawResponse = $httpResponse;
                 throw $obj->toException();
             } else {
@@ -131,7 +135,7 @@ class Registrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Errors\BackendSrcRegistrationsResponsesValidationErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\V1\BackendSrcRegistrationsResponsesValidationErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $obj->rawResponse = $httpResponse;
                 throw $obj->toException();
             } else {
@@ -143,7 +147,7 @@ class Registrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Errors\ErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\V1\ErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $obj->rawResponse = $httpResponse;
                 throw $obj->toException();
             } else {
@@ -164,13 +168,15 @@ class Registrations
      * Deregister an existing registration. Stored credential fields in the
      *     response come back masked.
      *
-     * @param  \KintsugiTax\SDK\Models\Components\DeregisterRegistrationRequest  $deregisterRegistrationRequest
+     * If set, this operation will use `v1APIKeyHeader` from the global security.
+     *
+     * @param  \KintsugiTax\SDK\Models\V1\DeregisterRegistrationRequest  $deregisterRegistrationRequest
      * @param  string  $registrationId
      * @param  ?string  $xOrganizationId
      * @return \KintsugiTax\SDK\Models\Operations\DeregisterRegistrationV1RegistrationsRegistrationIdDeregisterPostResponse
      * @throws \KintsugiTax\SDK\Models\Errors\APIException
      */
-    public function deregister(Components\DeregisterRegistrationRequest $deregisterRegistrationRequest, string $registrationId, ?string $xOrganizationId = null, ?Options $options = null): Operations\DeregisterRegistrationV1RegistrationsRegistrationIdDeregisterPostResponse
+    public function deregister(\KintsugiTax\SDK\Models\V1\DeregisterRegistrationRequest $deregisterRegistrationRequest, string $registrationId, ?string $xOrganizationId = null, ?Options $options = null): Operations\DeregisterRegistrationV1RegistrationsRegistrationIdDeregisterPostResponse
     {
         $request = new Operations\DeregisterRegistrationV1RegistrationsRegistrationIdDeregisterPostRequest(
             registrationId: $registrationId,
@@ -193,12 +199,15 @@ class Registrations
         $httpOptions['headers']['Accept'] = 'application/json';
         $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;
         $httpRequest = new \GuzzleHttp\Psr7\Request('POST', $url);
+        $client = $this->sdkConfiguration->securitySource !== null
+            ? Utils\Utils::configureSecurityClient($this->sdkConfiguration->defaultClient, $this->sdkConfiguration->getSecurity(), ['v1APIKeyHeader'])
+            : $this->sdkConfiguration->defaultClient;
         $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'deregister_registration_v1_registrations__registration_id__deregister_post', null, $this->sdkConfiguration->securitySource);
         $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
         $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
         $httpRequest = Utils\Utils::removeHeaders($httpRequest);
         try {
-            $httpResponse = $this->sdkConfiguration->client->send($httpRequest, $httpOptions);
+            $httpResponse = $client->send($httpRequest, $httpOptions);
         } catch (\GuzzleHttp\Exception\GuzzleException $error) {
             $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), null, $error);
             $httpResponse = $res;
@@ -217,7 +226,7 @@ class Registrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Components\RegistrationRead', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\V1\RegistrationRead', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\DeregisterRegistrationV1RegistrationsRegistrationIdDeregisterPostResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
@@ -234,7 +243,7 @@ class Registrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Errors\ErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\V1\ErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $obj->rawResponse = $httpResponse;
                 throw $obj->toException();
             } else {
@@ -246,7 +255,7 @@ class Registrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Errors\BackendSrcRegistrationsResponsesValidationErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\V1\BackendSrcRegistrationsResponsesValidationErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $obj->rawResponse = $httpResponse;
                 throw $obj->toException();
             } else {
@@ -258,7 +267,7 @@ class Registrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Errors\ErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\V1\ErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $obj->rawResponse = $httpResponse;
                 throw $obj->toException();
             } else {
@@ -277,6 +286,8 @@ class Registrations
      * Get jurisdiction specific fields
      *
      * Returns the JSON Schema and UI metadata for a state-specific registration form, and the tax types that can be imported there.
+     *
+     * If set, this operation will use `v1APIKeyHeader` from the global security.
      *
      * @param  string  $countryCode
      * @param  string  $stateCode
@@ -304,13 +315,16 @@ class Registrations
         $httpOptions['headers']['Accept'] = 'application/json';
         $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;
         $httpRequest = new \GuzzleHttp\Psr7\Request('GET', $url);
+        $client = $this->sdkConfiguration->securitySource !== null
+            ? Utils\Utils::configureSecurityClient($this->sdkConfiguration->defaultClient, $this->sdkConfiguration->getSecurity(), ['v1APIKeyHeader'])
+            : $this->sdkConfiguration->defaultClient;
         $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'get_jurisdiction_specific_fields_v1_registrations_jurisdiction_specific_fields_get', null, $this->sdkConfiguration->securitySource);
         $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
         $httpOptions['query'] = Utils\QueryParameters::standardizeQueryParams($httpRequest, $qp);
         $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
         $httpRequest = Utils\Utils::removeHeaders($httpRequest);
         try {
-            $httpResponse = $this->sdkConfiguration->client->send($httpRequest, $httpOptions);
+            $httpResponse = $client->send($httpRequest, $httpOptions);
         } catch (\GuzzleHttp\Exception\GuzzleException $error) {
             $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), null, $error);
             $httpResponse = $res;
@@ -329,7 +343,7 @@ class Registrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Components\CustomerJurisdictionSpecificFieldsResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\V1\CustomerJurisdictionSpecificFieldsResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\GetJurisdictionSpecificFieldsV1RegistrationsJurisdictionSpecificFieldsGetResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
@@ -346,7 +360,7 @@ class Registrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Errors\HTTPValidationError', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\V1\HTTPValidationError', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $obj->rawResponse = $httpResponse;
                 throw $obj->toException();
             } else {
@@ -366,6 +380,8 @@ class Registrations
      *
      * Get all OSS countries for a specific registration. This endpoint returns
      *     a list of EU countries that are covered by the OSS registration.
+     *
+     * If set, this operation will use `v1APIKeyHeader` from the global security.
      *
      * @param  string  $registrationId
      * @param  ?string  $xOrganizationId
@@ -389,12 +405,15 @@ class Registrations
         $httpOptions['headers']['Accept'] = 'application/json';
         $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;
         $httpRequest = new \GuzzleHttp\Psr7\Request('GET', $url);
+        $client = $this->sdkConfiguration->securitySource !== null
+            ? Utils\Utils::configureSecurityClient($this->sdkConfiguration->defaultClient, $this->sdkConfiguration->getSecurity(), ['v1APIKeyHeader'])
+            : $this->sdkConfiguration->defaultClient;
         $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'get_oss_countries_for_registration_v1_registrations__registration_id__oss_countries_get', null, $this->sdkConfiguration->securitySource);
         $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
         $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
         $httpRequest = Utils\Utils::removeHeaders($httpRequest);
         try {
-            $httpResponse = $this->sdkConfiguration->client->send($httpRequest, $httpOptions);
+            $httpResponse = $client->send($httpRequest, $httpOptions);
         } catch (\GuzzleHttp\Exception\GuzzleException $error) {
             $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), null, $error);
             $httpResponse = $res;
@@ -413,7 +432,7 @@ class Registrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, 'array<\KintsugiTax\SDK\Models\Components\OssRegistrationCountryRead>', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, 'array<\KintsugiTax\SDK\Models\V1\OssRegistrationCountryRead>', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\GetOssCountriesForRegistrationV1RegistrationsRegistrationIdOssCountriesGetResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
@@ -430,7 +449,7 @@ class Registrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Errors\HTTPValidationError', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\V1\HTTPValidationError', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $obj->rawResponse = $httpResponse;
                 throw $obj->toException();
             } else {
@@ -450,6 +469,8 @@ class Registrations
      *
      * The Get Registration By ID API retrieves a single registration record
      *     based on its unique identifier.
+     *
+     * If set, this operation will use `v1APIKeyHeader` from the global security.
      *
      * @param  string  $registrationId
      * @param  ?string  $xOrganizationId
@@ -477,13 +498,16 @@ class Registrations
         $httpOptions['headers']['Accept'] = 'application/json';
         $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;
         $httpRequest = new \GuzzleHttp\Psr7\Request('GET', $url);
+        $client = $this->sdkConfiguration->securitySource !== null
+            ? Utils\Utils::configureSecurityClient($this->sdkConfiguration->defaultClient, $this->sdkConfiguration->getSecurity(), ['v1APIKeyHeader'])
+            : $this->sdkConfiguration->defaultClient;
         $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'get_registration_by_id_v1_registrations__registration_id__get', null, $this->sdkConfiguration->securitySource);
         $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
         $httpOptions['query'] = Utils\QueryParameters::standardizeQueryParams($httpRequest, $qp);
         $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
         $httpRequest = Utils\Utils::removeHeaders($httpRequest);
         try {
-            $httpResponse = $this->sdkConfiguration->client->send($httpRequest, $httpOptions);
+            $httpResponse = $client->send($httpRequest, $httpOptions);
         } catch (\GuzzleHttp\Exception\GuzzleException $error) {
             $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), null, $error);
             $httpResponse = $res;
@@ -502,7 +526,7 @@ class Registrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Components\RegistrationRead', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\V1\RegistrationRead', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\GetRegistrationByIdV1RegistrationsRegistrationIdGetResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
@@ -519,7 +543,7 @@ class Registrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Errors\ErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\V1\ErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $obj->rawResponse = $httpResponse;
                 throw $obj->toException();
             } else {
@@ -531,7 +555,7 @@ class Registrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Errors\BackendSrcRegistrationsResponsesValidationErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\V1\BackendSrcRegistrationsResponsesValidationErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $obj->rawResponse = $httpResponse;
                 throw $obj->toException();
             } else {
@@ -543,7 +567,7 @@ class Registrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Errors\ErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\V1\ErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $obj->rawResponse = $httpResponse;
                 throw $obj->toException();
             } else {
@@ -567,6 +591,8 @@ class Registrations
      *     jurisdictions. Stored credential fields come back masked; use the reveal parameter
      *     of the Get Registration By ID API to read them.
      *
+     * If set, this operation will use `v1APIKeyHeader` from the global security.
+     *
      * @param  \KintsugiTax\SDK\Models\Operations\GetRegistrationsV1RegistrationsGetRequest  $request
      * @return \KintsugiTax\SDK\Models\Operations\GetRegistrationsV1RegistrationsGetResponse
      * @throws \KintsugiTax\SDK\Models\Errors\APIException
@@ -586,13 +612,16 @@ class Registrations
         $httpOptions['headers']['Accept'] = 'application/json';
         $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;
         $httpRequest = new \GuzzleHttp\Psr7\Request('GET', $url);
+        $client = $this->sdkConfiguration->securitySource !== null
+            ? Utils\Utils::configureSecurityClient($this->sdkConfiguration->defaultClient, $this->sdkConfiguration->getSecurity(), ['v1APIKeyHeader'])
+            : $this->sdkConfiguration->defaultClient;
         $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'get_registrations_v1_registrations_get', null, $this->sdkConfiguration->securitySource);
         $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
         $httpOptions['query'] = Utils\QueryParameters::standardizeQueryParams($httpRequest, $qp);
         $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
         $httpRequest = Utils\Utils::removeHeaders($httpRequest);
         try {
-            $httpResponse = $this->sdkConfiguration->client->send($httpRequest, $httpOptions);
+            $httpResponse = $client->send($httpRequest, $httpOptions);
         } catch (\GuzzleHttp\Exception\GuzzleException $error) {
             $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), null, $error);
             $httpResponse = $res;
@@ -611,7 +640,7 @@ class Registrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Components\PageRegistrationReadWithPassword', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\V1\PageRegistrationReadWithPassword', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\GetRegistrationsV1RegistrationsGetResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
@@ -628,7 +657,7 @@ class Registrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Errors\ErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\V1\ErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $obj->rawResponse = $httpResponse;
                 throw $obj->toException();
             } else {
@@ -640,7 +669,7 @@ class Registrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Errors\BackendSrcRegistrationsResponsesValidationErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\V1\BackendSrcRegistrationsResponsesValidationErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $obj->rawResponse = $httpResponse;
                 throw $obj->toException();
             } else {
@@ -652,7 +681,7 @@ class Registrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Errors\ErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\V1\ErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $obj->rawResponse = $httpResponse;
                 throw $obj->toException();
             } else {
@@ -671,6 +700,8 @@ class Registrations
      * List registration jurisdictions
      *
      * Distinct registration jurisdictions (country + state) for filter dropdowns. Non-SST only. Default status__in matches GET /registrations (all statuses).
+     *
+     * If set, this operation will use `v1APIKeyHeader` from the global security.
      *
      * @param  ?string  $xOrganizationId
      * @param  ?string  $statusIn
@@ -696,13 +727,16 @@ class Registrations
         $httpOptions['headers']['Accept'] = 'application/json';
         $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;
         $httpRequest = new \GuzzleHttp\Psr7\Request('GET', $url);
+        $client = $this->sdkConfiguration->securitySource !== null
+            ? Utils\Utils::configureSecurityClient($this->sdkConfiguration->defaultClient, $this->sdkConfiguration->getSecurity(), ['v1APIKeyHeader'])
+            : $this->sdkConfiguration->defaultClient;
         $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'list_registration_jurisdictions_v1_registrations_jurisdictions_get', null, $this->sdkConfiguration->securitySource);
         $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
         $httpOptions['query'] = Utils\QueryParameters::standardizeQueryParams($httpRequest, $qp);
         $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
         $httpRequest = Utils\Utils::removeHeaders($httpRequest);
         try {
-            $httpResponse = $this->sdkConfiguration->client->send($httpRequest, $httpOptions);
+            $httpResponse = $client->send($httpRequest, $httpOptions);
         } catch (\GuzzleHttp\Exception\GuzzleException $error) {
             $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), null, $error);
             $httpResponse = $res;
@@ -721,7 +755,7 @@ class Registrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, 'array<\KintsugiTax\SDK\Models\Components\RegistrationJurisdictionOptionRead>', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, 'array<\KintsugiTax\SDK\Models\V1\RegistrationJurisdictionOptionRead>', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\ListRegistrationJurisdictionsV1RegistrationsJurisdictionsGetResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
@@ -738,7 +772,7 @@ class Registrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Errors\HTTPValidationError', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\V1\HTTPValidationError', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $obj->rawResponse = $httpResponse;
                 throw $obj->toException();
             } else {
@@ -769,13 +803,15 @@ class Registrations
      *     only of asterisks, the mask a read shows, gets 400. Stored credential fields in the
      *     response come back masked.
      *
-     * @param  \KintsugiTax\SDK\Models\Components\RegistrationUpdateAPI  $registrationUpdateAPI
+     * If set, this operation will use `v1APIKeyHeader` from the global security.
+     *
+     * @param  \KintsugiTax\SDK\Models\V1\RegistrationUpdateAPI  $registrationUpdateAPI
      * @param  string  $registrationId
      * @param  ?string  $xOrganizationId
      * @return \KintsugiTax\SDK\Models\Operations\UpdateRegistrationV1RegistrationsRegistrationIdPutResponse
      * @throws \KintsugiTax\SDK\Models\Errors\APIException
      */
-    public function update(Components\RegistrationUpdateAPI $registrationUpdateAPI, string $registrationId, ?string $xOrganizationId = null, ?Options $options = null): Operations\UpdateRegistrationV1RegistrationsRegistrationIdPutResponse
+    public function update(\KintsugiTax\SDK\Models\V1\RegistrationUpdateAPI $registrationUpdateAPI, string $registrationId, ?string $xOrganizationId = null, ?Options $options = null): Operations\UpdateRegistrationV1RegistrationsRegistrationIdPutResponse
     {
         $request = new Operations\UpdateRegistrationV1RegistrationsRegistrationIdPutRequest(
             registrationId: $registrationId,
@@ -798,12 +834,15 @@ class Registrations
         $httpOptions['headers']['Accept'] = 'application/json';
         $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;
         $httpRequest = new \GuzzleHttp\Psr7\Request('PUT', $url);
+        $client = $this->sdkConfiguration->securitySource !== null
+            ? Utils\Utils::configureSecurityClient($this->sdkConfiguration->defaultClient, $this->sdkConfiguration->getSecurity(), ['v1APIKeyHeader'])
+            : $this->sdkConfiguration->defaultClient;
         $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'update_registration_v1_registrations__registration_id__put', null, $this->sdkConfiguration->securitySource);
         $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
         $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
         $httpRequest = Utils\Utils::removeHeaders($httpRequest);
         try {
-            $httpResponse = $this->sdkConfiguration->client->send($httpRequest, $httpOptions);
+            $httpResponse = $client->send($httpRequest, $httpOptions);
         } catch (\GuzzleHttp\Exception\GuzzleException $error) {
             $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), null, $error);
             $httpResponse = $res;
@@ -822,7 +861,7 @@ class Registrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Components\RegistrationRead', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\V1\RegistrationRead', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\UpdateRegistrationV1RegistrationsRegistrationIdPutResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
@@ -839,7 +878,7 @@ class Registrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Errors\ErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\V1\ErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $obj->rawResponse = $httpResponse;
                 throw $obj->toException();
             } else {
@@ -851,7 +890,7 @@ class Registrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Errors\BackendSrcRegistrationsResponsesValidationErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\V1\BackendSrcRegistrationsResponsesValidationErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $obj->rawResponse = $httpResponse;
                 throw $obj->toException();
             } else {
@@ -863,7 +902,7 @@ class Registrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Errors\ErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\V1\ErrorResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $obj->rawResponse = $httpResponse;
                 throw $obj->toException();
             } else {
@@ -883,13 +922,15 @@ class Registrations
      *
      * Upload an attachment for a specific registration.
      *
-     * @param  \KintsugiTax\SDK\Models\Components\BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost  $bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost
+     * If set, this operation will use `v1APIKeyHeader` from the global security.
+     *
+     * @param  \KintsugiTax\SDK\Models\V1\BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost  $bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost
      * @param  string  $registrationId
      * @param  ?string  $xOrganizationId
      * @return \KintsugiTax\SDK\Models\Operations\UploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostResponse
      * @throws \KintsugiTax\SDK\Models\Errors\APIException
      */
-    public function uploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost(Components\BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost $bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost, string $registrationId, ?string $xOrganizationId = null, ?Options $options = null): Operations\UploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostResponse
+    public function uploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost(\KintsugiTax\SDK\Models\V1\BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost $bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost, string $registrationId, ?string $xOrganizationId = null, ?Options $options = null): Operations\UploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostResponse
     {
         $request = new Operations\UploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostRequest(
             registrationId: $registrationId,
@@ -912,12 +953,15 @@ class Registrations
         $httpOptions['headers']['Accept'] = 'application/json';
         $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;
         $httpRequest = new \GuzzleHttp\Psr7\Request('POST', $url);
+        $client = $this->sdkConfiguration->securitySource !== null
+            ? Utils\Utils::configureSecurityClient($this->sdkConfiguration->defaultClient, $this->sdkConfiguration->getSecurity(), ['v1APIKeyHeader'])
+            : $this->sdkConfiguration->defaultClient;
         $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'upload_registration_attachment_v1_registrations__registration_id__attachments_post', null, $this->sdkConfiguration->securitySource);
         $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
         $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
         $httpRequest = Utils\Utils::removeHeaders($httpRequest);
         try {
-            $httpResponse = $this->sdkConfiguration->client->send($httpRequest, $httpOptions);
+            $httpResponse = $client->send($httpRequest, $httpOptions);
         } catch (\GuzzleHttp\Exception\GuzzleException $error) {
             $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), null, $error);
             $httpResponse = $res;
@@ -936,7 +980,7 @@ class Registrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Components\Attachment', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\V1\Attachment', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\UploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
@@ -953,7 +997,7 @@ class Registrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Errors\HTTPValidationError', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\V1\HTTPValidationError', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $obj->rawResponse = $httpResponse;
                 throw $obj->toException();
             } else {

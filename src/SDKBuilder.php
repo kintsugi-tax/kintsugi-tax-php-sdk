@@ -48,13 +48,13 @@ class SDKBuilder
     /**
      * setSecurity is used to configure the security required for the SDK.
      *
-     * @param  string  $apiKeyHeader
+     * @param  string  $v1APIKeyHeader
      * @return SDKBuilder
      */
-    public function setSecurity(string $apiKeyHeader): SDKBuilder
+    public function setSecurity(string $v1APIKeyHeader): SDKBuilder
     {
-        $security = new Models\Components\Security(
-            apiKeyHeader: $apiKeyHeader
+        $security = new Models\V1\Security(
+            v1APIKeyHeader: $v1APIKeyHeader
         );
         $this->sdkConfig->securitySource = fn () => $security;
 
@@ -70,7 +70,7 @@ class SDKBuilder
      */
     public function setSecuritySource(\Closure $securitySource): SDKBuilder
     {
-        $this->sdkConfig->securitySource = fn () => new Models\Components\Security(apiKeyHeader: $securitySource());
+        $this->sdkConfig->securitySource = fn () => new Models\V1\Security(v1APIKeyHeader: $securitySource());
 
         return $this;
     }

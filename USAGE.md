@@ -5,7 +5,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -13,7 +13,7 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$request = new Components\AddressBase(
+$request = new \KintsugiTax\SDK\Models\V1\AddressBase(
     phone: '555-123-4567',
     street1: '1600 Amphitheatre Parkway',
     street2: 'Building 40',
@@ -21,7 +21,7 @@ $request = new Components\AddressBase(
     county: 'Santa Clara',
     state: 'CA',
     postalCode: '94043',
-    country: Components\CountryCodeEnum::Us,
+    country: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
     fullAddress: '1600 Amphitheatre Parkway, Mountain View, CA 94043',
 );
 

@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
+
 class GetNexusDetailsForIdV1NexusNexusIdGetResponse
 {
     /**
@@ -35,18 +35,18 @@ class GetNexusDetailsForIdV1NexusNexusIdGetResponse
     /**
      * Successful Response
      *
-     * @var ?\KintsugiTax\SDK\Models\Components\NexusResponse $nexusResponse
+     * @var ?\KintsugiTax\SDK\Models\V1\NexusResponse $nexusResponse
      */
-    public ?Components\NexusResponse $nexusResponse = null;
+    public ?\KintsugiTax\SDK\Models\V1\NexusResponse $nexusResponse = null;
 
     /**
      * @param  string  $contentType
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
-     * @param  ?\KintsugiTax\SDK\Models\Components\NexusResponse  $nexusResponse
+     * @param  ?\KintsugiTax\SDK\Models\V1\NexusResponse  $nexusResponse
      * @phpstan-pure
      */
-    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\NexusResponse $nexusResponse = null)
+    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?\KintsugiTax\SDK\Models\V1\NexusResponse $nexusResponse = null)
     {
         $this->contentType = $contentType;
         $this->statusCode = $statusCode;

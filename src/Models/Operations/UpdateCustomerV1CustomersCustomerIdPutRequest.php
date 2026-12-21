@@ -8,7 +8,6 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Utils\SpeakeasyMetadata;
 class UpdateCustomerV1CustomersCustomerIdPutRequest
 {
@@ -22,10 +21,10 @@ class UpdateCustomerV1CustomersCustomerIdPutRequest
 
     /**
      *
-     * @var \KintsugiTax\SDK\Models\Components\CustomerUpdate $customerUpdate
+     * @var \KintsugiTax\SDK\Models\V1\CustomerUpdate $customerUpdate
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
-    public Components\CustomerUpdate $customerUpdate;
+    public \KintsugiTax\SDK\Models\V1\CustomerUpdate $customerUpdate;
 
     /**
      * The unique identifier for the organization making the request
@@ -37,11 +36,11 @@ class UpdateCustomerV1CustomersCustomerIdPutRequest
 
     /**
      * @param  string  $customerId
-     * @param  \KintsugiTax\SDK\Models\Components\CustomerUpdate  $customerUpdate
+     * @param  \KintsugiTax\SDK\Models\V1\CustomerUpdate  $customerUpdate
      * @param  ?string  $xOrganizationId
      * @phpstan-pure
      */
-    public function __construct(string $customerId, Components\CustomerUpdate $customerUpdate, ?string $xOrganizationId = null)
+    public function __construct(string $customerId, \KintsugiTax\SDK\Models\V1\CustomerUpdate $customerUpdate, ?string $xOrganizationId = null)
     {
         $this->customerId = $customerId;
         $this->customerUpdate = $customerUpdate;

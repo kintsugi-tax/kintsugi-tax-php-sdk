@@ -8,7 +8,6 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Utils\SpeakeasyMetadata;
 class DeregisterRegistrationV1RegistrationsRegistrationIdDeregisterPostRequest
 {
@@ -22,10 +21,10 @@ class DeregisterRegistrationV1RegistrationsRegistrationIdDeregisterPostRequest
 
     /**
      *
-     * @var \KintsugiTax\SDK\Models\Components\DeregisterRegistrationRequest $deregisterRegistrationRequest
+     * @var \KintsugiTax\SDK\Models\V1\DeregisterRegistrationRequest $deregisterRegistrationRequest
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
-    public Components\DeregisterRegistrationRequest $deregisterRegistrationRequest;
+    public \KintsugiTax\SDK\Models\V1\DeregisterRegistrationRequest $deregisterRegistrationRequest;
 
     /**
      * The unique identifier for the organization making the request
@@ -37,11 +36,11 @@ class DeregisterRegistrationV1RegistrationsRegistrationIdDeregisterPostRequest
 
     /**
      * @param  string  $registrationId
-     * @param  \KintsugiTax\SDK\Models\Components\DeregisterRegistrationRequest  $deregisterRegistrationRequest
+     * @param  \KintsugiTax\SDK\Models\V1\DeregisterRegistrationRequest  $deregisterRegistrationRequest
      * @param  ?string  $xOrganizationId
      * @phpstan-pure
      */
-    public function __construct(string $registrationId, Components\DeregisterRegistrationRequest $deregisterRegistrationRequest, ?string $xOrganizationId = null)
+    public function __construct(string $registrationId, \KintsugiTax\SDK\Models\V1\DeregisterRegistrationRequest $deregisterRegistrationRequest, ?string $xOrganizationId = null)
     {
         $this->registrationId = $registrationId;
         $this->deregisterRegistrationRequest = $deregisterRegistrationRequest;

@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
+
 class CreateBackFilingRequestV1FilingsBackFilingRequestPostResponse
 {
     /**
@@ -35,18 +35,18 @@ class CreateBackFilingRequestV1FilingsBackFilingRequestPostResponse
     /**
      * Successful Response
      *
-     * @var ?\KintsugiTax\SDK\Models\Components\BackFilingRequestCreateResponse $backFilingRequestCreateResponse
+     * @var ?\KintsugiTax\SDK\Models\V1\BackFilingRequestCreateResponse $backFilingRequestCreateResponse
      */
-    public ?Components\BackFilingRequestCreateResponse $backFilingRequestCreateResponse = null;
+    public ?\KintsugiTax\SDK\Models\V1\BackFilingRequestCreateResponse $backFilingRequestCreateResponse = null;
 
     /**
      * @param  string  $contentType
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
-     * @param  ?\KintsugiTax\SDK\Models\Components\BackFilingRequestCreateResponse  $backFilingRequestCreateResponse
+     * @param  ?\KintsugiTax\SDK\Models\V1\BackFilingRequestCreateResponse  $backFilingRequestCreateResponse
      * @phpstan-pure
      */
-    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\BackFilingRequestCreateResponse $backFilingRequestCreateResponse = null)
+    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?\KintsugiTax\SDK\Models\V1\BackFilingRequestCreateResponse $backFilingRequestCreateResponse = null)
     {
         $this->contentType = $contentType;
         $this->statusCode = $statusCode;

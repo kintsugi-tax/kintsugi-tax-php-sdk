@@ -209,3 +209,13 @@ Based on:
 - [php v0.8.0] .
 ### Releases
 - [Composer v0.8.0] https://packagist.org/packages/kintsugi-tax/tax-platform-sdk#v0.8.0 - .
+
+## 2026-12-21 15:55:14
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.7 (2.973.8) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [php v0.9.0] .
+### Releases
+- [Composer v0.9.0] https://packagist.org/packages/kintsugi-tax/tax-platform-sdk#v0.9.0 - .

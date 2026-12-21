@@ -8,16 +8,15 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Utils\SpeakeasyMetadata;
 class CreateProductV1ProductsPostRequest
 {
     /**
      *
-     * @var \KintsugiTax\SDK\Models\Components\ProductCreateManual $productCreateManual
+     * @var \KintsugiTax\SDK\Models\V1\ProductCreateManual $productCreateManual
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
-    public Components\ProductCreateManual $productCreateManual;
+    public \KintsugiTax\SDK\Models\V1\ProductCreateManual $productCreateManual;
 
     /**
      * The unique identifier for the organization making the request
@@ -28,11 +27,11 @@ class CreateProductV1ProductsPostRequest
     public ?string $xOrganizationId;
 
     /**
-     * @param  \KintsugiTax\SDK\Models\Components\ProductCreateManual  $productCreateManual
+     * @param  \KintsugiTax\SDK\Models\V1\ProductCreateManual  $productCreateManual
      * @param  ?string  $xOrganizationId
      * @phpstan-pure
      */
-    public function __construct(Components\ProductCreateManual $productCreateManual, ?string $xOrganizationId = null)
+    public function __construct(\KintsugiTax\SDK\Models\V1\ProductCreateManual $productCreateManual, ?string $xOrganizationId = null)
     {
         $this->productCreateManual = $productCreateManual;
         $this->xOrganizationId = $xOrganizationId;

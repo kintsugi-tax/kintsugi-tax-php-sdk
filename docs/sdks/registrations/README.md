@@ -64,12 +64,12 @@ if ($response->pageRegistrationReadWithPassword !== null) {
 
 ### Errors
 
-| Error Type                                                     | Status Code                                                    | Content Type                                                   |
-| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
-| Errors\ErrorResponse                                           | 401, 404                                                       | application/json                                               |
-| Errors\BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                            | application/json                                               |
-| Errors\ErrorResponse                                           | 500                                                            | application/json                                               |
-| Errors\APIException                                            | 4XX, 5XX                                                       | \*/\*                                                          |
+| Error Type                                                                         | Status Code                                                                        | Content Type                                                                       |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                           | 401, 404                                                                           | application/json                                                                   |
+| \KintsugiTax\SDK\Models\V1\BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                                                | application/json                                                                   |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                           | 500                                                                                | application/json                                                                   |
+| Errors\APIException                                                                | 4XX, 5XX                                                                           | \*/\*                                                                              |
 
 ## create
 
@@ -85,7 +85,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -96,10 +96,10 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\OSSRegistrationCreatePayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\OSSRegistrationCreatePayload(
         passwordPlainText: 'oss_pass_fr',
         passwordMetadataPlainText: '{"q":"a"}',
-        memberStateOfIdentificationCode: Components\CountryCodeEnum::Fr,
+        memberStateOfIdentificationCode: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Fr,
         imported: true,
     ),
     xOrganizationId: '<id>'
@@ -120,7 +120,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -131,18 +131,18 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\AlabamaRegistrationPayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\AlabamaRegistrationPayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'AL',
         stateName: 'Alabama',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'alabama_user',
         amountFees: 100,
-        jurisdictionSpecificFields: new Components\AlabamaFields(
-            registrationType: Components\AlabamaRegistrationType::SalesTax,
+        alabamaFields: new \KintsugiTax\SDK\Models\V1\AlabamaFields(
+            alabamaRegistrationType: \KintsugiTax\SDK\Models\V1\AlabamaRegistrationType::SalesTax,
             businessName: 'Acme Corp',
             signOnId: 'acme_sign_on',
             accessCode: 'abc123',
@@ -168,7 +168,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -179,16 +179,16 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\MississippiRegistrationPayload(
-        countryCode: Components\CountryCodeEnum::Td,
+    requestBody: new \KintsugiTax\SDK\Models\V1\MississippiRegistrationPayload(
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Td,
         stateCode: '<value>',
         stateName: '<value>',
-        filingFrequency: Components\FilingFrequencyEnum::FourMonthly,
-        jurisdictionSpecificFields: new Components\MississippiFields(
-            registrationType: Components\MississippiRegistrationType::SalesAndUseTax,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::FourMonthly,
+        mississippiFields: new \KintsugiTax\SDK\Models\V1\MississippiFields(
+            mississippiRegistrationType: \KintsugiTax\SDK\Models\V1\MississippiRegistrationType::SalesAndUseTax,
             businessName: '<value>',
             msStateTaxId: '<id>',
-            msAccountType: Components\MississippiAccountType::UseTaxLicense,
+            mississippiAccountType: \KintsugiTax\SDK\Models\V1\MississippiAccountType::UseTaxLicense,
             letterId: '<id>',
         ),
     ),
@@ -210,7 +210,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -221,19 +221,19 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\ArkansasRegistrationPayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\ArkansasRegistrationPayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'AR',
         stateName: 'Arkansas',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'atap_user',
         amountFees: 100,
         passwordPlainText: 'atap_password',
-        jurisdictionSpecificFields: new Components\ArkansasFields(
-            registrationType: Components\ArkansasRegistrationType::RemoteSeller,
+        arkansasFields: new \KintsugiTax\SDK\Models\V1\ArkansasFields(
+            arkansasRegistrationType: \KintsugiTax\SDK\Models\V1\ArkansasRegistrationType::RemoteSeller,
             businessName: 'Acme Corp',
             arAccountId: 'AR-123456789',
             zipCode: '72201',
@@ -259,7 +259,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -270,19 +270,19 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\CaliforniaRegistrationPayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\CaliforniaRegistrationPayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'CA',
         stateName: 'California',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'cdtfa_user',
         amountFees: 100,
         passwordPlainText: 'cdtfa_password',
-        jurisdictionSpecificFields: new Components\CaliforniaFields(
-            registrationType: Components\CaliforniaRegistrationType::RemoteSeller,
+        californiaFields: new \KintsugiTax\SDK\Models\V1\CaliforniaFields(
+            californiaRegistrationType: \KintsugiTax\SDK\Models\V1\CaliforniaRegistrationType::RemoteSeller,
             mfaCompleted: true,
             businessName: 'Acme Corp',
             salesTaxId: 'CA-1234567890',
@@ -307,7 +307,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -318,19 +318,19 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\ConnecticutRegistrationPayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\ConnecticutRegistrationPayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'CT',
         stateName: 'Connecticut',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'ct_user',
         amountFees: 100,
         passwordPlainText: 'ct_password',
-        jurisdictionSpecificFields: new Components\ConnecticutFields(
-            registrationType: Components\ConnecticutRegistrationType::SalesTax,
+        connecticutFields: new \KintsugiTax\SDK\Models\V1\ConnecticutFields(
+            connecticutRegistrationType: \KintsugiTax\SDK\Models\V1\ConnecticutRegistrationType::SalesTax,
             businessName: 'Test Connecticut Biz',
             ctTaxRegistrationNumber: 'CT-REG-999',
             registrationId: 'REG-123456',
@@ -356,7 +356,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -367,20 +367,20 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\DistrictOfColumbiaRegistrationPayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\DistrictOfColumbiaRegistrationPayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'DC',
         stateName: 'District of Columbia',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'mytax_dc_user',
         amountFees: 100,
         passwordPlainText: 'mytax_dc_password',
-        jurisdictionSpecificFields: new Components\DistrictOfColumbiaFields(
+        districtOfColumbiaFields: new \KintsugiTax\SDK\Models\V1\DistrictOfColumbiaFields(
             mfaCompleted: true,
-            registrationType: Components\DistrictOfColumbiaRegistrationType::SalesAndUseTax,
+            districtOfColumbiaRegistrationType: \KintsugiTax\SDK\Models\V1\DistrictOfColumbiaRegistrationType::SalesAndUseTax,
             businessName: 'Acme Corp District of Columbia',
             dcStateTaxId: '123456789012',
             thirdPartyAccessEnabled: true,
@@ -404,7 +404,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -415,14 +415,14 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\RegistrationCreatePayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\RegistrationCreatePayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'FL',
         stateName: 'Florida',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'florida_user',
         amountFees: 100,
         passwordPlainText: 'florida_password',
@@ -451,7 +451,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -462,19 +462,19 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\GeorgiaRegistrationPayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\GeorgiaRegistrationPayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'GA',
         stateName: 'Georgia',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'gtc_user',
         amountFees: 100,
         passwordPlainText: 'gtc_password',
-        jurisdictionSpecificFields: new Components\GeorgiaFields(
-            registrationType: Components\GeorgiaRegistrationType::SalesTax,
+        georgiaFields: new \KintsugiTax\SDK\Models\V1\GeorgiaFields(
+            georgiaRegistrationType: \KintsugiTax\SDK\Models\V1\GeorgiaRegistrationType::SalesTax,
             mfaCompleted: true,
             businessName: 'Acme Corp Georgia',
             salesTaxId: 'GA-ST-12345',
@@ -500,7 +500,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -511,14 +511,14 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\RegistrationCreatePayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\RegistrationCreatePayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'HI',
         stateName: 'Hawaii',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'hawaii_user',
         amountFees: 100,
         passwordPlainText: 'hawaii_password',
@@ -550,7 +550,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -561,19 +561,19 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\IdahoRegistrationPayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\IdahoRegistrationPayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'ID',
         stateName: 'Idaho',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'idaho_user',
         amountFees: 100,
         passwordPlainText: 'idaho_password',
-        jurisdictionSpecificFields: new Components\IdahoFields(
-            registrationType: Components\IdahoRegistrationType::SalesTax,
+        idahoFields: new \KintsugiTax\SDK\Models\V1\IdahoFields(
+            idahoRegistrationType: \KintsugiTax\SDK\Models\V1\IdahoRegistrationType::SalesTax,
             mfaCompleted: true,
             businessName: 'Acme Corp Idaho',
             salesTaxId: 'ID-ST-12345',
@@ -598,7 +598,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -609,19 +609,19 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\IllinoisRegistrationPayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\IllinoisRegistrationPayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'IL',
         stateName: 'Illinois',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'illinois_user',
         amountFees: 100,
         passwordPlainText: 'illinois_password',
-        jurisdictionSpecificFields: new Components\IllinoisFields(
-            registrationType: Components\IllinoisRegistrationType::SalesAndUseTax,
+        illinoisFields: new \KintsugiTax\SDK\Models\V1\IllinoisFields(
+            illinoisRegistrationType: \KintsugiTax\SDK\Models\V1\IllinoisRegistrationType::SalesAndUseTax,
             mfaCompleted: true,
             businessName: 'Acme Corp Illinois',
             illinoisAccountId: 'IL-9876543210',
@@ -650,7 +650,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -661,18 +661,18 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\IndianaRegistrationPayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\IndianaRegistrationPayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'IN',
         stateName: 'Indiana',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'indiana_user',
         amountFees: 100,
         passwordPlainText: 'indiana_password',
-        jurisdictionSpecificFields: new Components\IndianaFields(
+        indianaFields: new \KintsugiTax\SDK\Models\V1\IndianaFields(
             mfaCompleted: true,
             businessName: 'Acme Corp Indiana',
             inStateTaxId: '1234567890',
@@ -699,7 +699,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -710,22 +710,22 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\IowaRegistrationPayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\IowaRegistrationPayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'IA',
         stateName: 'Iowa',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'iowa_user',
         amountFees: 100,
         passwordPlainText: 'iowa_password',
-        jurisdictionSpecificFields: new Components\IowaFields(
-            registrationType: Components\IowaRegistrationType::SalesTax,
+        iowaFields: new \KintsugiTax\SDK\Models\V1\IowaFields(
+            iowaRegistrationType: \KintsugiTax\SDK\Models\V1\IowaRegistrationType::SalesTax,
             mfaCompleted: true,
             businessName: 'Acme Corp Iowa',
-            iaAccountType: Components\IowaAccountType::SalesTaxLicense,
+            iowaAccountType: \KintsugiTax\SDK\Models\V1\IowaAccountType::SalesTaxLicense,
             iaStateTaxPermitNumber: 'IA-PERMIT-123',
             idrNumber: '1234567890',
         ),
@@ -748,7 +748,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -759,19 +759,19 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\KansasRegistrationPayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\KansasRegistrationPayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'KS',
         stateName: 'Kansas',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'kansas_user',
         amountFees: 100,
         passwordPlainText: 'kansas_password',
-        jurisdictionSpecificFields: new Components\KansasFields(
-            registrationType: Components\KansasRegistrationType::RetailersSalesTax,
+        kansasFields: new \KintsugiTax\SDK\Models\V1\KansasFields(
+            kansasRegistrationType: \KintsugiTax\SDK\Models\V1\KansasRegistrationType::RetailersSalesTax,
             businessName: 'Acme Corp Kansas',
             ksStateTaxId: 'KS-TAX-001',
             accessCode: 'ks-access-secret',
@@ -795,7 +795,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -806,14 +806,14 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\RegistrationCreatePayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\RegistrationCreatePayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'KY',
         stateName: 'Kentucky',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'kentucky_user',
         amountFees: 100,
         passwordPlainText: 'kentucky_password',
@@ -844,7 +844,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -855,14 +855,14 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\RegistrationCreatePayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\RegistrationCreatePayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'TX',
         stateName: 'Texas',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         comment: 'Registering for monthly sales tax filings',
         initialSync: false,
         amountFees: 100,
@@ -885,7 +885,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -896,14 +896,14 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\RegistrationCreatePayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\RegistrationCreatePayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'LA',
         stateName: 'Louisiana',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'louisiana_user',
         amountFees: 100,
         passwordPlainText: 'louisiana_password',
@@ -937,7 +937,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -948,18 +948,18 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\MaineRegistrationPayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\MaineRegistrationPayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'ME',
         stateName: 'Maine',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'maine_user',
         amountFees: 100,
         passwordPlainText: 'maine_password',
-        jurisdictionSpecificFields: new Components\MaineFields(
+        maineFields: new \KintsugiTax\SDK\Models\V1\MaineFields(
             mfaCompleted: true,
             businessName: 'Acme Corp Maine',
             meStateTaxId: '12345678',
@@ -983,7 +983,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -994,14 +994,14 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\RegistrationCreatePayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\RegistrationCreatePayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'MD',
         stateName: 'Maryland',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'maryland_user',
         amountFees: 100,
         passwordPlainText: 'maryland_password',
@@ -1031,7 +1031,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -1042,19 +1042,19 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\MassachusettsRegistrationPayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\MassachusettsRegistrationPayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'MA',
         stateName: 'Massachusetts',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'massachusetts_user',
         amountFees: 100,
         passwordPlainText: 'massachusetts_password',
-        jurisdictionSpecificFields: new Components\MassachusettsFields(
-            registrationType: Components\MassachusettsRegistrationType::SalesTax,
+        massachusettsFields: new \KintsugiTax\SDK\Models\V1\MassachusettsFields(
+            massachusettsRegistrationType: \KintsugiTax\SDK\Models\V1\MassachusettsRegistrationType::SalesTax,
             businessName: 'Acme Corp Massachusetts',
             maStateAccountId: 'MA-ACCT-001',
             mfaCompleted: true,
@@ -1079,7 +1079,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -1090,19 +1090,19 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\MichiganRegistrationPayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\MichiganRegistrationPayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'MI',
         stateName: 'Michigan',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'michigan_user',
         amountFees: 100,
         passwordPlainText: 'michigan_password',
-        jurisdictionSpecificFields: new Components\MichiganFields(
-            registrationType: Components\MichiganRegistrationType::SalesTax,
+        michiganFields: new \KintsugiTax\SDK\Models\V1\MichiganFields(
+            michiganRegistrationType: \KintsugiTax\SDK\Models\V1\MichiganRegistrationType::SalesTax,
             businessName: 'Acme Corp Michigan',
             miStateTaxId: 'MI-ACCT-001',
             thirdPartyAccessEnabled: true,
@@ -1126,7 +1126,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -1137,18 +1137,18 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\MinnesotaRegistrationPayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\MinnesotaRegistrationPayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'MN',
         stateName: 'Minnesota',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'minnesota_user',
         amountFees: 100,
         passwordPlainText: 'minnesota_password',
-        jurisdictionSpecificFields: new Components\MinnesotaFields(
+        minnesotaFields: new \KintsugiTax\SDK\Models\V1\MinnesotaFields(
             mfaCompleted: true,
             businessName: 'Acme Corp Minnesota',
             mnStateTaxId: '1234567',
@@ -1172,7 +1172,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -1183,23 +1183,23 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\MississippiRegistrationPayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\MississippiRegistrationPayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'MS',
         stateName: 'Mississippi',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'mississippi_user',
         amountFees: 100,
         passwordPlainText: 'mississippi_password',
-        jurisdictionSpecificFields: new Components\MississippiFields(
-            registrationType: Components\MississippiRegistrationType::SalesAndUseTax,
+        mississippiFields: new \KintsugiTax\SDK\Models\V1\MississippiFields(
+            mississippiRegistrationType: \KintsugiTax\SDK\Models\V1\MississippiRegistrationType::SalesAndUseTax,
             mfaCompleted: true,
             businessName: 'Acme Corp Mississippi',
             msStateTaxId: '12345678',
-            msAccountType: Components\MississippiAccountType::SalesTaxLicense,
+            mississippiAccountType: \KintsugiTax\SDK\Models\V1\MississippiAccountType::SalesTaxLicense,
             letterId: 'LTR-MS-001',
         ),
     ),
@@ -1221,7 +1221,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -1232,19 +1232,19 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\MissouriRegistrationPayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\MissouriRegistrationPayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'MO',
         stateName: 'Missouri',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'missouri_user',
         amountFees: 100,
         passwordPlainText: 'missouri_password',
-        jurisdictionSpecificFields: new Components\MissouriFields(
-            registrationType: Components\MissouriRegistrationType::SalesTax,
+        missouriFields: new \KintsugiTax\SDK\Models\V1\MissouriFields(
+            missouriRegistrationType: \KintsugiTax\SDK\Models\V1\MissouriRegistrationType::SalesTax,
             businessName: 'Acme Corp Missouri',
             moStateTaxId: 'MO-ACCT-001',
             thirdPartyAccessEnabled: true,
@@ -1268,7 +1268,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -1279,19 +1279,19 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\NebraskaRegistrationPayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\NebraskaRegistrationPayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'NE',
         stateName: 'Nebraska',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'nebraska_user',
         amountFees: 100,
         passwordPlainText: 'nebraska_password',
-        jurisdictionSpecificFields: new Components\NebraskaFields(
-            registrationType: Components\NebraskaRegistrationType::SalesTax,
+        nebraskaFields: new \KintsugiTax\SDK\Models\V1\NebraskaFields(
+            nebraskaRegistrationType: \KintsugiTax\SDK\Models\V1\NebraskaRegistrationType::SalesTax,
             mfaCompleted: true,
             businessName: 'Acme Corp Nebraska',
             neUserId: '12345678',
@@ -1316,7 +1316,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -1327,14 +1327,14 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\RegistrationCreatePayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\RegistrationCreatePayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'NV',
         stateName: 'Nevada',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'nevada_user',
         amountFees: 100,
         passwordPlainText: 'nevada_password',
@@ -1363,7 +1363,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -1374,14 +1374,14 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\RegistrationCreatePayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\RegistrationCreatePayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'TX',
         stateName: 'Texas',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         comment: 'Registering for monthly sales tax filings',
         initialSync: false,
         amountFees: 100,
@@ -1403,7 +1403,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -1414,13 +1414,13 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\TennesseeRegistrationPayload(
-        countryCode: Components\CountryCodeEnum::Sz,
+    requestBody: new \KintsugiTax\SDK\Models\V1\TennesseeRegistrationPayload(
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Sz,
         stateCode: '<value>',
         stateName: '<value>',
-        filingFrequency: Components\FilingFrequencyEnum::SemiMonthly,
-        jurisdictionSpecificFields: new Components\TennesseeFields(
-            registrationType: Components\TennesseeRegistrationType::UseTax,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::SemiMonthly,
+        tennesseeFields: new \KintsugiTax\SDK\Models\V1\TennesseeFields(
+            tennesseeRegistrationType: \KintsugiTax\SDK\Models\V1\TennesseeRegistrationType::UseTax,
             businessName: '<value>',
             tnStateTaxId: '<id>',
             zipCode: '43158-4492',
@@ -1445,7 +1445,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -1456,14 +1456,14 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\RegistrationCreatePayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\RegistrationCreatePayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'NM',
         stateName: 'New Mexico',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'new_mexico_user',
         amountFees: 100,
         passwordPlainText: 'new_mexico_password',
@@ -1492,7 +1492,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -1503,14 +1503,14 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\RegistrationCreatePayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\RegistrationCreatePayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'NY',
         stateName: 'New York',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'new_york_user',
         amountFees: 100,
         passwordPlainText: 'new_york_password',
@@ -1538,7 +1538,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -1549,14 +1549,14 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\RegistrationCreatePayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\RegistrationCreatePayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'NC',
         stateName: 'North Carolina',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'north_carolina_user',
         amountFees: 100,
         passwordPlainText: 'north_carolina_password',
@@ -1587,7 +1587,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -1598,14 +1598,14 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\RegistrationCreatePayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\RegistrationCreatePayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'ND',
         stateName: 'North Dakota',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'north_dakota_user',
         amountFees: 100,
         passwordPlainText: 'north_dakota_password',
@@ -1635,7 +1635,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -1646,14 +1646,14 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\RegistrationCreatePayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\RegistrationCreatePayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'OH',
         stateName: 'Ohio',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'ohio_user',
         amountFees: 100,
         passwordPlainText: 'ohio_password',
@@ -1683,7 +1683,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -1694,14 +1694,14 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\RegistrationCreatePayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\RegistrationCreatePayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'OK',
         stateName: 'Oklahoma',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'oklahoma_user',
         amountFees: 100,
         passwordPlainText: 'oklahoma_password',
@@ -1731,7 +1731,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -1742,14 +1742,14 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\RegistrationCreatePayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\RegistrationCreatePayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'PA',
         stateName: 'Pennsylvania',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'pennsylvania_user',
         amountFees: 100,
         passwordPlainText: 'pennsylvania_password',
@@ -1785,7 +1785,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -1796,14 +1796,14 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\RegistrationCreatePayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\RegistrationCreatePayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'RI',
         stateName: 'Rhode Island',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'rhode_island_user',
         amountFees: 100,
         passwordPlainText: 'rhode_island_password',
@@ -1834,7 +1834,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -1845,14 +1845,14 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\RegistrationCreatePayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\RegistrationCreatePayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'SC',
         stateName: 'South Carolina',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'south_carolina_user',
         amountFees: 100,
         passwordPlainText: 'south_carolina_password',
@@ -1883,7 +1883,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -1894,14 +1894,14 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\RegistrationCreatePayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\RegistrationCreatePayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'SD',
         stateName: 'South Dakota',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'south_dakota_user',
         amountFees: 100,
         passwordPlainText: 'south_dakota_password',
@@ -1929,7 +1929,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -1940,19 +1940,19 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\TennesseeRegistrationPayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\TennesseeRegistrationPayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'TN',
         stateName: 'Tennessee',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'tennessee_user',
         amountFees: 100,
         passwordPlainText: 'tennessee_password',
-        jurisdictionSpecificFields: new Components\TennesseeFields(
-            registrationType: Components\TennesseeRegistrationType::SalesTax,
+        tennesseeFields: new \KintsugiTax\SDK\Models\V1\TennesseeFields(
+            tennesseeRegistrationType: \KintsugiTax\SDK\Models\V1\TennesseeRegistrationType::SalesTax,
             mfaCompleted: true,
             businessName: 'Acme Corp Tennessee',
             tnStateTaxId: 'TN-ACCT-001',
@@ -1978,7 +1978,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -1989,19 +1989,19 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\TexasRegistrationPayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\TexasRegistrationPayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'TX',
         stateName: 'Texas',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'texas_user',
         amountFees: 100,
         passwordPlainText: 'texas_password',
-        jurisdictionSpecificFields: new Components\TexasFields(
-            registrationType: Components\TexasRegistrationType::SalesTax,
+        texasFields: new \KintsugiTax\SDK\Models\V1\TexasFields(
+            texasRegistrationType: \KintsugiTax\SDK\Models\V1\TexasRegistrationType::SalesTax,
             mfaCompleted: true,
             businessName: 'Acme Corp Texas',
             texasTaxpayerNumber: '12345678901',
@@ -2028,7 +2028,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -2039,19 +2039,19 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\UtahRegistrationPayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\UtahRegistrationPayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'UT',
         stateName: 'Utah',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'utah_user',
         amountFees: 100,
         passwordPlainText: 'utah_password',
-        jurisdictionSpecificFields: new Components\UtahFields(
-            registrationType: Components\UtahRegistrationType::SalesTax,
+        utahFields: new \KintsugiTax\SDK\Models\V1\UtahFields(
+            utahRegistrationType: \KintsugiTax\SDK\Models\V1\UtahRegistrationType::SalesTax,
             mfaCompleted: true,
             businessName: 'Acme Corp Utah',
             utStateTaxId: 'UT-9876543210',
@@ -2076,7 +2076,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -2087,20 +2087,20 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\VermontRegistrationPayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\VermontRegistrationPayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'VT',
         stateName: 'Vermont',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'vermont_user',
         amountFees: 100,
         passwordPlainText: 'vermont_password',
-        jurisdictionSpecificFields: new Components\VermontFields(
+        vermontFields: new \KintsugiTax\SDK\Models\V1\VermontFields(
             mfaCompleted: true,
-            registrationType: Components\VermontRegistrationType::SalesTax,
+            vermontRegistrationType: \KintsugiTax\SDK\Models\V1\VermontRegistrationType::SalesTax,
             businessName: 'Acme Corp Vermont',
             vtStateTaxId: 'SUT-12345678',
             thirdPartyAccessEnabled: true,
@@ -2124,7 +2124,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -2135,19 +2135,19 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\VirginiaRegistrationPayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\VirginiaRegistrationPayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'VA',
         stateName: 'Virginia',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'virginia_user',
         amountFees: 100,
         passwordPlainText: 'virginia_password',
-        jurisdictionSpecificFields: new Components\VirginiaFields(
-            registrationType: Components\VirginiaRegistrationType::RetailSalesTax,
+        virginiaFields: new \KintsugiTax\SDK\Models\V1\VirginiaFields(
+            virginiaRegistrationType: \KintsugiTax\SDK\Models\V1\VirginiaRegistrationType::RetailSalesTax,
             mfaCompleted: true,
             businessName: 'Acme Corp Virginia',
             vaStateTaxId: '54-9876543',
@@ -2171,7 +2171,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -2182,18 +2182,18 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\WashingtonRegistrationPayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\WashingtonRegistrationPayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'WA',
         stateName: 'Washington',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'washington_user',
         amountFees: 100,
         passwordPlainText: 'washington_password',
-        jurisdictionSpecificFields: new Components\WashingtonFields(
+        washingtonFields: new \KintsugiTax\SDK\Models\V1\WashingtonFields(
             mfaCompleted: true,
             businessName: 'Acme Corp Washington',
             waStateTaxId: '600123456',
@@ -2219,7 +2219,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -2230,20 +2230,20 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\WestVirginiaRegistrationPayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\WestVirginiaRegistrationPayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'WV',
         stateName: 'West Virginia',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'west_virginia_user',
         amountFees: 100,
         passwordPlainText: 'west_virginia_password',
-        jurisdictionSpecificFields: new Components\WestVirginiaFields(
+        westVirginiaFields: new \KintsugiTax\SDK\Models\V1\WestVirginiaFields(
             mfaCompleted: true,
-            registrationType: Components\WestVirginiaRegistrationType::SalesAndUseTax,
+            westVirginiaRegistrationType: \KintsugiTax\SDK\Models\V1\WestVirginiaRegistrationType::SalesAndUseTax,
             businessName: 'Acme Corp West Virginia',
             wvStateTaxId: 'WV-12345678',
             thirdPartyAccessEnabled: true,
@@ -2267,7 +2267,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -2278,20 +2278,20 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\WisconsinRegistrationPayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\WisconsinRegistrationPayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'WI',
         stateName: 'Wisconsin',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'wisconsin_user',
         amountFees: 100,
         passwordPlainText: 'wisconsin_password',
-        jurisdictionSpecificFields: new Components\WisconsinFields(
+        wisconsinFields: new \KintsugiTax\SDK\Models\V1\WisconsinFields(
             mfaCompleted: true,
-            registrationType: Components\WisconsinRegistrationType::SalesAndUseTax,
+            wisconsinRegistrationType: \KintsugiTax\SDK\Models\V1\WisconsinRegistrationType::SalesAndUseTax,
             businessName: 'Acme Corp Wisconsin',
             wiStateTaxId: 'WI-12345678',
             thirdPartyAccessEnabled: true,
@@ -2315,7 +2315,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -2326,18 +2326,18 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\WyomingRegistrationPayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\WyomingRegistrationPayload(
         registrationDate: LocalDate::parse('2025-02-01'),
         registrationEmail: 'example@domain.com',
         autoRegistered: true,
-        countryCode: Components\CountryCodeEnum::Us,
+        countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         stateCode: 'WY',
         stateName: 'Wyoming',
-        filingFrequency: Components\FilingFrequencyEnum::Monthly,
+        filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
         username: 'wyoming_user',
         amountFees: 100,
         passwordPlainText: 'wyoming_password',
-        jurisdictionSpecificFields: new Components\WyomingFields(
+        wyomingFields: new \KintsugiTax\SDK\Models\V1\WyomingFields(
             businessName: 'Acme Corp Wyoming',
             wyStateTaxId: 'WY-ACCT-001',
         ),
@@ -2360,7 +2360,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -2371,7 +2371,7 @@ $sdk = SDK\SDK::builder()
 
 
 $response = $sdk->registrations->create(
-    requestBody: new Components\SSTRegistrationCreatePayload(
+    requestBody: new \KintsugiTax\SDK\Models\V1\SSTRegistrationCreatePayload(
         passwordPlainText: 'sst_pass',
         passwordMetadataPlainText: '{"q":"a"}',
         username: 'sst_user',
@@ -2387,10 +2387,10 @@ if ($response->registrationRead !== null) {
 
 ### Parameters
 
-| Parameter                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Required                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `requestBody`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | [Components\AlabamaRegistrationPayload\|Components\ArizonaRegistrationPayload\|Components\ArkansasRegistrationPayload\|Components\CaliforniaRegistrationPayload\|Components\ConnecticutRegistrationPayload\|Components\DistrictOfColumbiaRegistrationPayload\|Components\GeorgiaRegistrationPayload\|Components\HawaiiRegistrationPayload\|Components\IdahoRegistrationPayload\|Components\IllinoisRegistrationPayload\|Components\IndianaRegistrationPayload\|Components\IowaRegistrationPayload\|Components\KansasRegistrationPayload\|Components\MassachusettsRegistrationPayload\|Components\MississippiRegistrationPayload\|Components\MichiganRegistrationPayload\|Components\MissouriRegistrationPayload\|Components\TennesseeRegistrationPayload\|Components\TexasRegistrationPayload\|Components\UtahRegistrationPayload\|Components\VermontRegistrationPayload\|Components\VirginiaRegistrationPayload\|Components\WashingtonRegistrationPayload\|Components\WestVirginiaRegistrationPayload\|Components\WisconsinRegistrationPayload\|Components\MaineRegistrationPayload\|Components\MinnesotaRegistrationPayload\|Components\RegistrationCreatePayload\|Components\OSSRegistrationCreatePayload\|Components\SSTRegistrationCreatePayload\|Components\KentuckyRegistrationPayload\|Components\MarylandRegistrationPayload\|Components\NebraskaRegistrationPayload\|Components\NevadaRegistrationPayload\|Components\NewJerseyRegistrationPayload\|Components\NewMexicoRegistrationPayload\|Components\NewYorkRegistrationPayload\|Components\NorthDakotaRegistrationPayload\|Components\SouthCarolinaRegistrationPayload\|Components\OklahomaRegistrationPayload\|Components\LouisianaRegistrationPayload\|Components\OhioRegistrationPayload\|Components\PennsylvaniaRegistrationPayload\|Components\RhodeIslandRegistrationPayload\|Components\SouthDakotaRegistrationPayload\|Components\FloridaRegistrationPayload\|Components\NorthCarolinaRegistrationPayload\|Components\WyomingRegistrationPayload](../../Models/Operations/CreateRegistration.md) | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | N/A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `xOrganizationId`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | N/A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Parameter                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Required                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `requestBody`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | [\KintsugiTax\SDK\Models\V1\AlabamaRegistrationPayload\|\KintsugiTax\SDK\Models\V1\ArizonaRegistrationPayload\|\KintsugiTax\SDK\Models\V1\ArkansasRegistrationPayload\|\KintsugiTax\SDK\Models\V1\CaliforniaRegistrationPayload\|\KintsugiTax\SDK\Models\V1\ConnecticutRegistrationPayload\|\KintsugiTax\SDK\Models\V1\DistrictOfColumbiaRegistrationPayload\|\KintsugiTax\SDK\Models\V1\GeorgiaRegistrationPayload\|\KintsugiTax\SDK\Models\V1\HawaiiRegistrationPayload\|\KintsugiTax\SDK\Models\V1\IdahoRegistrationPayload\|\KintsugiTax\SDK\Models\V1\IllinoisRegistrationPayload\|\KintsugiTax\SDK\Models\V1\IndianaRegistrationPayload\|\KintsugiTax\SDK\Models\V1\IowaRegistrationPayload\|\KintsugiTax\SDK\Models\V1\KansasRegistrationPayload\|\KintsugiTax\SDK\Models\V1\MassachusettsRegistrationPayload\|\KintsugiTax\SDK\Models\V1\MississippiRegistrationPayload\|\KintsugiTax\SDK\Models\V1\MichiganRegistrationPayload\|\KintsugiTax\SDK\Models\V1\MissouriRegistrationPayload\|\KintsugiTax\SDK\Models\V1\TennesseeRegistrationPayload\|\KintsugiTax\SDK\Models\V1\TexasRegistrationPayload\|\KintsugiTax\SDK\Models\V1\UtahRegistrationPayload\|\KintsugiTax\SDK\Models\V1\VermontRegistrationPayload\|\KintsugiTax\SDK\Models\V1\VirginiaRegistrationPayload\|\KintsugiTax\SDK\Models\V1\WashingtonRegistrationPayload\|\KintsugiTax\SDK\Models\V1\WestVirginiaRegistrationPayload\|\KintsugiTax\SDK\Models\V1\WisconsinRegistrationPayload\|\KintsugiTax\SDK\Models\V1\MaineRegistrationPayload\|\KintsugiTax\SDK\Models\V1\MinnesotaRegistrationPayload\|\KintsugiTax\SDK\Models\V1\RegistrationCreatePayload\|\KintsugiTax\SDK\Models\V1\OSSRegistrationCreatePayload\|\KintsugiTax\SDK\Models\V1\SSTRegistrationCreatePayload\|\KintsugiTax\SDK\Models\V1\KentuckyRegistrationPayload\|\KintsugiTax\SDK\Models\V1\MarylandRegistrationPayload\|\KintsugiTax\SDK\Models\V1\NebraskaRegistrationPayload\|\KintsugiTax\SDK\Models\V1\NevadaRegistrationPayload\|\KintsugiTax\SDK\Models\V1\NewJerseyRegistrationPayload\|\KintsugiTax\SDK\Models\V1\NewMexicoRegistrationPayload\|\KintsugiTax\SDK\Models\V1\NewYorkRegistrationPayload\|\KintsugiTax\SDK\Models\V1\NorthDakotaRegistrationPayload\|\KintsugiTax\SDK\Models\V1\SouthCarolinaRegistrationPayload\|\KintsugiTax\SDK\Models\V1\OklahomaRegistrationPayload\|\KintsugiTax\SDK\Models\V1\LouisianaRegistrationPayload\|\KintsugiTax\SDK\Models\V1\OhioRegistrationPayload\|\KintsugiTax\SDK\Models\V1\PennsylvaniaRegistrationPayload\|\KintsugiTax\SDK\Models\V1\RhodeIslandRegistrationPayload\|\KintsugiTax\SDK\Models\V1\SouthDakotaRegistrationPayload\|\KintsugiTax\SDK\Models\V1\FloridaRegistrationPayload\|\KintsugiTax\SDK\Models\V1\NorthCarolinaRegistrationPayload\|\KintsugiTax\SDK\Models\V1\WyomingRegistrationPayload](../../Models/Operations/CreateRegistration.md) | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | N/A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `xOrganizationId`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | N/A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 
 ### Response
 
@@ -2398,12 +2398,12 @@ if ($response->registrationRead !== null) {
 
 ### Errors
 
-| Error Type                                                     | Status Code                                                    | Content Type                                                   |
-| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
-| Errors\ErrorResponse                                           | 401, 409                                                       | application/json                                               |
-| Errors\BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                            | application/json                                               |
-| Errors\ErrorResponse                                           | 500                                                            | application/json                                               |
-| Errors\APIException                                            | 4XX, 5XX                                                       | \*/\*                                                          |
+| Error Type                                                                         | Status Code                                                                        | Content Type                                                                       |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                           | 401, 409                                                                           | application/json                                                                   |
+| \KintsugiTax\SDK\Models\V1\BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                                                | application/json                                                                   |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                           | 500                                                                                | application/json                                                                   |
+| Errors\APIException                                                                | 4XX, 5XX                                                                           | \*/\*                                                                              |
 
 ## getJurisdictionSpecificFieldsV1RegistrationsJurisdictionSpecificFieldsGet
 
@@ -2453,10 +2453,10 @@ if ($response->customerJurisdictionSpecificFieldsResponse !== null) {
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| Errors\HTTPValidationError | 422                        | application/json           |
-| Errors\APIException        | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                     | Status Code                                    | Content Type                                   |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\HTTPValidationError | 422                                            | application/json                               |
+| Errors\APIException                            | 4XX, 5XX                                       | \*/\*                                          |
 
 ## listRegistrationJurisdictionsV1RegistrationsJurisdictionsGet
 
@@ -2504,10 +2504,10 @@ if ($response->responseListRegistrationJurisdictionsV1RegistrationsJurisdictions
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| Errors\HTTPValidationError | 422                        | application/json           |
-| Errors\APIException        | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                     | Status Code                                    | Content Type                                   |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\HTTPValidationError | 422                                            | application/json                               |
+| Errors\APIException                            | 4XX, 5XX                                       | \*/\*                                          |
 
 ## getById
 
@@ -2557,12 +2557,12 @@ if ($response->registrationRead !== null) {
 
 ### Errors
 
-| Error Type                                                     | Status Code                                                    | Content Type                                                   |
-| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
-| Errors\ErrorResponse                                           | 401, 403                                                       | application/json                                               |
-| Errors\BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                            | application/json                                               |
-| Errors\ErrorResponse                                           | 500                                                            | application/json                                               |
-| Errors\APIException                                            | 4XX, 5XX                                                       | \*/\*                                                          |
+| Error Type                                                                         | Status Code                                                                        | Content Type                                                                       |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                           | 401, 403                                                                           | application/json                                                                   |
+| \KintsugiTax\SDK\Models\V1\BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                                                | application/json                                                                   |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                           | 500                                                                                | application/json                                                                   |
+| Errors\APIException                                                                | 4XX, 5XX                                                                           | \*/\*                                                                              |
 
 ## update
 
@@ -2589,7 +2589,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 use KintsugiTax\SDK\Utils;
 
 $sdk = SDK\SDK::builder()
@@ -2598,15 +2598,15 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$registrationUpdateAPI = new Components\RegistrationUpdateAPI(
+$registrationUpdateAPI = new \KintsugiTax\SDK\Models\V1\RegistrationUpdateAPI(
     registrationDate: LocalDate::parse('2025-03-01'),
     registrationEmail: 'example@domain.com',
     registrationRequested: Utils\Utils::parseDateTime('2025-02-18T19:43:32.684802'),
     autoRegistered: true,
-    registrationsRegime: Components\RegistrationsRegimeEnum::Standard,
-    changeRegimeStatus: Components\ChangeRegimeStatusEnum::Requested,
+    registrationsRegime: \KintsugiTax\SDK\Models\V1\RegistrationsRegimeEnum::Standard,
+    changeRegimeStatus: \KintsugiTax\SDK\Models\V1\ChangeRegimeStatusEnum::Requested,
     username: 'User Name',
-    filingFrequency: Components\FilingFrequencyEnum::Monthly,
+    filingFrequency: \KintsugiTax\SDK\Models\V1\FilingFrequencyEnum::Monthly,
     createFilingsFrom: LocalDate::parse('2025-03-01'),
     isApproaching: false,
     comment: 'Updated registration for compliance',
@@ -2627,11 +2627,11 @@ if ($response->registrationRead !== null) {
 
 ### Parameters
 
-| Parameter                                                                            | Type                                                                                 | Required                                                                             | Description                                                                          | Example                                                                              |
-| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
-| `registrationId`                                                                     | *string*                                                                             | :heavy_check_mark:                                                                   | The unique identifier of the registration to be updated.                             |                                                                                      |
-| `registrationUpdateAPI`                                                              | [Components\RegistrationUpdateAPI](../../Models/Components/RegistrationUpdateAPI.md) | :heavy_check_mark:                                                                   | N/A                                                                                  |                                                                                      |
-| `xOrganizationId`                                                                    | *string*                                                                             | :heavy_check_mark:                                                                   | The unique identifier for the organization making the request                        | org_12345                                                                            |
+| Parameter                                                                                    | Type                                                                                         | Required                                                                                     | Description                                                                                  | Example                                                                                      |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `registrationId`                                                                             | *string*                                                                                     | :heavy_check_mark:                                                                           | The unique identifier of the registration to be updated.                                     |                                                                                              |
+| `registrationUpdateAPI`                                                                      | [\KintsugiTax\SDK\Models\V1\RegistrationUpdateAPI](../../Models/v1/RegistrationUpdateAPI.md) | :heavy_check_mark:                                                                           | N/A                                                                                          |                                                                                              |
+| `xOrganizationId`                                                                            | *string*                                                                                     | :heavy_check_mark:                                                                           | The unique identifier for the organization making the request                                | org_12345                                                                                    |
 
 ### Response
 
@@ -2639,12 +2639,12 @@ if ($response->registrationRead !== null) {
 
 ### Errors
 
-| Error Type                                                     | Status Code                                                    | Content Type                                                   |
-| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
-| Errors\ErrorResponse                                           | 401, 403                                                       | application/json                                               |
-| Errors\BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                            | application/json                                               |
-| Errors\ErrorResponse                                           | 500                                                            | application/json                                               |
-| Errors\APIException                                            | 4XX, 5XX                                                       | \*/\*                                                          |
+| Error Type                                                                         | Status Code                                                                        | Content Type                                                                       |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                           | 401, 403                                                                           | application/json                                                                   |
+| \KintsugiTax\SDK\Models\V1\BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                                                | application/json                                                                   |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                           | 500                                                                                | application/json                                                                   |
+| Errors\APIException                                                                | 4XX, 5XX                                                                           | \*/\*                                                                              |
 
 ## uploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost
 
@@ -2659,7 +2659,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -2667,8 +2667,8 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost = new Components\BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost(
-    file: new Components\BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile(
+$bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost = new \KintsugiTax\SDK\Models\V1\BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost(
+    file: new V1\BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile(
         fileName: 'example.file',
         content: file_get_contents('example.file');,
     ),
@@ -2688,11 +2688,11 @@ if ($response->attachment !== null) {
 
 ### Parameters
 
-| Parameter                                                                                                                                                                                          | Type                                                                                                                                                                                               | Required                                                                                                                                                                                           | Description                                                                                                                                                                                        | Example                                                                                                                                                                                            |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `registrationId`                                                                                                                                                                                   | *string*                                                                                                                                                                                           | :heavy_check_mark:                                                                                                                                                                                 | N/A                                                                                                                                                                                                |                                                                                                                                                                                                    |
-| `bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost`                                                                                                                     | [Components\BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost](../../Models/Components/BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost.md) | :heavy_check_mark:                                                                                                                                                                                 | N/A                                                                                                                                                                                                |                                                                                                                                                                                                    |
-| `xOrganizationId`                                                                                                                                                                                  | *string*                                                                                                                                                                                           | :heavy_check_mark:                                                                                                                                                                                 | The unique identifier for the organization making the request                                                                                                                                      | org_12345                                                                                                                                                                                          |
+| Parameter                                                                                                                                                                                                  | Type                                                                                                                                                                                                       | Required                                                                                                                                                                                                   | Description                                                                                                                                                                                                | Example                                                                                                                                                                                                    |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `registrationId`                                                                                                                                                                                           | *string*                                                                                                                                                                                                   | :heavy_check_mark:                                                                                                                                                                                         | N/A                                                                                                                                                                                                        |                                                                                                                                                                                                            |
+| `bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost`                                                                                                                             | [\KintsugiTax\SDK\Models\V1\BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost](../../Models/v1/BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost.md) | :heavy_check_mark:                                                                                                                                                                                         | N/A                                                                                                                                                                                                        |                                                                                                                                                                                                            |
+| `xOrganizationId`                                                                                                                                                                                          | *string*                                                                                                                                                                                                   | :heavy_check_mark:                                                                                                                                                                                         | The unique identifier for the organization making the request                                                                                                                                              | org_12345                                                                                                                                                                                                  |
 
 ### Response
 
@@ -2700,10 +2700,10 @@ if ($response->attachment !== null) {
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| Errors\HTTPValidationError | 422                        | application/json           |
-| Errors\APIException        | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                     | Status Code                                    | Content Type                                   |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\HTTPValidationError | 422                                            | application/json                               |
+| Errors\APIException                            | 4XX, 5XX                                       | \*/\*                                          |
 
 ## deregister
 
@@ -2720,7 +2720,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -2728,9 +2728,9 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$deregisterRegistrationRequest = new Components\DeregisterRegistrationRequest(
+$deregisterRegistrationRequest = new \KintsugiTax\SDK\Models\V1\DeregisterRegistrationRequest(
     closureDate: LocalDate::parse('2026-01-04'),
-    reason: Components\DeregistrationReasonEnum::ClosingNexusInState,
+    deregistrationReasonEnum: \KintsugiTax\SDK\Models\V1\DeregistrationReasonEnum::ClosingNexusInState,
 );
 
 $response = $sdk->registrations->deregister(
@@ -2747,11 +2747,11 @@ if ($response->registrationRead !== null) {
 
 ### Parameters
 
-| Parameter                                                                                            | Type                                                                                                 | Required                                                                                             | Description                                                                                          | Example                                                                                              |
-| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `registrationId`                                                                                     | *string*                                                                                             | :heavy_check_mark:                                                                                   | The unique identifier of the registration to deregister.                                             | regs_123456                                                                                          |
-| `deregisterRegistrationRequest`                                                                      | [Components\DeregisterRegistrationRequest](../../Models/Components/DeregisterRegistrationRequest.md) | :heavy_check_mark:                                                                                   | N/A                                                                                                  |                                                                                                      |
-| `xOrganizationId`                                                                                    | *string*                                                                                             | :heavy_check_mark:                                                                                   | The unique identifier for the organization making the request                                        | org_12345                                                                                            |
+| Parameter                                                                                                    | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  | Example                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `registrationId`                                                                                             | *string*                                                                                                     | :heavy_check_mark:                                                                                           | The unique identifier of the registration to deregister.                                                     | regs_123456                                                                                                  |
+| `deregisterRegistrationRequest`                                                                              | [\KintsugiTax\SDK\Models\V1\DeregisterRegistrationRequest](../../Models/v1/DeregisterRegistrationRequest.md) | :heavy_check_mark:                                                                                           | N/A                                                                                                          |                                                                                                              |
+| `xOrganizationId`                                                                                            | *string*                                                                                                     | :heavy_check_mark:                                                                                           | The unique identifier for the organization making the request                                                | org_12345                                                                                                    |
 
 ### Response
 
@@ -2759,12 +2759,12 @@ if ($response->registrationRead !== null) {
 
 ### Errors
 
-| Error Type                                                     | Status Code                                                    | Content Type                                                   |
-| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
-| Errors\ErrorResponse                                           | 401                                                            | application/json                                               |
-| Errors\BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                            | application/json                                               |
-| Errors\ErrorResponse                                           | 500                                                            | application/json                                               |
-| Errors\APIException                                            | 4XX, 5XX                                                       | \*/\*                                                          |
+| Error Type                                                                         | Status Code                                                                        | Content Type                                                                       |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                           | 401                                                                                | application/json                                                                   |
+| \KintsugiTax\SDK\Models\V1\BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                                                | application/json                                                                   |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                           | 500                                                                                | application/json                                                                   |
+| Errors\APIException                                                                | 4XX, 5XX                                                                           | \*/\*                                                                              |
 
 ## getOssCountriesForRegistrationV1RegistrationsRegistrationIdOssCountriesGet
 
@@ -2813,7 +2813,7 @@ if ($response->responseGetOssCountriesForRegistrationV1RegistrationsRegistration
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| Errors\HTTPValidationError | 422                        | application/json           |
-| Errors\APIException        | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                     | Status Code                                    | Content Type                                   |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\HTTPValidationError | 422                                            | application/json                               |
+| Errors\APIException                            | 4XX, 5XX                                       | \*/\*                                          |

@@ -8,7 +8,6 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Utils\SpeakeasyMetadata;
 class GetRegistrationsV1RegistrationsGetRequest
 {
@@ -43,7 +42,7 @@ class GetRegistrationsV1RegistrationsGetRequest
      *
      *         (e.g., US, CA).
      *
-     * @var ?array<\KintsugiTax\SDK\Models\Components\CountryCodeEnum|string> $countryCodeIn
+     * @var ?array<\KintsugiTax\SDK\Models\V1\CountryCodeEnum|string> $countryCodeIn
      */
     #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=country_code__in')]
     public ?array $countryCodeIn = null;
@@ -99,7 +98,7 @@ class GetRegistrationsV1RegistrationsGetRequest
      * @param  ?int  $page
      * @param  ?int  $size
      * @param  ?string  $xOrganizationId
-     * @param  ?array<\KintsugiTax\SDK\Models\Components\CountryCodeEnum|string>  $countryCodeIn
+     * @param  ?array<\KintsugiTax\SDK\Models\V1\CountryCodeEnum|string>  $countryCodeIn
      * @param  ?string  $taxTypeIn
      * @param  ?string  $orderBy
      * @phpstan-pure

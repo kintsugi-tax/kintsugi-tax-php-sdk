@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
+
 class GetProductCategoriesV1ProductsCategoriesGetResponse
 {
     /**
@@ -35,7 +35,7 @@ class GetProductCategoriesV1ProductsCategoriesGetResponse
     /**
      * Successfully retrieved product categories
      *
-     * @var ?array<\KintsugiTax\SDK\Models\Components\ProductCategoryRead> $responseGetProductCategoriesV1ProductsCategoriesGet
+     * @var ?array<\KintsugiTax\SDK\Models\V1\ProductCategoryRead> $responseGetProductCategoriesV1ProductsCategoriesGet
      */
     public ?array $responseGetProductCategoriesV1ProductsCategoriesGet = null;
 
@@ -43,7 +43,7 @@ class GetProductCategoriesV1ProductsCategoriesGetResponse
      * @param  string  $contentType
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
-     * @param  ?array<\KintsugiTax\SDK\Models\Components\ProductCategoryRead>  $responseGetProductCategoriesV1ProductsCategoriesGet
+     * @param  ?array<\KintsugiTax\SDK\Models\V1\ProductCategoryRead>  $responseGetProductCategoriesV1ProductsCategoriesGet
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?array $responseGetProductCategoriesV1ProductsCategoriesGet = null)

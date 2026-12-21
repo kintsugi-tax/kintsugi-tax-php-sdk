@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
+
 class GetOssCountriesForRegistrationV1RegistrationsRegistrationIdOssCountriesGetResponse
 {
     /**
@@ -35,7 +35,7 @@ class GetOssCountriesForRegistrationV1RegistrationsRegistrationIdOssCountriesGet
     /**
      * Successful Response
      *
-     * @var ?array<\KintsugiTax\SDK\Models\Components\OssRegistrationCountryRead> $responseGetOssCountriesForRegistrationV1RegistrationsRegistrationIdOssCountriesGet
+     * @var ?array<\KintsugiTax\SDK\Models\V1\OssRegistrationCountryRead> $responseGetOssCountriesForRegistrationV1RegistrationsRegistrationIdOssCountriesGet
      */
     public ?array $responseGetOssCountriesForRegistrationV1RegistrationsRegistrationIdOssCountriesGet = null;
 
@@ -43,7 +43,7 @@ class GetOssCountriesForRegistrationV1RegistrationsRegistrationIdOssCountriesGet
      * @param  string  $contentType
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
-     * @param  ?array<\KintsugiTax\SDK\Models\Components\OssRegistrationCountryRead>  $responseGetOssCountriesForRegistrationV1RegistrationsRegistrationIdOssCountriesGet
+     * @param  ?array<\KintsugiTax\SDK\Models\V1\OssRegistrationCountryRead>  $responseGetOssCountriesForRegistrationV1RegistrationsRegistrationIdOssCountriesGet
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?array $responseGetOssCountriesForRegistrationV1RegistrationsRegistrationIdOssCountriesGet = null)

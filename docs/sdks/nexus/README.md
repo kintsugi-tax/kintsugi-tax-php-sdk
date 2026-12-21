@@ -60,10 +60,10 @@ if ($response->responseGetNexusForOrgV1NexusGet !== null) {
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| Errors\HTTPValidationError | 422                        | application/json           |
-| Errors\APIException        | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                     | Status Code                                    | Content Type                                   |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\HTTPValidationError | 422                                            | application/json                               |
+| Errors\APIException                            | 4XX, 5XX                                       | \*/\*                                          |
 
 ## listPhysical
 
@@ -113,12 +113,12 @@ if ($response->pagePhysicalNexusRead !== null) {
 
 ### Errors
 
-| Error Type                                             | Status Code                                            | Content Type                                           |
-| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
-| Errors\ErrorResponse                                   | 401, 404                                               | application/json                                       |
-| Errors\BackendSrcNexusResponsesValidationErrorResponse | 422                                                    | application/json                                       |
-| Errors\ErrorResponse                                   | 500                                                    | application/json                                       |
-| Errors\APIException                                    | 4XX, 5XX                                               | \*/\*                                                  |
+| Error Type                                                                 | Status Code                                                                | Content Type                                                               |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                   | 401, 404                                                                   | application/json                                                           |
+| \KintsugiTax\SDK\Models\V1\BackendSrcNexusResponsesValidationErrorResponse | 422                                                                        | application/json                                                           |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                   | 500                                                                        | application/json                                                           |
+| Errors\APIException                                                        | 4XX, 5XX                                                                   | \*/\*                                                                      |
 
 ## createPhysical
 
@@ -136,7 +136,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -144,14 +144,14 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$physicalNexusCreate = new Components\PhysicalNexusCreate(
-    countryCode: Components\CountryCodeEnum::Us,
+$physicalNexusCreate = new \KintsugiTax\SDK\Models\V1\PhysicalNexusCreate(
+    countryCodeEnum: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
     stateCode: 'CA',
     startDate: LocalDate::parse('2024-01-01'),
     endDate: LocalDate::parse('2025-01-01'),
-    category: Components\PhysicalNexusCategory::PhysicalBusinessLocation,
+    physicalNexusCategory: \KintsugiTax\SDK\Models\V1\PhysicalNexusCategory::PhysicalBusinessLocation,
     externalId: 'ext_ABC123',
-    source: Components\PhysicalNexusSource::User,
+    physicalNexusSource: \KintsugiTax\SDK\Models\V1\PhysicalNexusSource::User,
     street1: '123 Main Street',
     street2: 'Suite 100',
     city: 'San Francisco',
@@ -171,10 +171,10 @@ if ($response->physicalNexusRead !== null) {
 
 ### Parameters
 
-| Parameter                                                                        | Type                                                                             | Required                                                                         | Description                                                                      | Example                                                                          |
-| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `physicalNexusCreate`                                                            | [Components\PhysicalNexusCreate](../../Models/Components/PhysicalNexusCreate.md) | :heavy_check_mark:                                                               | N/A                                                                              |                                                                                  |
-| `xOrganizationId`                                                                | *string*                                                                         | :heavy_check_mark:                                                               | The unique identifier for the organization making the request                    | org_12345                                                                        |
+| Parameter                                                                                | Type                                                                                     | Required                                                                                 | Description                                                                              | Example                                                                                  |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `physicalNexusCreate`                                                                    | [\KintsugiTax\SDK\Models\V1\PhysicalNexusCreate](../../Models/v1/PhysicalNexusCreate.md) | :heavy_check_mark:                                                                       | N/A                                                                                      |                                                                                          |
+| `xOrganizationId`                                                                        | *string*                                                                                 | :heavy_check_mark:                                                                       | The unique identifier for the organization making the request                            | org_12345                                                                                |
 
 ### Response
 
@@ -182,12 +182,12 @@ if ($response->physicalNexusRead !== null) {
 
 ### Errors
 
-| Error Type                                             | Status Code                                            | Content Type                                           |
-| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
-| Errors\ErrorResponse                                   | 401                                                    | application/json                                       |
-| Errors\BackendSrcNexusResponsesValidationErrorResponse | 422                                                    | application/json                                       |
-| Errors\ErrorResponse                                   | 500                                                    | application/json                                       |
-| Errors\APIException                                    | 4XX, 5XX                                               | \*/\*                                                  |
+| Error Type                                                                 | Status Code                                                                | Content Type                                                               |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                   | 401                                                                        | application/json                                                           |
+| \KintsugiTax\SDK\Models\V1\BackendSrcNexusResponsesValidationErrorResponse | 422                                                                        | application/json                                                           |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                   | 500                                                                        | application/json                                                           |
+| Errors\APIException                                                        | 4XX, 5XX                                                                   | \*/\*                                                                      |
 
 ## getPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGet
 
@@ -222,11 +222,11 @@ if ($response->responseGetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesG
 
 ### Parameters
 
-| Parameter                                                                 | Type                                                                      | Required                                                                  | Description                                                               | Example                                                                   |
-| ------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `countryCode`                                                             | [?Components\CountryCodeEnum](../../Models/Components/CountryCodeEnum.md) | :heavy_minus_sign:                                                        | N/A                                                                       |                                                                           |
-| `stateCode`                                                               | *?string*                                                                 | :heavy_minus_sign:                                                        | N/A                                                                       |                                                                           |
-| `xOrganizationId`                                                         | *string*                                                                  | :heavy_check_mark:                                                        | The unique identifier for the organization making the request             | org_12345                                                                 |
+| Parameter                                                                         | Type                                                                              | Required                                                                          | Description                                                                       | Example                                                                           |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `countryCode`                                                                     | [?\KintsugiTax\SDK\Models\V1\CountryCodeEnum](../../Models/v1/CountryCodeEnum.md) | :heavy_minus_sign:                                                                | N/A                                                                               |                                                                                   |
+| `stateCode`                                                                       | *?string*                                                                         | :heavy_minus_sign:                                                                | N/A                                                                               |                                                                                   |
+| `xOrganizationId`                                                                 | *string*                                                                          | :heavy_check_mark:                                                                | The unique identifier for the organization making the request                     | org_12345                                                                         |
 
 ### Response
 
@@ -234,10 +234,10 @@ if ($response->responseGetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesG
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| Errors\HTTPValidationError | 422                        | application/json           |
-| Errors\APIException        | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                     | Status Code                                    | Content Type                                   |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\HTTPValidationError | 422                                            | application/json                               |
+| Errors\APIException                            | 4XX, 5XX                                       | \*/\*                                          |
 
 ## delete
 
@@ -286,12 +286,12 @@ if ($response->any !== null) {
 
 ### Errors
 
-| Error Type                                             | Status Code                                            | Content Type                                           |
-| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
-| Errors\ErrorResponse                                   | 401, 404                                               | application/json                                       |
-| Errors\BackendSrcNexusResponsesValidationErrorResponse | 422                                                    | application/json                                       |
-| Errors\ErrorResponse                                   | 500                                                    | application/json                                       |
-| Errors\APIException                                    | 4XX, 5XX                                               | \*/\*                                                  |
+| Error Type                                                                 | Status Code                                                                | Content Type                                                               |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                   | 401, 404                                                                   | application/json                                                           |
+| \KintsugiTax\SDK\Models\V1\BackendSrcNexusResponsesValidationErrorResponse | 422                                                                        | application/json                                                           |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                   | 500                                                                        | application/json                                                           |
+| Errors\APIException                                                        | 4XX, 5XX                                                                   | \*/\*                                                                      |
 
 ## updatePhysical
 
@@ -308,7 +308,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -316,10 +316,10 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$physicalNexusUpdate = new Components\PhysicalNexusUpdate(
+$physicalNexusUpdate = new \KintsugiTax\SDK\Models\V1\PhysicalNexusUpdate(
     startDate: LocalDate::parse('2024-01-01'),
     endDate: LocalDate::parse('2025-01-01'),
-    category: Components\PhysicalNexusCategory::PhysicalBusinessLocation,
+    physicalNexusCategory: \KintsugiTax\SDK\Models\V1\PhysicalNexusCategory::PhysicalBusinessLocation,
     street1: '123 Main Street',
     street2: 'Suite 100',
     city: 'San Francisco',
@@ -340,11 +340,11 @@ if ($response->physicalNexusRead !== null) {
 
 ### Parameters
 
-| Parameter                                                                              | Type                                                                                   | Required                                                                               | Description                                                                            | Example                                                                                |
-| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `physicalNexusId`                                                                      | *string*                                                                               | :heavy_check_mark:                                                                     | The unique identifier of the physical<br/>                                nexus to update. |                                                                                        |
-| `physicalNexusUpdate`                                                                  | [Components\PhysicalNexusUpdate](../../Models/Components/PhysicalNexusUpdate.md)       | :heavy_check_mark:                                                                     | N/A                                                                                    |                                                                                        |
-| `xOrganizationId`                                                                      | *string*                                                                               | :heavy_check_mark:                                                                     | The unique identifier for the organization making the request                          | org_12345                                                                              |
+| Parameter                                                                                | Type                                                                                     | Required                                                                                 | Description                                                                              | Example                                                                                  |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `physicalNexusId`                                                                        | *string*                                                                                 | :heavy_check_mark:                                                                       | The unique identifier of the physical<br/>                                nexus to update. |                                                                                          |
+| `physicalNexusUpdate`                                                                    | [\KintsugiTax\SDK\Models\V1\PhysicalNexusUpdate](../../Models/v1/PhysicalNexusUpdate.md) | :heavy_check_mark:                                                                       | N/A                                                                                      |                                                                                          |
+| `xOrganizationId`                                                                        | *string*                                                                                 | :heavy_check_mark:                                                                       | The unique identifier for the organization making the request                            | org_12345                                                                                |
 
 ### Response
 
@@ -352,12 +352,12 @@ if ($response->physicalNexusRead !== null) {
 
 ### Errors
 
-| Error Type                                             | Status Code                                            | Content Type                                           |
-| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
-| Errors\ErrorResponse                                   | 401, 404                                               | application/json                                       |
-| Errors\BackendSrcNexusResponsesValidationErrorResponse | 422                                                    | application/json                                       |
-| Errors\ErrorResponse                                   | 500                                                    | application/json                                       |
-| Errors\APIException                                    | 4XX, 5XX                                               | \*/\*                                                  |
+| Error Type                                                                 | Status Code                                                                | Content Type                                                               |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                   | 401, 404                                                                   | application/json                                                           |
+| \KintsugiTax\SDK\Models\V1\BackendSrcNexusResponsesValidationErrorResponse | 422                                                                        | application/json                                                           |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                   | 500                                                                        | application/json                                                           |
+| Errors\APIException                                                        | 4XX, 5XX                                                                   | \*/\*                                                                      |
 
 ## getNexusDetailsForIdV1NexusNexusIdGet
 
@@ -405,7 +405,7 @@ if ($response->nexusResponse !== null) {
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| Errors\HTTPValidationError | 422                        | application/json           |
-| Errors\APIException        | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                     | Status Code                                    | Content Type                                   |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\HTTPValidationError | 422                                            | application/json                               |
+| Errors\APIException                            | 4XX, 5XX                                       | \*/\*                                          |

@@ -70,12 +70,12 @@ if ($response->fastapiPaginationDefaultPageExemptionRead2 !== null) {
 
 ### Errors
 
-| Error Type                                                  | Status Code                                                 | Content Type                                                |
-| ----------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------- |
-| Errors\ErrorResponse                                        | 401                                                         | application/json                                            |
-| Errors\BackendSrcExemptionsResponsesValidationErrorResponse | 422                                                         | application/json                                            |
-| Errors\ErrorResponse                                        | 500                                                         | application/json                                            |
-| Errors\APIException                                         | 4XX, 5XX                                                    | \*/\*                                                       |
+| Error Type                                                                      | Status Code                                                                     | Content Type                                                                    |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                        | 401                                                                             | application/json                                                                |
+| \KintsugiTax\SDK\Models\V1\BackendSrcExemptionsResponsesValidationErrorResponse | 422                                                                             | application/json                                                                |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                        | 500                                                                             | application/json                                                                |
+| Errors\APIException                                                             | 4XX, 5XX                                                                        | \*/\*                                                                           |
 
 ## create
 
@@ -93,7 +93,7 @@ require 'vendor/autoload.php';
 
 use Brick\DateTime\LocalDate;
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -101,10 +101,10 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$exemptionCreate = new Components\ExemptionCreate(
-    exemptionType: Components\ExemptionType::Wholesale,
+$exemptionCreate = new \KintsugiTax\SDK\Models\V1\ExemptionCreate(
+    exemptionType: \KintsugiTax\SDK\Models\V1\ExemptionType::Wholesale,
     jurisdiction: 'CA',
-    countryCode: Components\CountryCodeEnum::Us,
+    countryCode: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
     startDate: LocalDate::parse('2024-01-01'),
     endDate: LocalDate::parse('2026-01-01'),
     customerId: 'cust_001',
@@ -112,7 +112,7 @@ $exemptionCreate = new Components\ExemptionCreate(
     reseller: true,
     fein: '12-3456789',
     salesTaxId: 'ST-98765',
-    status: Components\ExemptionStatus::Active,
+    exemptionStatus: \KintsugiTax\SDK\Models\V1\ExemptionStatus::Active,
 );
 
 $response = $sdk->exemptions->create(
@@ -128,10 +128,10 @@ if ($response->backendSrcExemptionsSerializersExemptionRead !== null) {
 
 ### Parameters
 
-| Parameter                                                                | Type                                                                     | Required                                                                 | Description                                                              | Example                                                                  |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| `exemptionCreate`                                                        | [Components\ExemptionCreate](../../Models/Components/ExemptionCreate.md) | :heavy_check_mark:                                                       | N/A                                                                      |                                                                          |
-| `xOrganizationId`                                                        | *string*                                                                 | :heavy_check_mark:                                                       | The unique identifier for the organization making the request            | org_12345                                                                |
+| Parameter                                                                        | Type                                                                             | Required                                                                         | Description                                                                      | Example                                                                          |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `exemptionCreate`                                                                | [\KintsugiTax\SDK\Models\V1\ExemptionCreate](../../Models/v1/ExemptionCreate.md) | :heavy_check_mark:                                                               | N/A                                                                              |                                                                                  |
+| `xOrganizationId`                                                                | *string*                                                                         | :heavy_check_mark:                                                               | The unique identifier for the organization making the request                    | org_12345                                                                        |
 
 ### Response
 
@@ -139,12 +139,12 @@ if ($response->backendSrcExemptionsSerializersExemptionRead !== null) {
 
 ### Errors
 
-| Error Type                                                  | Status Code                                                 | Content Type                                                |
-| ----------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------- |
-| Errors\ErrorResponse                                        | 401                                                         | application/json                                            |
-| Errors\BackendSrcExemptionsResponsesValidationErrorResponse | 422                                                         | application/json                                            |
-| Errors\ErrorResponse                                        | 500                                                         | application/json                                            |
-| Errors\APIException                                         | 4XX, 5XX                                                    | \*/\*                                                       |
+| Error Type                                                                      | Status Code                                                                     | Content Type                                                                    |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                        | 401                                                                             | application/json                                                                |
+| \KintsugiTax\SDK\Models\V1\BackendSrcExemptionsResponsesValidationErrorResponse | 422                                                                             | application/json                                                                |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                        | 500                                                                             | application/json                                                                |
+| Errors\APIException                                                             | 4XX, 5XX                                                                        | \*/\*                                                                           |
 
 ## listPartialCertificateTypesV1ExemptionsPartialCertificateTypesGet
 
@@ -192,10 +192,10 @@ if ($response->responseListPartialCertificateTypesV1ExemptionsPartialCertificate
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| Errors\HTTPValidationError | 422                        | application/json           |
-| Errors\APIException        | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                     | Status Code                                    | Content Type                                   |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\HTTPValidationError | 422                                            | application/json                               |
+| Errors\APIException                            | 4XX, 5XX                                       | \*/\*                                          |
 
 ## getById
 
@@ -246,12 +246,12 @@ if ($response->backendSrcExemptionsSchemasExemptionExemptionRead !== null) {
 
 ### Errors
 
-| Error Type                                                  | Status Code                                                 | Content Type                                                |
-| ----------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------- |
-| Errors\ErrorResponse                                        | 404                                                         | application/json                                            |
-| Errors\BackendSrcExemptionsResponsesValidationErrorResponse | 422                                                         | application/json                                            |
-| Errors\ErrorResponse                                        | 500                                                         | application/json                                            |
-| Errors\APIException                                         | 4XX, 5XX                                                    | \*/\*                                                       |
+| Error Type                                                                      | Status Code                                                                     | Content Type                                                                    |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                        | 404                                                                             | application/json                                                                |
+| \KintsugiTax\SDK\Models\V1\BackendSrcExemptionsResponsesValidationErrorResponse | 422                                                                             | application/json                                                                |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                        | 500                                                                             | application/json                                                                |
+| Errors\APIException                                                             | 4XX, 5XX                                                                        | \*/\*                                                                           |
 
 ## uploadCertificate
 
@@ -269,7 +269,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -277,8 +277,8 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$bodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost = new Components\BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost(
-    file: new Components\BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile(
+$bodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost = new \KintsugiTax\SDK\Models\V1\BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost(
+    file: new V1\BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile(
         fileName: 'example.file',
         content: file_get_contents('example.file');,
     ),
@@ -298,11 +298,11 @@ if ($response->attachmentRead !== null) {
 
 ### Parameters
 
-| Parameter                                                                                                                                                                          | Type                                                                                                                                                                               | Required                                                                                                                                                                           | Description                                                                                                                                                                        | Example                                                                                                                                                                            |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `exemptionId`                                                                                                                                                                      | *string*                                                                                                                                                                           | :heavy_check_mark:                                                                                                                                                                 | The unique identifier for the exemption to which the attachment will be associated.                                                                                                |                                                                                                                                                                                    |
-| `bodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost`                                                                                                             | [Components\BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost](../../Models/Components/BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost.md) | :heavy_check_mark:                                                                                                                                                                 | N/A                                                                                                                                                                                |                                                                                                                                                                                    |
-| `xOrganizationId`                                                                                                                                                                  | *string*                                                                                                                                                                           | :heavy_check_mark:                                                                                                                                                                 | The unique identifier for the organization making the request                                                                                                                      | org_12345                                                                                                                                                                          |
+| Parameter                                                                                                                                                                                  | Type                                                                                                                                                                                       | Required                                                                                                                                                                                   | Description                                                                                                                                                                                | Example                                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `exemptionId`                                                                                                                                                                              | *string*                                                                                                                                                                                   | :heavy_check_mark:                                                                                                                                                                         | The unique identifier for the exemption to which the attachment will be associated.                                                                                                        |                                                                                                                                                                                            |
+| `bodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost`                                                                                                                     | [\KintsugiTax\SDK\Models\V1\BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost](../../Models/v1/BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost.md) | :heavy_check_mark:                                                                                                                                                                         | N/A                                                                                                                                                                                        |                                                                                                                                                                                            |
+| `xOrganizationId`                                                                                                                                                                          | *string*                                                                                                                                                                                   | :heavy_check_mark:                                                                                                                                                                         | The unique identifier for the organization making the request                                                                                                                              | org_12345                                                                                                                                                                                  |
 
 ### Response
 
@@ -310,9 +310,9 @@ if ($response->attachmentRead !== null) {
 
 ### Errors
 
-| Error Type                                                  | Status Code                                                 | Content Type                                                |
-| ----------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------- |
-| Errors\ErrorResponse                                        | 401                                                         | application/json                                            |
-| Errors\BackendSrcExemptionsResponsesValidationErrorResponse | 422                                                         | application/json                                            |
-| Errors\ErrorResponse                                        | 500                                                         | application/json                                            |
-| Errors\APIException                                         | 4XX, 5XX                                                    | \*/\*                                                       |
+| Error Type                                                                      | Status Code                                                                     | Content Type                                                                    |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                        | 401                                                                             | application/json                                                                |
+| \KintsugiTax\SDK\Models\V1\BackendSrcExemptionsResponsesValidationErrorResponse | 422                                                                             | application/json                                                                |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                        | 500                                                                             | application/json                                                                |
+| Errors\APIException                                                             | 4XX, 5XX                                                                        | \*/\*                                                                           |

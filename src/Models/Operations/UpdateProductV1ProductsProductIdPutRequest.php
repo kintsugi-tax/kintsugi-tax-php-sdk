@@ -8,7 +8,6 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Utils\SpeakeasyMetadata;
 class UpdateProductV1ProductsProductIdPutRequest
 {
@@ -22,10 +21,10 @@ class UpdateProductV1ProductsProductIdPutRequest
 
     /**
      *
-     * @var \KintsugiTax\SDK\Models\Components\ProductUpdate|\KintsugiTax\SDK\Models\Components\ProductUpdateV2 $requestBody
+     * @var \KintsugiTax\SDK\Models\V1\ProductUpdate|\KintsugiTax\SDK\Models\V1\ProductUpdateV2 $requestBody
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
-    public Components\ProductUpdate|Components\ProductUpdateV2 $requestBody;
+    public \KintsugiTax\SDK\Models\V1\ProductUpdate|\KintsugiTax\SDK\Models\V1\ProductUpdateV2 $requestBody;
 
     /**
      * The unique identifier for the organization making the request
@@ -37,11 +36,11 @@ class UpdateProductV1ProductsProductIdPutRequest
 
     /**
      * @param  string  $productId
-     * @param  \KintsugiTax\SDK\Models\Components\ProductUpdate|\KintsugiTax\SDK\Models\Components\ProductUpdateV2  $requestBody
+     * @param  \KintsugiTax\SDK\Models\V1\ProductUpdate|\KintsugiTax\SDK\Models\V1\ProductUpdateV2  $requestBody
      * @param  ?string  $xOrganizationId
      * @phpstan-pure
      */
-    public function __construct(string $productId, Components\ProductUpdate|Components\ProductUpdateV2 $requestBody, ?string $xOrganizationId = null)
+    public function __construct(string $productId, \KintsugiTax\SDK\Models\V1\ProductUpdate|\KintsugiTax\SDK\Models\V1\ProductUpdateV2 $requestBody, ?string $xOrganizationId = null)
     {
         $this->productId = $productId;
         $this->requestBody = $requestBody;

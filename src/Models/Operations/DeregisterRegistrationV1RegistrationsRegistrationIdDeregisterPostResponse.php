@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
+
 class DeregisterRegistrationV1RegistrationsRegistrationIdDeregisterPostResponse
 {
     /**
@@ -35,18 +35,18 @@ class DeregisterRegistrationV1RegistrationsRegistrationIdDeregisterPostResponse
     /**
      * Successfully deregistered registration by id
      *
-     * @var ?\KintsugiTax\SDK\Models\Components\RegistrationRead $registrationRead
+     * @var ?\KintsugiTax\SDK\Models\V1\RegistrationRead $registrationRead
      */
-    public ?Components\RegistrationRead $registrationRead = null;
+    public ?\KintsugiTax\SDK\Models\V1\RegistrationRead $registrationRead = null;
 
     /**
      * @param  string  $contentType
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
-     * @param  ?\KintsugiTax\SDK\Models\Components\RegistrationRead  $registrationRead
+     * @param  ?\KintsugiTax\SDK\Models\V1\RegistrationRead  $registrationRead
      * @phpstan-pure
      */
-    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\RegistrationRead $registrationRead = null)
+    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?\KintsugiTax\SDK\Models\V1\RegistrationRead $registrationRead = null)
     {
         $this->contentType = $contentType;
         $this->statusCode = $statusCode;

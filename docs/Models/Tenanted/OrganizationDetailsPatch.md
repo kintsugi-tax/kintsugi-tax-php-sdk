@@ -1,0 +1,12 @@
+# OrganizationDetailsPatch
+
+Partial update. Omitted sections and fields are unchanged. Unknown fields rejected.
+
+
+## Fields
+
+| Field                                                                                                     | Type                                                                                                      | Required                                                                                                  | Description                                                                                               |
+| --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `businessDetails`                                                                                         | [?\KintsugiTax\SDK\Models\Tenanted\BusinessDetailsUpdate](../../Models/tenanted/BusinessDetailsUpdate.md) | :heavy_minus_sign:                                                                                        | Identity and non-address business fields. Absent means no change.                                         |
+| `addresses`                                                                                               | [?\KintsugiTax\SDK\Models\Tenanted\AddressesUpdate](../../Models/tenanted/AddressesUpdate.md)             | :heavy_minus_sign:                                                                                        | Company, business, and/or mailing addresses. Absent means no change.                                      |
+| `contact`                                                                                                 | [?\KintsugiTax\SDK\Models\Tenanted\ContactUpdate](../../Models/tenanted/ContactUpdate.md)                 | :heavy_minus_sign:                                                                                        | Primary business contact (no SSN or driver's license). Absent means no change.                            |

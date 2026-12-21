@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
+
 class ListPartialCertificateTypesV1ExemptionsPartialCertificateTypesGetResponse
 {
     /**
@@ -35,7 +35,7 @@ class ListPartialCertificateTypesV1ExemptionsPartialCertificateTypesGetResponse
     /**
      * Successful Response
      *
-     * @var ?array<\KintsugiTax\SDK\Models\Components\PartialCertificateTypeRead> $responseListPartialCertificateTypesV1ExemptionsPartialCertificateTypesGet
+     * @var ?array<\KintsugiTax\SDK\Models\V1\PartialCertificateTypeRead> $responseListPartialCertificateTypesV1ExemptionsPartialCertificateTypesGet
      */
     public ?array $responseListPartialCertificateTypesV1ExemptionsPartialCertificateTypesGet = null;
 
@@ -43,7 +43,7 @@ class ListPartialCertificateTypesV1ExemptionsPartialCertificateTypesGetResponse
      * @param  string  $contentType
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
-     * @param  ?array<\KintsugiTax\SDK\Models\Components\PartialCertificateTypeRead>  $responseListPartialCertificateTypesV1ExemptionsPartialCertificateTypesGet
+     * @param  ?array<\KintsugiTax\SDK\Models\V1\PartialCertificateTypeRead>  $responseListPartialCertificateTypesV1ExemptionsPartialCertificateTypesGet
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?array $responseListPartialCertificateTypesV1ExemptionsPartialCertificateTypesGet = null)

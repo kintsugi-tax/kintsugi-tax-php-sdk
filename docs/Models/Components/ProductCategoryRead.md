@@ -1,9 +1,0 @@
-# ProductCategoryRead
-
-
-## Fields
-
-| Field                                                                                 | Type                                                                                  | Required                                                                              | Description                                                                           | Example                                                                               |
-| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `name`                                                                                | *string*                                                                              | :heavy_check_mark:                                                                    | Tax category display label (e.g. 'Physical', 'Services', 'Digital', 'Misc').          | Digital                                                                               |
-| `subcategories`                                                                       | array<[Components\ProductSubCategory](../../Models/Components/ProductSubCategory.md)> | :heavy_check_mark:                                                                    | List of subcategories associated with the product category                            |                                                                                       |

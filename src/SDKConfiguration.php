@@ -16,7 +16,7 @@ class SDKConfiguration
     public ?\GuzzleHttp\ClientInterface $defaultClient = null;
 
     public Hooks\SDKHooks $hooks;
-    /** @var ?pure-Closure(): Models\Components\Security */
+    /** @var ?pure-Closure(): Models\V1\Security */
     public ?\Closure $securitySource = null;
     public string $serverUrl = '';
 
@@ -26,11 +26,11 @@ class SDKConfiguration
 
     public string $openapiDocVersion = '1.0.0';
 
-    public string $sdkVersion = '0.8.0';
+    public string $sdkVersion = '0.9.0';
 
     public string $genVersion = '2.973.8';
 
-    public string $userAgent = 'speakeasy-sdk/php 0.8.0 2.973.8 1.0.0 kintsugi-tax/tax-platform-sdk';
+    public string $userAgent = 'speakeasy-sdk/php 0.9.0 2.973.8 1.0.0 kintsugi-tax/tax-platform-sdk';
 
     public ?RetryConfig $retryConfig = null;
 
@@ -57,7 +57,7 @@ class SDKConfiguration
         return $this->securitySource !== null;
     }
 
-    public function getSecurity(): ?Models\Components\Security
+    public function getSecurity(): ?Models\V1\Security
     {
         return $this->securitySource->call($this);
     }

@@ -8,16 +8,15 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Utils\SpeakeasyMetadata;
 class CreateExemptionV1ExemptionsPostRequest
 {
     /**
      *
-     * @var \KintsugiTax\SDK\Models\Components\ExemptionCreate $exemptionCreate
+     * @var \KintsugiTax\SDK\Models\V1\ExemptionCreate $exemptionCreate
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
-    public Components\ExemptionCreate $exemptionCreate;
+    public \KintsugiTax\SDK\Models\V1\ExemptionCreate $exemptionCreate;
 
     /**
      * The unique identifier for the organization making the request
@@ -28,11 +27,11 @@ class CreateExemptionV1ExemptionsPostRequest
     public ?string $xOrganizationId;
 
     /**
-     * @param  \KintsugiTax\SDK\Models\Components\ExemptionCreate  $exemptionCreate
+     * @param  \KintsugiTax\SDK\Models\V1\ExemptionCreate  $exemptionCreate
      * @param  ?string  $xOrganizationId
      * @phpstan-pure
      */
-    public function __construct(Components\ExemptionCreate $exemptionCreate, ?string $xOrganizationId = null)
+    public function __construct(\KintsugiTax\SDK\Models\V1\ExemptionCreate $exemptionCreate, ?string $xOrganizationId = null)
     {
         $this->exemptionCreate = $exemptionCreate;
         $this->xOrganizationId = $xOrganizationId;

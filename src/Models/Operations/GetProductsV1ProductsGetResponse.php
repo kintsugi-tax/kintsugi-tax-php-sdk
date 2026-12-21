@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
+
 class GetProductsV1ProductsGetResponse
 {
     /**
@@ -35,18 +35,18 @@ class GetProductsV1ProductsGetResponse
     /**
      * Successfully retrieved products
      *
-     * @var ?\KintsugiTax\SDK\Models\Components\PageProductRead $pageProductRead
+     * @var ?\KintsugiTax\SDK\Models\V1\PageProductRead $pageProductRead
      */
-    public ?Components\PageProductRead $pageProductRead = null;
+    public ?\KintsugiTax\SDK\Models\V1\PageProductRead $pageProductRead = null;
 
     /**
      * @param  string  $contentType
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
-     * @param  ?\KintsugiTax\SDK\Models\Components\PageProductRead  $pageProductRead
+     * @param  ?\KintsugiTax\SDK\Models\V1\PageProductRead  $pageProductRead
      * @phpstan-pure
      */
-    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\PageProductRead $pageProductRead = null)
+    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?\KintsugiTax\SDK\Models\V1\PageProductRead $pageProductRead = null)
     {
         $this->contentType = $contentType;
         $this->statusCode = $statusCode;

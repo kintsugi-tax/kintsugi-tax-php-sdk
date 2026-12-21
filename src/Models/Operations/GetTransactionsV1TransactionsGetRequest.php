@@ -8,7 +8,6 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Utils\SpeakeasyMetadata;
 class GetTransactionsV1TransactionsGetRequest
 {
@@ -61,7 +60,7 @@ class GetTransactionsV1TransactionsGetRequest
      *
      *         (ISO 3166-1 alpha-2 format, e.g., US).
      *
-     * @var ?array<\KintsugiTax\SDK\Models\Components\CountryCodeEnum|string> $country
+     * @var ?array<\KintsugiTax\SDK\Models\V1\CountryCodeEnum|string> $country
      */
     #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=country')]
     public ?array $country = null;
@@ -89,20 +88,20 @@ class GetTransactionsV1TransactionsGetRequest
      *
      *         CANCELLED, ARCHIVED). For refund filtering use the refund_status parameter.
      *
-     * @var ?\KintsugiTax\SDK\Models\Components\TransactionStatusEnum $status
+     * @var ?\KintsugiTax\SDK\Models\V1\TransactionStatusEnum $status
      */
     #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=status')]
-    public ?Components\TransactionStatusEnum $status = null;
+    public ?\KintsugiTax\SDK\Models\V1\TransactionStatusEnum $status = null;
 
     /**
      * Filter by refund status (e.g., FULLY_REFUNDED,
      *
      *         PARTIALLY_REFUNDED).
      *
-     * @var ?\KintsugiTax\SDK\Models\Components\TransactionRefundStatus $refundStatus
+     * @var ?\KintsugiTax\SDK\Models\V1\TransactionRefundStatus $refundStatus
      */
     #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=refund_status')]
-    public ?Components\TransactionRefundStatus $refundStatus = null;
+    public ?\KintsugiTax\SDK\Models\V1\TransactionRefundStatus $refundStatus = null;
 
     /**
      * Retrieve transactions linked to a specific filing ID.
@@ -182,10 +181,10 @@ class GetTransactionsV1TransactionsGetRequest
     /**
      * Filter by transaction direction (SALE or PURCHASE). When unset, the list includes both directions.
      *
-     * @var ?\KintsugiTax\SDK\Models\Components\TransactionDirectionEnum $direction
+     * @var ?\KintsugiTax\SDK\Models\V1\TransactionDirectionEnum $direction
      */
     #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=direction')]
-    public ?Components\TransactionDirectionEnum $direction = null;
+    public ?\KintsugiTax\SDK\Models\V1\TransactionDirectionEnum $direction = null;
 
     /**
      * Optional upper bound for the pagination COUNT query.
@@ -224,11 +223,11 @@ class GetTransactionsV1TransactionsGetRequest
      * @param  ?string  $transactionType
      * @param  ?string  $transactionSource
      * @param  ?string  $searchQuery
-     * @param  ?array<\KintsugiTax\SDK\Models\Components\CountryCodeEnum|string>  $country
+     * @param  ?array<\KintsugiTax\SDK\Models\V1\CountryCodeEnum|string>  $country
      * @param  ?string  $state
      * @param  ?string  $addressStatusIn
-     * @param  ?\KintsugiTax\SDK\Models\Components\TransactionStatusEnum  $status
-     * @param  ?\KintsugiTax\SDK\Models\Components\TransactionRefundStatus  $refundStatus
+     * @param  ?\KintsugiTax\SDK\Models\V1\TransactionStatusEnum  $status
+     * @param  ?\KintsugiTax\SDK\Models\V1\TransactionRefundStatus  $refundStatus
      * @param  ?string  $filingId
      * @param  ?string  $orderBy
      * @param  ?string  $dateGte
@@ -237,11 +236,11 @@ class GetTransactionsV1TransactionsGetRequest
      * @param  ?bool  $marketplace
      * @param  ?string  $exemptIn
      * @param  ?string  $connectionIdIn
-     * @param  ?\KintsugiTax\SDK\Models\Components\TransactionDirectionEnum  $direction
+     * @param  ?\KintsugiTax\SDK\Models\V1\TransactionDirectionEnum  $direction
      * @param  ?int  $countLimit
      * @phpstan-pure
      */
-    public function __construct(?string $xOrganizationId = null, ?string $stateCode = null, ?string $transactionType = null, ?string $transactionSource = null, ?string $searchQuery = null, ?array $country = null, ?string $state = null, ?string $addressStatusIn = null, ?Components\TransactionStatusEnum $status = null, ?Components\TransactionRefundStatus $refundStatus = null, ?string $filingId = null, ?string $orderBy = null, ?string $dateGte = null, ?string $dateLte = null, ?string $processingStatusIn = null, ?bool $marketplace = null, ?string $exemptIn = null, ?string $connectionIdIn = null, ?Components\TransactionDirectionEnum $direction = null, ?int $countLimit = null, ?int $page = 1, ?int $size = 50)
+    public function __construct(?string $xOrganizationId = null, ?string $stateCode = null, ?string $transactionType = null, ?string $transactionSource = null, ?string $searchQuery = null, ?array $country = null, ?string $state = null, ?string $addressStatusIn = null, ?\KintsugiTax\SDK\Models\V1\TransactionStatusEnum $status = null, ?\KintsugiTax\SDK\Models\V1\TransactionRefundStatus $refundStatus = null, ?string $filingId = null, ?string $orderBy = null, ?string $dateGte = null, ?string $dateLte = null, ?string $processingStatusIn = null, ?bool $marketplace = null, ?string $exemptIn = null, ?string $connectionIdIn = null, ?\KintsugiTax\SDK\Models\V1\TransactionDirectionEnum $direction = null, ?int $countLimit = null, ?int $page = 1, ?int $size = 50)
     {
         $this->xOrganizationId = $xOrganizationId;
         $this->stateCode = $stateCode;

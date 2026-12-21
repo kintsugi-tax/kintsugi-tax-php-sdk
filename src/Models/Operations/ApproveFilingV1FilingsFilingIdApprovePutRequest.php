@@ -8,7 +8,6 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Utils\SpeakeasyMetadata;
 class ApproveFilingV1FilingsFilingIdApprovePutRequest
 {
@@ -29,18 +28,18 @@ class ApproveFilingV1FilingsFilingIdApprovePutRequest
 
     /**
      *
-     * @var ?\KintsugiTax\SDK\Models\Components\FilingApproveRequest $filingApproveRequest
+     * @var ?\KintsugiTax\SDK\Models\V1\FilingApproveRequest $filingApproveRequest
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
-    public ?Components\FilingApproveRequest $filingApproveRequest = null;
+    public ?\KintsugiTax\SDK\Models\V1\FilingApproveRequest $filingApproveRequest = null;
 
     /**
      * @param  string  $filingId
      * @param  ?string  $xOrganizationId
-     * @param  ?\KintsugiTax\SDK\Models\Components\FilingApproveRequest  $filingApproveRequest
+     * @param  ?\KintsugiTax\SDK\Models\V1\FilingApproveRequest  $filingApproveRequest
      * @phpstan-pure
      */
-    public function __construct(string $filingId, ?string $xOrganizationId = null, ?Components\FilingApproveRequest $filingApproveRequest = null)
+    public function __construct(string $filingId, ?string $xOrganizationId = null, ?\KintsugiTax\SDK\Models\V1\FilingApproveRequest $filingApproveRequest = null)
     {
         $this->filingId = $filingId;
         $this->xOrganizationId = $xOrganizationId;

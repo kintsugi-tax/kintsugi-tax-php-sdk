@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
+
 class GetRegistrationsV1RegistrationsGetResponse
 {
     /**
@@ -35,18 +35,18 @@ class GetRegistrationsV1RegistrationsGetResponse
     /**
      * Successfully retrieved registrations
      *
-     * @var ?\KintsugiTax\SDK\Models\Components\PageRegistrationReadWithPassword $pageRegistrationReadWithPassword
+     * @var ?\KintsugiTax\SDK\Models\V1\PageRegistrationReadWithPassword $pageRegistrationReadWithPassword
      */
-    public ?Components\PageRegistrationReadWithPassword $pageRegistrationReadWithPassword = null;
+    public ?\KintsugiTax\SDK\Models\V1\PageRegistrationReadWithPassword $pageRegistrationReadWithPassword = null;
 
     /**
      * @param  string  $contentType
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
-     * @param  ?\KintsugiTax\SDK\Models\Components\PageRegistrationReadWithPassword  $pageRegistrationReadWithPassword
+     * @param  ?\KintsugiTax\SDK\Models\V1\PageRegistrationReadWithPassword  $pageRegistrationReadWithPassword
      * @phpstan-pure
      */
-    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\PageRegistrationReadWithPassword $pageRegistrationReadWithPassword = null)
+    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?\KintsugiTax\SDK\Models\V1\PageRegistrationReadWithPassword $pageRegistrationReadWithPassword = null)
     {
         $this->contentType = $contentType;
         $this->statusCode = $statusCode;

@@ -8,7 +8,6 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Utils\SpeakeasyMetadata;
 class UpdateRegistrationV1RegistrationsRegistrationIdPutRequest
 {
@@ -22,10 +21,10 @@ class UpdateRegistrationV1RegistrationsRegistrationIdPutRequest
 
     /**
      *
-     * @var \KintsugiTax\SDK\Models\Components\RegistrationUpdateAPI $registrationUpdateAPI
+     * @var \KintsugiTax\SDK\Models\V1\RegistrationUpdateAPI $registrationUpdateAPI
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
-    public Components\RegistrationUpdateAPI $registrationUpdateAPI;
+    public \KintsugiTax\SDK\Models\V1\RegistrationUpdateAPI $registrationUpdateAPI;
 
     /**
      * The unique identifier for the organization making the request
@@ -37,11 +36,11 @@ class UpdateRegistrationV1RegistrationsRegistrationIdPutRequest
 
     /**
      * @param  string  $registrationId
-     * @param  \KintsugiTax\SDK\Models\Components\RegistrationUpdateAPI  $registrationUpdateAPI
+     * @param  \KintsugiTax\SDK\Models\V1\RegistrationUpdateAPI  $registrationUpdateAPI
      * @param  ?string  $xOrganizationId
      * @phpstan-pure
      */
-    public function __construct(string $registrationId, Components\RegistrationUpdateAPI $registrationUpdateAPI, ?string $xOrganizationId = null)
+    public function __construct(string $registrationId, \KintsugiTax\SDK\Models\V1\RegistrationUpdateAPI $registrationUpdateAPI, ?string $xOrganizationId = null)
     {
         $this->registrationId = $registrationId;
         $this->registrationUpdateAPI = $registrationUpdateAPI;

@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
+
 class GetExemptionsV1ExemptionsGetResponse
 {
     /**
@@ -35,18 +35,18 @@ class GetExemptionsV1ExemptionsGetResponse
     /**
      * Successfully retrieved exemptions
      *
-     * @var ?\KintsugiTax\SDK\Models\Components\FastapiPaginationDefaultPageExemptionRead2 $fastapiPaginationDefaultPageExemptionRead2
+     * @var ?\KintsugiTax\SDK\Models\V1\FastapiPaginationDefaultPageExemptionRead2 $fastapiPaginationDefaultPageExemptionRead2
      */
-    public ?Components\FastapiPaginationDefaultPageExemptionRead2 $fastapiPaginationDefaultPageExemptionRead2 = null;
+    public ?\KintsugiTax\SDK\Models\V1\FastapiPaginationDefaultPageExemptionRead2 $fastapiPaginationDefaultPageExemptionRead2 = null;
 
     /**
      * @param  string  $contentType
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
-     * @param  ?\KintsugiTax\SDK\Models\Components\FastapiPaginationDefaultPageExemptionRead2  $fastapiPaginationDefaultPageExemptionRead2
+     * @param  ?\KintsugiTax\SDK\Models\V1\FastapiPaginationDefaultPageExemptionRead2  $fastapiPaginationDefaultPageExemptionRead2
      * @phpstan-pure
      */
-    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\FastapiPaginationDefaultPageExemptionRead2 $fastapiPaginationDefaultPageExemptionRead2 = null)
+    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?\KintsugiTax\SDK\Models\V1\FastapiPaginationDefaultPageExemptionRead2 $fastapiPaginationDefaultPageExemptionRead2 = null)
     {
         $this->contentType = $contentType;
         $this->statusCode = $statusCode;

@@ -8,7 +8,6 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Utils\SpeakeasyMetadata;
 class UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutRequest
 {
@@ -24,10 +23,10 @@ class UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutRequest
 
     /**
      *
-     * @var \KintsugiTax\SDK\Models\Components\PhysicalNexusUpdate $physicalNexusUpdate
+     * @var \KintsugiTax\SDK\Models\V1\PhysicalNexusUpdate $physicalNexusUpdate
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
-    public Components\PhysicalNexusUpdate $physicalNexusUpdate;
+    public \KintsugiTax\SDK\Models\V1\PhysicalNexusUpdate $physicalNexusUpdate;
 
     /**
      * The unique identifier for the organization making the request
@@ -39,11 +38,11 @@ class UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutRequest
 
     /**
      * @param  string  $physicalNexusId
-     * @param  \KintsugiTax\SDK\Models\Components\PhysicalNexusUpdate  $physicalNexusUpdate
+     * @param  \KintsugiTax\SDK\Models\V1\PhysicalNexusUpdate  $physicalNexusUpdate
      * @param  ?string  $xOrganizationId
      * @phpstan-pure
      */
-    public function __construct(string $physicalNexusId, Components\PhysicalNexusUpdate $physicalNexusUpdate, ?string $xOrganizationId = null)
+    public function __construct(string $physicalNexusId, \KintsugiTax\SDK\Models\V1\PhysicalNexusUpdate $physicalNexusUpdate, ?string $xOrganizationId = null)
     {
         $this->physicalNexusId = $physicalNexusId;
         $this->physicalNexusUpdate = $physicalNexusUpdate;

@@ -12,7 +12,7 @@ Developer-friendly & type-safe Php SDK specifically catered to leverage *kintsug
 <!-- Start Summary [summary] -->
 ## Summary
 
-Kintsugi Customer API: Publicly documented Kintsugi Customer API endpoints. The source (openapi/_source/openapi-master.json) is the platform spec filtered to the documented customer surface (openapi/customer-endpoints.json); scripts/build-specs.mjs re-applies that filter here. Do not edit by hand.
+Kintsugi Customer and Tenanted APIs: Publicly documented Kintsugi Customer API and Tenanted API operations. Customer operations follow developer-docs openapi/customer-endpoints.json. Tenanted operations follow openapi/tenanted-endpoints.json after excluding partner-only operations. Do not edit by hand.
 <!-- End Summary [summary] -->
 
 <!-- Start Table of Contents [toc] -->
@@ -53,7 +53,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -61,7 +61,7 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$request = new Components\AddressBase(
+$request = new \KintsugiTax\SDK\Models\V1\AddressBase(
     phone: '555-123-4567',
     street1: '1600 Amphitheatre Parkway',
     street2: 'Building 40',
@@ -69,7 +69,7 @@ $request = new Components\AddressBase(
     county: 'Santa Clara',
     state: 'CA',
     postalCode: '94043',
-    country: Components\CountryCodeEnum::Us,
+    country: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
     fullAddress: '1600 Amphitheatre Parkway, Mountain View, CA 94043',
 );
 
@@ -90,18 +90,18 @@ if ($response->response200SearchV1AddressValidationSearchPost !== null) {
 
 This SDK supports the following security scheme globally:
 
-| Name           | Type   | Scheme  |
-| -------------- | ------ | ------- |
-| `apiKeyHeader` | apiKey | API key |
+| Name             | Type   | Scheme  |
+| ---------------- | ------ | ------- |
+| `v1APIKeyHeader` | apiKey | API key |
 
-To authenticate with the API the `apiKeyHeader` parameter must be set when initializing the SDK. For example:
+To authenticate with the API the `v1APIKeyHeader` parameter must be set when initializing the SDK. For example:
 ```php
 declare(strict_types=1);
 
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -109,7 +109,7 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$request = new Components\AddressBase(
+$request = new \KintsugiTax\SDK\Models\V1\AddressBase(
     phone: '555-123-4567',
     street1: '1600 Amphitheatre Parkway',
     street2: 'Building 40',
@@ -117,7 +117,7 @@ $request = new Components\AddressBase(
     county: 'Santa Clara',
     state: 'CA',
     postalCode: '94043',
-    country: Components\CountryCodeEnum::Us,
+    country: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
     fullAddress: '1600 Amphitheatre Parkway, Mountain View, CA 94043',
 );
 
@@ -126,6 +126,50 @@ $response = $sdk->addressValidation->search(
 );
 
 if ($response->response200SearchV1AddressValidationSearchPost !== null) {
+    // handle response
+}
+```
+
+### Per-Operation Security Schemes
+
+Some operations in this SDK require the security scheme to be specified at the request level. For example:
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use KintsugiTax\SDK;
+use KintsugiTax\SDK\Models\Operations;
+use KintsugiTax\SDK\Models\Tenanted;
+
+$sdk = SDK\SDK::builder()->build();
+
+$request = new Operations\SuggestAddressesAddressesSuggestionsPostRequest(
+    organizationId: 'orgn_12345',
+    connectionId: 'conn_12345',
+    entityId: 'realm_12345',
+    entitySource: 'QUICKBOOKS',
+    addressSuggestionsRequest: new \KintsugiTax\SDK\Models\Tenanted\AddressSuggestionsRequest(
+        street1: '123 Main St',
+        street2: 'Suite 400',
+        city: 'San Francisco',
+        county: 'San Francisco County',
+        state: 'CA',
+        postalCode: '94107',
+        countryCode: 'US',
+        fullAddress: '123 Main St, San Francisco, CA 94107, US',
+    ),
+);
+$requestSecurity = new \KintsugiTax\SDK\Models\Tenanted\SuggestAddressesAddressesSuggestionsPostSecurity(
+    tenantedAPIKeyHeader: '<YOUR_API_KEY_HERE>',
+);
+
+$response = $sdk->tenanted->addresses->suggestAddressesAddressesSuggestionsPost(
+    request: $request,
+    security: $requestSecurity
+);
+
+if ($response->responseSuggestAddressesAddressesSuggestionsPost !== null) {
     // handle response
 }
 ```
@@ -164,9 +208,9 @@ if ($response->response200SearchV1AddressValidationSearchPost !== null) {
 * [getById](docs/sdks/exemptions/README.md#getbyid) - Get exemption by id
 * [uploadCertificate](docs/sdks/exemptions/README.md#uploadcertificate) - Upload exemption certificate
 
-### [Exemptions.Attachments](docs/sdks/attachments/README.md)
+### [Exemptions.Attachments](docs/sdks/exemptionsattachments/README.md)
 
-* [get](docs/sdks/attachments/README.md#get) - Get attachments for exemption
+* [get](docs/sdks/exemptionsattachments/README.md#get) - Get attachments for exemption
 
 ### [Filings](docs/sdks/filings/README.md)
 
@@ -212,6 +256,139 @@ if ($response->response200SearchV1AddressValidationSearchPost !== null) {
 
 * [estimate](docs/sdks/taxestimation/README.md#estimate) - Estimate tax
 
+### [Tenanted.Addresses](docs/sdks/addresses/README.md)
+
+* [suggestAddressesAddressesSuggestionsPost](docs/sdks/addresses/README.md#suggestaddressesaddressessuggestionspost) - Suggest addresses for a partial input
+* [validateAddressAddressesValidatePost](docs/sdks/addresses/README.md#validateaddressaddressesvalidatepost) - Validate and enrich an address
+
+### [Tenanted.ApiKeys](docs/sdks/apikeys/README.md)
+
+* [listApiKeysApiKeysGet](docs/sdks/apikeys/README.md#listapikeysapikeysget) - List API keys
+* [createApiKey](docs/sdks/apikeys/README.md#createapikey) - Create an API key
+* [updateApiKeyApiKeysApiKeyIdPatch](docs/sdks/apikeys/README.md#updateapikeyapikeysapikeyidpatch) - Update an API key
+* [deleteApiKey](docs/sdks/apikeys/README.md#deleteapikey) - Revoke an API key
+
+### [Tenanted.Attachments](docs/sdks/tenantedattachments/README.md)
+
+* [listAttachmentsAttachmentsGet](docs/sdks/tenantedattachments/README.md#listattachmentsattachmentsget) - List attachments for a related entity
+
+### [Tenanted.Connections](docs/sdks/connections/README.md)
+
+* [listConnectionsConnectionsGet](docs/sdks/connections/README.md#listconnectionsconnectionsget) - List connections
+* [enableTaxCollectionConnectionsConnIdEnableTaxCollectionPost](docs/sdks/connections/README.md#enabletaxcollectionconnectionsconnidenabletaxcollectionpost) - Enable tax collection on a connection
+
+### [Tenanted.Credits](docs/sdks/credits/README.md)
+
+* [listCreditsCreditsGet](docs/sdks/credits/README.md#listcreditscreditsget) - List credits
+* [createCreditCreditsPost](docs/sdks/credits/README.md#createcreditcreditspost) - Create a credit
+
+### [Tenanted.Customers](docs/sdks/tenantedcustomers/README.md)
+
+* [createCustomerCustomersPost](docs/sdks/tenantedcustomers/README.md#createcustomercustomerspost) - Create a customer
+* [listCustomersCustomersGet](docs/sdks/tenantedcustomers/README.md#listcustomerscustomersget) - List customers
+* [getCustomerCustomersCustomerIdGet](docs/sdks/tenantedcustomers/README.md#getcustomercustomerscustomeridget) - Get a customer by id
+* [updateCustomerCustomersCustomerIdPatch](docs/sdks/tenantedcustomers/README.md#updatecustomercustomerscustomeridpatch) - Update a customer
+* [archiveCustomerCustomersCustomerIdDelete](docs/sdks/tenantedcustomers/README.md#archivecustomercustomerscustomeriddelete) - Archive a customer
+* [upsertCustomerTaxRegistrationCustomersCustomerIdTaxRegistrationsPost](docs/sdks/tenantedcustomers/README.md#upsertcustomertaxregistrationcustomerscustomeridtaxregistrationspost) - Upsert a customer tax registration by tax id
+
+### [Tenanted.ExemptionRequests](docs/sdks/exemptionrequests/README.md)
+
+* [createExemptionRequestExemptionRequestsPost](docs/sdks/exemptionrequests/README.md#createexemptionrequestexemptionrequestspost) - Create an exemption request
+* [listExemptionRequestsExemptionRequestsGet](docs/sdks/exemptionrequests/README.md#listexemptionrequestsexemptionrequestsget) - List exemption requests
+* [listExemptionRequestCertificatesExemptionRequestsRequestIdCertificatesGet](docs/sdks/exemptionrequests/README.md#listexemptionrequestcertificatesexemptionrequestsrequestidcertificatesget) - List an exemption request's certificates
+* [resendExemptionRequestExemptionRequestsRequestIdResendPost](docs/sdks/exemptionrequests/README.md#resendexemptionrequestexemptionrequestsrequestidresendpost) - Resend an exemption request's upload link
+
+### [Tenanted.Exemptions](docs/sdks/tenantedexemptions/README.md)
+
+* [createExemptionExemptionsPost](docs/sdks/tenantedexemptions/README.md#createexemptionexemptionspost) - Create an exemption
+* [listExemptionsExemptionsGet](docs/sdks/tenantedexemptions/README.md#listexemptionsexemptionsget) - List exemptions
+* [getExemptionExemptionsExemptionIdGet](docs/sdks/tenantedexemptions/README.md#getexemptionexemptionsexemptionidget) - Get an exemption by id
+* [updateExemptionExemptionsExemptionIdPatch](docs/sdks/tenantedexemptions/README.md#updateexemptionexemptionsexemptionidpatch) - Update an exemption
+* [archiveExemptionExemptionsExemptionIdDelete](docs/sdks/tenantedexemptions/README.md#archiveexemptionexemptionsexemptioniddelete) - Archive an exemption
+* [uploadExemptionCertificateExemptionsExemptionIdCertificatesPost](docs/sdks/tenantedexemptions/README.md#uploadexemptioncertificateexemptionsexemptionidcertificatespost) - Upload an exemption certificate
+* [downloadExemptionCertificateExemptionsExemptionIdCertificatesCertificateIdGet](docs/sdks/tenantedexemptions/README.md#downloadexemptioncertificateexemptionsexemptionidcertificatescertificateidget) - Download an exemption certificate
+
+### [Tenanted.Filings](docs/sdks/tenantedfilings/README.md)
+
+* [listFilingsFilingsGet](docs/sdks/tenantedfilings/README.md#listfilingsfilingsget) - List filings
+* [createBackFilingRequestFilingsBackFilingRequestPost](docs/sdks/tenantedfilings/README.md#createbackfilingrequestfilingsbackfilingrequestpost) - Request back-filings
+* [getBackFilingRequestOptionsFilingsBackFilingRequestOptionsGet](docs/sdks/tenantedfilings/README.md#getbackfilingrequestoptionsfilingsbackfilingrequestoptionsget) - List back-filing request options
+* [getBackFilingTermsFilingsBackFilingTermsCurrentGet](docs/sdks/tenantedfilings/README.md#getbackfilingtermsfilingsbackfilingtermscurrentget) - Get the current back-filing terms
+* [getFilingsSummaryFilingsSummaryGet](docs/sdks/tenantedfilings/README.md#getfilingssummaryfilingssummaryget) - Summarize filings
+* [getFilingFilingsFilingIdGet](docs/sdks/tenantedfilings/README.md#getfilingfilingsfilingidget) - Get a filing by id
+* [approveFilingFilingsFilingIdApprovePost](docs/sdks/tenantedfilings/README.md#approvefilingfilingsfilingidapprovepost) - Approve a filing
+* [getPaymentInstructionsFilingsFilingIdPaymentInstructionsGet](docs/sdks/tenantedfilings/README.md#getpaymentinstructionsfilingsfilingidpaymentinstructionsget) - Get a filing's payment instructions
+
+### [Tenanted.Imports](docs/sdks/imports/README.md)
+
+* [getImportTemplateImportsTemplateGet](docs/sdks/imports/README.md#getimporttemplateimportstemplateget) - Download a CSV import template
+* [validateImportImportsValidatePost](docs/sdks/imports/README.md#validateimportimportsvalidatepost) - Validate a CSV file
+* [getImportImportsImportIdGet](docs/sdks/imports/README.md#getimportimportsimportidget) - Get an import by id
+* [getImportErrorFileImportsImportIdErrorFileGet](docs/sdks/imports/README.md#getimporterrorfileimportsimportiderrorfileget) - Get a download link for an import's error artifact
+* [ingestImportImportsImportIdIngestPost](docs/sdks/imports/README.md#ingestimportimportsimportidingestpost) - Import the validated rows
+
+### [Tenanted.Nexus](docs/sdks/tenantednexus/README.md)
+
+* [listNexus](docs/sdks/tenantednexus/README.md#listnexus) - List nexus determinations
+* [getNexusNexusNexusIdGet](docs/sdks/tenantednexus/README.md#getnexusnexusnexusidget) - Get a nexus determination
+
+### [Tenanted.Organizations](docs/sdks/organizations/README.md)
+
+* [getOrganizationDetails](docs/sdks/organizations/README.md#getorganizationdetails) - Get organization details
+* [patchOrganizationDetails](docs/sdks/organizations/README.md#patchorganizationdetails) - Update organization details
+* [listOrganizations](docs/sdks/organizations/README.md#listorganizations) - List organizations
+
+### [Tenanted.PhysicalNexus](docs/sdks/physicalnexus/README.md)
+
+* [listPhysicalNexus](docs/sdks/physicalnexus/README.md#listphysicalnexus) - List physical presences
+* [createPhysicalNexus](docs/sdks/physicalnexus/README.md#createphysicalnexus) - Record a physical presence
+* [listPhysicalNexusCategories](docs/sdks/physicalnexus/README.md#listphysicalnexuscategories) - List the physical presence category catalog
+* [getPhysicalNexusPhysicalNexusPhysicalNexusIdGet](docs/sdks/physicalnexus/README.md#getphysicalnexusphysicalnexusphysicalnexusidget) - Get a physical presence
+* [updatePhysicalNexusPhysicalNexusPhysicalNexusIdPatch](docs/sdks/physicalnexus/README.md#updatephysicalnexusphysicalnexusphysicalnexusidpatch) - Update a physical presence
+* [deletePhysicalNexusPhysicalNexusPhysicalNexusIdDelete](docs/sdks/physicalnexus/README.md#deletephysicalnexusphysicalnexusphysicalnexusiddelete) - Delete a physical presence
+
+### [Tenanted.Products](docs/sdks/tenantedproducts/README.md)
+
+* [createProductProductsPost](docs/sdks/tenantedproducts/README.md#createproductproductspost) - Create a product
+* [listProductsProductsGet](docs/sdks/tenantedproducts/README.md#listproductsproductsget) - List products
+* [bulkApproveProductsProductsBulkApprovePost](docs/sdks/tenantedproducts/README.md#bulkapproveproductsproductsbulkapprovepost) - Approve partially-approved products in bulk
+* [listProductCategoriesProductsCategoriesGet](docs/sdks/tenantedproducts/README.md#listproductcategoriesproductscategoriesget) - List the product category catalog
+* [getProductProductsProductIdGet](docs/sdks/tenantedproducts/README.md#getproductproductsproductidget) - Get a product by id
+* [updateProductProductsProductIdPatch](docs/sdks/tenantedproducts/README.md#updateproductproductsproductidpatch) - Update a product
+* [archiveProductProductsProductIdDelete](docs/sdks/tenantedproducts/README.md#archiveproductproductsproductiddelete) - Archive a product
+
+### [Tenanted.Registrations](docs/sdks/tenantedregistrations/README.md)
+
+* [getRegistrationJurisdictionFieldsRegistrationJurisdictionFieldsGet](docs/sdks/tenantedregistrations/README.md#getregistrationjurisdictionfieldsregistrationjurisdictionfieldsget) - Get a jurisdiction's registration form
+* [listRegistrationJurisdictionsRegistrationJurisdictionsGet](docs/sdks/tenantedregistrations/README.md#listregistrationjurisdictionsregistrationjurisdictionsget) - List registration jurisdictions
+* [listRegistrationsRegistrationsGet](docs/sdks/tenantedregistrations/README.md#listregistrationsregistrationsget) - List registrations
+* [createRegistrationRegistrationsPost](docs/sdks/tenantedregistrations/README.md#createregistrationregistrationspost) - Create a registration
+* [getRegistrationRegistrationsRegistrationIdGet](docs/sdks/tenantedregistrations/README.md#getregistrationregistrationsregistrationidget) - Get a registration by id
+* [updateRegistrationRegistrationsRegistrationIdPatch](docs/sdks/tenantedregistrations/README.md#updateregistrationregistrationsregistrationidpatch) - Update a registration
+* [uploadRegistrationAttachmentRegistrationsRegistrationIdAttachmentsPost](docs/sdks/tenantedregistrations/README.md#uploadregistrationattachmentregistrationsregistrationidattachmentspost) - Upload an attachment for a registration
+* [deregisterRegistrationRegistrationsRegistrationIdDeregisterPost](docs/sdks/tenantedregistrations/README.md#deregisterregistrationregistrationsregistrationidderegisterpost) - Deregister a registration
+* [listRegistrationOssCountriesRegistrationsRegistrationIdOssCountriesGet](docs/sdks/tenantedregistrations/README.md#listregistrationosscountriesregistrationsregistrationidosscountriesget) - List a registration's OSS countries
+
+### [Tenanted.TaxEstimations](docs/sdks/taxestimations/README.md)
+
+* [createTaxEstimateTaxEstimationsPost](docs/sdks/taxestimations/README.md#createtaxestimatetaxestimationspost) - Estimate tax on a transaction
+
+### [Tenanted.Transactions](docs/sdks/tenantedtransactions/README.md)
+
+* [createTransactionTransactionsPost](docs/sdks/tenantedtransactions/README.md#createtransactiontransactionspost) - Create a transaction
+* [listTransactionsTransactionsGet](docs/sdks/tenantedtransactions/README.md#listtransactionstransactionsget) - List transactions
+* [archiveTransactionTransactionsArchivePost](docs/sdks/tenantedtransactions/README.md#archivetransactiontransactionsarchivepost) - Archive a transaction
+* [listTransactionsByFilingTransactionsFilingsFilingIdGet](docs/sdks/tenantedtransactions/README.md#listtransactionsbyfilingtransactionsfilingsfilingidget) - List a filing's transactions
+* [getTransactionTransactionsTransactionIdGet](docs/sdks/tenantedtransactions/README.md#gettransactiontransactionstransactionidget) - Get a transaction by id
+* [updateTransactionTransactionsTransactionIdPut](docs/sdks/tenantedtransactions/README.md#updatetransactiontransactionstransactionidput) - Update a transaction
+* [updateCreditNoteTransactionsTransactionIdPatch](docs/sdks/tenantedtransactions/README.md#updatecreditnotetransactionstransactionidpatch) - Update a credit note
+* [getRelatedTransactionsTransactionsTransactionIdRelatedGet](docs/sdks/tenantedtransactions/README.md#getrelatedtransactionstransactionstransactionidrelatedget) - List related transactions
+* [setTransactionTaxOnlyTransactionsTransactionIdTaxOnlyPatch](docs/sdks/tenantedtransactions/README.md#settransactiontaxonlytransactionstransactionidtaxonlypatch) - Mark or unmark a transaction as tax-only
+
+### [Tenanted.Users](docs/sdks/users/README.md)
+
+* [listUsersUsersGet](docs/sdks/users/README.md#listusersusersget) - List organization users
+
 ### [Transactions](docs/sdks/transactions/README.md)
 
 * [list](docs/sdks/transactions/README.md#list) - Get transactions
@@ -244,12 +421,12 @@ By default an API error will raise a `Errors\APIException` exception, which has 
 
 When custom error responses are specified for an operation, the SDK may also throw their associated exception. You can refer to respective *Errors* tables in SDK docs for more details on possible exception types for each operation. For example, the `search` method throws the following exceptions:
 
-| Error Type                                                         | Status Code | Content Type     |
-| ------------------------------------------------------------------ | ----------- | ---------------- |
-| Errors\ErrorResponse                                               | 401         | application/json |
-| Errors\BackendSrcAddressValidationResponsesValidationErrorResponse | 422         | application/json |
-| Errors\ErrorResponse                                               | 500         | application/json |
-| Errors\APIException                                                | 4XX, 5XX    | \*/\*            |
+| Error Type                                                                             | Status Code | Content Type     |
+| -------------------------------------------------------------------------------------- | ----------- | ---------------- |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                               | 401         | application/json |
+| \KintsugiTax\SDK\Models\V1\BackendSrcAddressValidationResponsesValidationErrorResponse | 422         | application/json |
+| \KintsugiTax\SDK\Models\V1\ErrorResponse                                               | 500         | application/json |
+| Errors\APIException                                                                    | 4XX, 5XX    | \*/\*            |
 
 ### Example
 
@@ -259,8 +436,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
-use KintsugiTax\SDK\Models\Errors;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setSecurity(
@@ -269,7 +445,7 @@ $sdk = SDK\SDK::builder()
     ->build();
 
 try {
-    $request = new Components\AddressBase(
+    $request = new \KintsugiTax\SDK\Models\V1\AddressBase(
         phone: '555-123-4567',
         street1: '1600 Amphitheatre Parkway',
         street2: 'Building 40',
@@ -277,7 +453,7 @@ try {
         county: 'Santa Clara',
         state: 'CA',
         postalCode: '94043',
-        country: Components\CountryCodeEnum::Us,
+        country: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
         fullAddress: '1600 Amphitheatre Parkway, Mountain View, CA 94043',
     );
 
@@ -288,13 +464,13 @@ try {
     if ($response->response200SearchV1AddressValidationSearchPost !== null) {
         // handle response
     }
-} catch (Errors\ErrorResponseThrowable $e) {
+} catch (\KintsugiTax\SDK\Models\V1\ErrorResponseThrowable $e) {
     // handle $e->$container data
     throw $e;
-} catch (Errors\BackendSrcAddressValidationResponsesValidationErrorResponseThrowable $e) {
+} catch (\KintsugiTax\SDK\Models\V1\BackendSrcAddressValidationResponsesValidationErrorResponseThrowable $e) {
     // handle $e->$container data
     throw $e;
-} catch (Errors\ErrorResponseThrowable $e) {
+} catch (\KintsugiTax\SDK\Models\V1\ErrorResponseThrowable $e) {
     // handle $e->$container data
     throw $e;
 } catch (Errors\APIException $e) {
@@ -316,7 +492,7 @@ declare(strict_types=1);
 require 'vendor/autoload.php';
 
 use KintsugiTax\SDK;
-use KintsugiTax\SDK\Models\Components;
+use KintsugiTax\SDK\Models\V1;
 
 $sdk = SDK\SDK::builder()
     ->setServerURL('https://api.trykintsugi.com')
@@ -325,7 +501,7 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$request = new Components\AddressBase(
+$request = new \KintsugiTax\SDK\Models\V1\AddressBase(
     phone: '555-123-4567',
     street1: '1600 Amphitheatre Parkway',
     street2: 'Building 40',
@@ -333,7 +509,7 @@ $request = new Components\AddressBase(
     county: 'Santa Clara',
     state: 'CA',
     postalCode: '94043',
-    country: Components\CountryCodeEnum::Us,
+    country: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
     fullAddress: '1600 Amphitheatre Parkway, Mountain View, CA 94043',
 );
 

@@ -9,7 +9,6 @@ declare(strict_types=1);
 namespace KintsugiTax\SDK\Models\Operations;
 
 use Brick\DateTime\LocalDate;
-use KintsugiTax\SDK\Models\Components;
 use KintsugiTax\SDK\Utils\SpeakeasyMetadata;
 class GetExemptionsV1ExemptionsGetRequest
 {
@@ -40,7 +39,7 @@ class GetExemptionsV1ExemptionsGetRequest
     /**
      * Country code in ISO 3166-1 alpha-2 format
      *
-     * @var ?array<\KintsugiTax\SDK\Models\Components\CountryCodeEnum|string> $countryCode
+     * @var ?array<\KintsugiTax\SDK\Models\V1\CountryCodeEnum|string> $countryCode
      */
     #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=country_code')]
     public ?array $countryCode = null;
@@ -123,7 +122,7 @@ class GetExemptionsV1ExemptionsGetRequest
      * @param  ?string  $xOrganizationId
      * @param  ?string  $searchQuery
      * @param  ?string  $statusIn
-     * @param  ?array<\KintsugiTax\SDK\Models\Components\CountryCodeEnum|string>  $countryCode
+     * @param  ?array<\KintsugiTax\SDK\Models\V1\CountryCodeEnum|string>  $countryCode
      * @param  ?string  $jurisdiction
      * @param  ?LocalDate  $startDate
      * @param  ?LocalDate  $endDate

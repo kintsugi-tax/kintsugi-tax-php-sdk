@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace KintsugiTax\SDK\Models\Operations;
 
-use KintsugiTax\SDK\Models\Components;
+
 class GetNexusForOrgV1NexusGetResponse
 {
     /**
@@ -35,18 +35,18 @@ class GetNexusForOrgV1NexusGetResponse
     /**
      * Successful Response
      *
-     * @var \KintsugiTax\SDK\Models\Components\PageNexusResponse|array<\KintsugiTax\SDK\Models\Components\NexusResponse>|null $responseGetNexusForOrgV1NexusGet
+     * @var \KintsugiTax\SDK\Models\V1\PageNexusResponse|array<\KintsugiTax\SDK\Models\V1\NexusResponse>|null $responseGetNexusForOrgV1NexusGet
      */
-    public Components\PageNexusResponse|array|null $responseGetNexusForOrgV1NexusGet = null;
+    public \KintsugiTax\SDK\Models\V1\PageNexusResponse|array|null $responseGetNexusForOrgV1NexusGet = null;
 
     /**
      * @param  string  $contentType
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
-     * @param  \KintsugiTax\SDK\Models\Components\PageNexusResponse|array<\KintsugiTax\SDK\Models\Components\NexusResponse>|null  $responseGetNexusForOrgV1NexusGet
+     * @param  \KintsugiTax\SDK\Models\V1\PageNexusResponse|array<\KintsugiTax\SDK\Models\V1\NexusResponse>|null  $responseGetNexusForOrgV1NexusGet
      * @phpstan-pure
      */
-    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, Components\PageNexusResponse|array|null $responseGetNexusForOrgV1NexusGet = null)
+    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, \KintsugiTax\SDK\Models\V1\PageNexusResponse|array|null $responseGetNexusForOrgV1NexusGet = null)
     {
         $this->contentType = $contentType;
         $this->statusCode = $statusCode;
