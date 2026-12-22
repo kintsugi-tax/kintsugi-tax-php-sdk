@@ -40,6 +40,24 @@ class RegistrationRegisterRequest
     public ?string $stateCode = null;
 
     /**
+     * Code of the home rule city to register with, such as `DELTA`. Omit it to register statewide. With managed registrations, a city with no matching nexus is a 400 `invalid_request` and never falls back to the statewide registration.
+     *
+     * @var ?string $locality
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('locality')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $locality = null;
+
+    /**
+     * The organization's tax ID, such as a VAT number. `GET /organization-details` returns it in `taxIds`. It replaces the one for the same country and state. Blank is ignored. Not saved if the request joins an existing registration. A refused request may still have saved it.
+     *
+     * @var ?string $taxId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('taxId')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $taxId = null;
+
+    /**
      * How often returns should be filed. Omit it and Kintsugi records UNKNOWN until the jurisdiction assigns one.
      *
      * @var ?\KintsugiTax\SDK\Models\Tenanted\PublicFilingFrequencyEnum $filingFrequency
@@ -147,6 +165,8 @@ class RegistrationRegisterRequest
      * @param  ?bool  $autoRegistered
      * @param  ?bool  $isPreCollecting
      * @param  ?string  $stateCode
+     * @param  ?string  $locality
+     * @param  ?string  $taxId
      * @param  ?\KintsugiTax\SDK\Models\Tenanted\PublicFilingFrequencyEnum  $filingFrequency
      * @param  ?LocalDate  $registrationDate
      * @param  ?string  $registrationEmail
@@ -155,11 +175,13 @@ class RegistrationRegisterRequest
      * @param  ?string  $requestId
      * @phpstan-pure
      */
-    public function __construct(string $countryCode, ?PublicTaxTypeEnum $publicTaxTypeEnum = null, ?string $stateCode = null, ?PublicFilingFrequencyEnum $filingFrequency = null, ?LocalDate $registrationDate = null, ?string $registrationEmail = null, ?string $iorNumber = null, ?string $comment = null, ?string $requestId = null, string $registrationImportType = 'DIRECT_REQUEST', ?bool $isApproaching = false, ?bool $vda = false, ?bool $autoRegistered = false, ?bool $isPreCollecting = false)
+    public function __construct(string $countryCode, ?PublicTaxTypeEnum $publicTaxTypeEnum = null, ?string $stateCode = null, ?string $locality = null, ?string $taxId = null, ?PublicFilingFrequencyEnum $filingFrequency = null, ?LocalDate $registrationDate = null, ?string $registrationEmail = null, ?string $iorNumber = null, ?string $comment = null, ?string $requestId = null, string $registrationImportType = 'DIRECT_REQUEST', ?bool $isApproaching = false, ?bool $vda = false, ?bool $autoRegistered = false, ?bool $isPreCollecting = false)
     {
         $this->countryCode = $countryCode;
         $this->publicTaxTypeEnum = $publicTaxTypeEnum;
         $this->stateCode = $stateCode;
+        $this->locality = $locality;
+        $this->taxId = $taxId;
         $this->filingFrequency = $filingFrequency;
         $this->registrationDate = $registrationDate;
         $this->registrationEmail = $registrationEmail;

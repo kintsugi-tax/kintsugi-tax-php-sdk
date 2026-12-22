@@ -1,9 +1,9 @@
-speakeasyVersion: 1.814.7
+speakeasyVersion: 1.814.8
 sources:
     kintsugi-overlay:
         sourceNamespace: kintsugi-overlay
-        sourceRevisionDigest: sha256:710575f67c09938165f4cb164454a9ed393432b6f57c187b039f90ac0e03481f
-        sourceBlobDigest: sha256:a7a76ab7a3e36e21d3cb9821b68d2077c07157c2f394192c477aa85b32a0a548
+        sourceRevisionDigest: sha256:0f35638f3560c351b052e3e68108cf6f038854dc30fb005e4132641f1786f6ef
+        sourceBlobDigest: sha256:640f281544cf00157b10523888432da61a2376e6bbf7feff71a9e12068acf226
         tags:
             - latest
             - 1.0.0
@@ -11,10 +11,10 @@ targets:
     php:
         source: kintsugi-overlay
         sourceNamespace: kintsugi-overlay
-        sourceRevisionDigest: sha256:710575f67c09938165f4cb164454a9ed393432b6f57c187b039f90ac0e03481f
-        sourceBlobDigest: sha256:a7a76ab7a3e36e21d3cb9821b68d2077c07157c2f394192c477aa85b32a0a548
+        sourceRevisionDigest: sha256:0f35638f3560c351b052e3e68108cf6f038854dc30fb005e4132641f1786f6ef
+        sourceBlobDigest: sha256:640f281544cf00157b10523888432da61a2376e6bbf7feff71a9e12068acf226
         codeSamplesNamespace: kintsugi-overlay-php-code-samples
-        codeSamplesRevisionDigest: sha256:ee2f0f882744db077d8a5b515cb76c7bd75d784dbe8b3a4d1fe8a08190bc601d
+        codeSamplesRevisionDigest: sha256:e3c57e6fa50ca1415984fab137c9009edf206c5e394b819bc725b4d0c669955e
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

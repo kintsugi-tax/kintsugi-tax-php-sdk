@@ -9,11 +9,11 @@ declare(strict_types=1);
 namespace KintsugiTax\SDK\Models\Tenanted;
 
 
-/** OssDestinationCountry - VAT owed to one EU destination country. */
+/** OssDestinationCountry - VAT owed to one EU destination country, or to one rate line of it on an IOSS return. */
 class OssDestinationCountry
 {
     /**
-     * ISO 3166-1 alpha-2 country code of the destination country, such as `US`, `CA` or `GB`.
+     * ISO 3166-1 alpha-2 country code of the EU destination country, such as `DE` or `FR`.
      *
      * @var string $countryCode
      */

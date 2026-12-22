@@ -54,19 +54,30 @@ class CustomerTaxRegistration
     public bool $isValid;
 
     /**
+     * Where the tax id is in its check with the tax authority. `unable_to_check` means the authority could not answer. `null` when Kintsugi does not check this organization's tax ids, or has not started. It does not change tax.
+     *
+     * @var ?\KintsugiTax\SDK\Models\Tenanted\PublicTaxIdValidationStatusEnum $validationStatus
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('validationStatus')]
+    #[\Speakeasy\Serializer\Annotation\Type('\KintsugiTax\SDK\Models\Tenanted\PublicTaxIdValidationStatusEnum|null')]
+    public ?PublicTaxIdValidationStatusEnum $validationStatus;
+
+    /**
      * @param  string  $id
      * @param  string  $countryCode
      * @param  \KintsugiTax\SDK\Models\Tenanted\PublicCustomerTaxTypeEnum  $publicCustomerTaxTypeEnum
      * @param  string  $taxId
      * @param  bool  $isValid
+     * @param  ?\KintsugiTax\SDK\Models\Tenanted\PublicTaxIdValidationStatusEnum  $validationStatus
      * @phpstan-pure
      */
-    public function __construct(string $id, string $countryCode, PublicCustomerTaxTypeEnum $publicCustomerTaxTypeEnum, string $taxId, bool $isValid)
+    public function __construct(string $id, string $countryCode, PublicCustomerTaxTypeEnum $publicCustomerTaxTypeEnum, string $taxId, bool $isValid, ?PublicTaxIdValidationStatusEnum $validationStatus = null)
     {
         $this->id = $id;
         $this->countryCode = $countryCode;
         $this->publicCustomerTaxTypeEnum = $publicCustomerTaxTypeEnum;
         $this->taxId = $taxId;
         $this->isValid = $isValid;
+        $this->validationStatus = $validationStatus;
     }
 }
