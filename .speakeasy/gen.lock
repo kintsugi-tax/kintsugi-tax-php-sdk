@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: fdb4bdf9-63b7-4d28-815c-b04a56c0369b
 management:
-  docChecksum: 8541cf16f2cfd44b6791bff182d276ff
+  docChecksum: 727b5304a09ec86d6a34cda0dce5cd9d
   docVersion: 1.0.0
-  speakeasyVersion: 1.814.7
-  generationVersion: 2.973.8
-  releaseVersion: 0.9.0
-  configChecksum: bcbec7978a04ce34d49e31ae719ecb0d
+  speakeasyVersion: 1.814.8
+  generationVersion: 2.973.9
+  releaseVersion: 0.9.1
+  configChecksum: d9ef5e7d1c98dbe8bed853bca4784d32
   repoURL: https://github.com/kintsugi-tax/kintsugi-tax-php-sdk.git
   installationURL: https://github.com/kintsugi-tax/kintsugi-tax-php-sdk.git
   published: true
 persistentEdits:
-  generation_id: f7a93531-039c-481e-9129-d90c28e11944
-  pristine_commit_hash: eb732e056d64780f9206f4e15c62b4e01202eeba
-  pristine_tree_hash: 900b155f682fae3365495908651c75be444b07d9
+  generation_id: 7e540c65-0ccb-42af-ba63-a6ad9a6ceab9
+  pristine_commit_hash: 55f8fdb3798a0d2fcf2724dbae20487227667be6
+  pristine_tree_hash: 80d22948569a9f49b1d0b15bbed418849d052368
 features:
   php:
     constsAndDefaults: 0.2.2
@@ -765,8 +765,8 @@ trackedFiles:
     pristine_git_object: 2d160d2eb6c90afd53fbf4ae3940d87b691d3780
   docs/Models/Operations/ListCustomersCustomersGetRequest.md:
     id: 9408948da41f
-    last_write_checksum: sha1:e32e73d519a5d2bf39f1f5fc5bd0f0c1dce04159
-    pristine_git_object: b1ee075a3a277922b0d53c89d558922203e70d43
+    last_write_checksum: sha1:4d280200c0a2f1b1f7043bce18db1e828989c067
+    pristine_git_object: e321b90126b20d476e45fa6ea40216ca8f2e0c67
   docs/Models/Operations/ListCustomersCustomersGetResponse.md:
     id: b78ecb1df776
     last_write_checksum: sha1:9b60a542a9f865499e473ebb8449fb22be8fe64b
@@ -1425,8 +1425,8 @@ trackedFiles:
     pristine_git_object: 7052515c7357a1e1c00d08802cf79a7bcd8f7437
   docs/Models/Tenanted/CustomerTaxRegistration.md:
     id: c10870cded00
-    last_write_checksum: sha1:52363f3ec266d7c8d3ae33aa7cbae0ce7ef83815
-    pristine_git_object: ea0e36622ae9b5be4af04af0499278ee764dc33c
+    last_write_checksum: sha1:ed6fe359cfd78a292a0c414974072424a05fdb17
+    pristine_git_object: 3cd174a1b543b410d06f56104dd581ff4bdccdc6
   docs/Models/Tenanted/CustomerTaxRegistrationUpsert.md:
     id: 33b673ddaf5e
     last_write_checksum: sha1:2ac070f38854d09c5f740064dab134bd2dcf2317
@@ -1533,8 +1533,8 @@ trackedFiles:
     pristine_git_object: 5abfae7bb7b5a59b51c53e2c3486e32efb2dc028
   docs/Models/Tenanted/Filing.md:
     id: 32535898dd63
-    last_write_checksum: sha1:3ce0270c9eee7d5d20ccb1075c0ae941118b91a3
-    pristine_git_object: 325ddc873c5fdfb91c9709a4cedfda70c3c47bc9
+    last_write_checksum: sha1:86cafab515aa1895a1f9ec465d5f83019aa53e47
+    pristine_git_object: f164f74cb95169f2acfafaab3fdce7294dd52b53
   docs/Models/Tenanted/FilingApproveRequest.md:
     id: adf60425c470
     last_write_checksum: sha1:efcbc70947777fe009eb4b0a2bd1dfd964c6e482
@@ -1901,8 +1901,8 @@ trackedFiles:
     pristine_git_object: bb3f73d2615d5332a407a5019a53f53af64407e7
   docs/Models/Tenanted/OssDestinationCountry.md:
     id: b70981b423ab
-    last_write_checksum: sha1:a9557db8a7457e0a9bbc73544e0d9c58664b4a29
-    pristine_git_object: c23f91e26875f7b96b5f7102e3ee4770732621c2
+    last_write_checksum: sha1:0e21e527dad368398aa02ba22efc3099400605a4
+    pristine_git_object: e89687da6f4ce26883fa84f7f66c3e3408d409dd
   docs/Models/Tenanted/OssRegistrationCreate.md:
     id: 4b66af0a0b10
     last_write_checksum: sha1:b75af37547114d25e681a1cd79f7fb4feb52045e
@@ -2247,6 +2247,10 @@ trackedFiles:
     id: 632e7f5a7cd5
     last_write_checksum: sha1:3fa3d5a780a819339e92108676e04e08a6746d1c
     pristine_git_object: a343f6bae4e05fc2516a839ff6c5d6c09d012fbd
+  docs/Models/Tenanted/PublicTaxIdValidationStatusEnum.md:
+    id: 944c06c56ce4
+    last_write_checksum: sha1:9d426d252d7d9a17b6609e64b1b2e3af727a23d8
+    pristine_git_object: 85ce30eb66666d46fd38cbf7f62d25c215bf9ab8
   docs/Models/Tenanted/PublicTaxLiabilitySourceEnum.md:
     id: 16d5ea2a393f
     last_write_checksum: sha1:f8a5ba207bc59c4dcc146b98ac66ded1cc025b88
@@ -2333,8 +2337,8 @@ trackedFiles:
     pristine_git_object: 79213593793d8cbdaefa59e3275f546ef122a187
   docs/Models/Tenanted/RegistrationRegisterRequest.md:
     id: 375dd1945796
-    last_write_checksum: sha1:e2d565422224a773b47199c7fa1096c296ea2b86
-    pristine_git_object: fb5c741309b4a53e43d15744c0de431b2c114867
+    last_write_checksum: sha1:7b48cda89f0b87d5982dafec88c41cbbbf160023
+    pristine_git_object: 4e8b781a139d16ccec1a1785720d02a6d3af9302
   docs/Models/Tenanted/RegistrationUpdate.md:
     id: 7563724e8e01
     last_write_checksum: sha1:e4673ed3593dbb08f692e63b2f16fa46053fccc1
@@ -2537,12 +2541,16 @@ trackedFiles:
     pristine_git_object: 169cd978fb014af5b9b13ea5283ec12ce7601013
   docs/Models/Tenanted/VatReport.md:
     id: 41e1d3d1f5d9
-    last_write_checksum: sha1:1ef5ba96a7e4b4e3cf8cd6f6b8cf37c87a8e90cf
-    pristine_git_object: 3d96e72295667f10ff9975dbf62ac3287012418e
+    last_write_checksum: sha1:9160564b694d8efb6b04f0c932bccdccce350155
+    pristine_git_object: 9c4a00a44ad476f0c8fa0141e0bbe460492a32ae
   docs/Models/Tenanted/VatReturnBox.md:
     id: 69fdb26318e1
-    last_write_checksum: sha1:b9a68fdba0a457e09d5a8e3957dfa850436fdaf0
-    pristine_git_object: efcb33ee9be35c6db8645ff1ce0548996bef6376
+    last_write_checksum: sha1:4b7e5d64d05594f983a72f2e82260babcccdffdf
+    pristine_git_object: 73e44f75eafa28816ee6e22aca9b1361bb2b57d2
+  docs/Models/Tenanted/VatReturnBoxColumn.md:
+    id: 5955bbb03c3e
+    last_write_checksum: sha1:9ac8b7cdce475dd116498a17dbfc86b0a83b88a2
+    pristine_git_object: 960ff3951985a92c0f8608bd13a9b36ac2e66fe3
   docs/Models/Tenanted/VatReturnSection.md:
     id: 2ead97d1de7d
     last_write_checksum: sha1:5d9c88724e63d5840740d4714451b30fca4fd47f
@@ -4285,8 +4293,8 @@ trackedFiles:
     pristine_git_object: 570dde2cccfa87515c8a3cdada8fe39790163864
   docs/sdks/tenantedcustomers/README.md:
     id: e675e889822a
-    last_write_checksum: sha1:1ed0efbf4f851aa2ca3d068e37714d57c30c2be3
-    pristine_git_object: d5c472d1c9f28a645733961489e40d64dcd828fe
+    last_write_checksum: sha1:f20c8120c131ccbf97ec74144e4298bdc731042a
+    pristine_git_object: cbd3ce23b6745fc2fef847b3a97cae4bd116c761
   docs/sdks/tenantedexemptions/README.md:
     id: eac64480eff9
     last_write_checksum: sha1:be0750e4a555f04cb3dcd8e4cf22f00f090432f0
@@ -4305,8 +4313,8 @@ trackedFiles:
     pristine_git_object: 48abfd0c2f70149ba4892d4e421ca3dcae1164e3
   docs/sdks/tenantedregistrations/README.md:
     id: f8582a28972d
-    last_write_checksum: sha1:efe51d82c501b64d624f5cc1788ef04d9199136f
-    pristine_git_object: a39d4aaf71c14006352d33f9c80ae059de802ab9
+    last_write_checksum: sha1:6f8fefe9f9d79112657c85887edafb90a2e985f9
+    pristine_git_object: fd4add0b6670f16690f68c2290815af7445b5023
   docs/sdks/tenantedtransactions/README.md:
     id: 8e9e20aac676
     last_write_checksum: sha1:760fbd5c9b0c1a5fa4f6061b1aceae1c27acbfa3
@@ -5141,8 +5149,8 @@ trackedFiles:
     pristine_git_object: f71b46d0773b92cfd12b31b3a2e580d85abc619b
   src/Models/Operations/ListCustomersCustomersGetRequest.php:
     id: 1c1ecb57a0c6
-    last_write_checksum: sha1:567a4ffe637faeace7dd2a31aa97bf30dd427027
-    pristine_git_object: 273d987a5df6af5b5ae1489db3ece7851e01df11
+    last_write_checksum: sha1:42c514da99289baaede46d500ae40543b54f327a
+    pristine_git_object: 37b29c2a1c3e4f1cc55a0b97149cd4121f8f505c
   src/Models/Operations/ListCustomersCustomersGetResponse.php:
     id: 194f73577b20
     last_write_checksum: sha1:a2c41ff067d176d45a46863f7a25650984eb6503
@@ -5789,8 +5797,8 @@ trackedFiles:
     pristine_git_object: 455a11a59b6ce516cb73fe7b5f35e2f4405581bb
   src/Models/Tenanted/CustomerTaxRegistration.php:
     id: 798be0f4ad62
-    last_write_checksum: sha1:ebdb953ef5e60871be3accd347f7743ec6ad9555
-    pristine_git_object: 12a72e445d21dccf39d950147159ceb397af3a44
+    last_write_checksum: sha1:6147fa3f3fdef037ee3abcc885f3c57d55763421
+    pristine_git_object: f336ff03751b37a4bfc13e06ef04469398f13562
   src/Models/Tenanted/CustomerTaxRegistrationUpsert.php:
     id: d52659cc970b
     last_write_checksum: sha1:fb436875ad1fb2286200ab2916052c866715b8d9
@@ -5901,8 +5909,8 @@ trackedFiles:
     pristine_git_object: 306030ba996a1a9a1f8a1c9c9261ffec5174c38c
   src/Models/Tenanted/Filing.php:
     id: a61e499313f7
-    last_write_checksum: sha1:70ade3c64ae1656516f4543f85777e535fb2e23d
-    pristine_git_object: 13a855ba92a8a9b6cd7af32d906b2cb1c9465765
+    last_write_checksum: sha1:3b63574475585bf3818672b3b4b436859980b1ee
+    pristine_git_object: a71d9bc84b48460772264bf2fbf59d0e2c1e504c
   src/Models/Tenanted/FilingApproveRequest.php:
     id: 833b5972ebae
     last_write_checksum: sha1:78c37bfe37d74d0f6e2e02c348a7bf2e81068850
@@ -6265,8 +6273,8 @@ trackedFiles:
     pristine_git_object: b125539ff82d852190b8b5f93442dd5400f79601
   src/Models/Tenanted/OssDestinationCountry.php:
     id: 155377aa26da
-    last_write_checksum: sha1:e9c3e1dad56e4f7e2ccfb13226afc2a8f5790d54
-    pristine_git_object: 57e0fdfd283123c7f92ff215361789d767c92fee
+    last_write_checksum: sha1:483d04053bef294293b99f84e2f4c88310e60cf3
+    pristine_git_object: 4e622200846a3a38f075ac0f40890e97d3e1647c
   src/Models/Tenanted/OssRegistrationCreate.php:
     id: 85099a820a81
     last_write_checksum: sha1:7c3e0009555224f387b2ebaa4d422c08db6afa4d
@@ -6611,6 +6619,10 @@ trackedFiles:
     id: 1c33ec1d7929
     last_write_checksum: sha1:136dfe40dd91ecd701fd05fdfa2995869f4f1257
     pristine_git_object: 9df3bc45e450e798bfaddf0c863ca4a988a66de5
+  src/Models/Tenanted/PublicTaxIdValidationStatusEnum.php:
+    id: 83abcdaceabc
+    last_write_checksum: sha1:0f83cdd53dcf15171aa6a775c79762d6866a094a
+    pristine_git_object: e52d355e06765d3440797b4622cabeb70f515cc6
   src/Models/Tenanted/PublicTaxLiabilitySourceEnum.php:
     id: 89e96811c0b3
     last_write_checksum: sha1:0a5d601bb79dbf42f34b9bc1c7a687c243314117
@@ -6697,8 +6709,8 @@ trackedFiles:
     pristine_git_object: 2d409275e1c572e8252a1f3126d10c4f435015f5
   src/Models/Tenanted/RegistrationRegisterRequest.php:
     id: 12a3e852d729
-    last_write_checksum: sha1:d31235d2ca160a6f4f36de79c171b634b756c350
-    pristine_git_object: 8182405da92f3c9465362f2a9d63fdad0579ca4a
+    last_write_checksum: sha1:5c36bff8c22a2fbdcb6cae3c47b585ee4c1946ac
+    pristine_git_object: d225cb7b0acce8f09e6c2f31803a58b0978ad250
   src/Models/Tenanted/RegistrationUpdate.php:
     id: 4ed9b249e99a
     last_write_checksum: sha1:e1eb0fa9e0be384407d7ae6d699bc7e048bb072a
@@ -6901,12 +6913,16 @@ trackedFiles:
     pristine_git_object: 820569e2e08429e5fb9f512ea8b87b9b2ccf1118
   src/Models/Tenanted/VatReport.php:
     id: e791879432dd
-    last_write_checksum: sha1:1209cca863fd88d5cf3050e0e174e6e2fef99cb3
-    pristine_git_object: e90666e141b93d283953b71f38203d8deb81a284
+    last_write_checksum: sha1:0185c3091c82a88ab7ef642cdb0d009438d93f5f
+    pristine_git_object: 00c270e44826bc39f60907da7ece4d7202a0ae4a
   src/Models/Tenanted/VatReturnBox.php:
     id: be225bc9b85a
-    last_write_checksum: sha1:bfb87cea85f8efc8ce6bc045cb6090e4aba61a0e
-    pristine_git_object: 25571c0b94979a2223ddf413e2497ae248f88c8b
+    last_write_checksum: sha1:e785a08c149c5b2514c77f360b8ada4343f15e40
+    pristine_git_object: fa1b60485a9329b4f2f56fe5c0b5cc02cb92f0a3
+  src/Models/Tenanted/VatReturnBoxColumn.php:
+    id: 48400b8c3702
+    last_write_checksum: sha1:54dc9d174b53f93e791b8083674727d7afa58135
+    pristine_git_object: c258af1022f0bcf504b9f38538fcc8f65012c256
   src/Models/Tenanted/VatReturnSection.php:
     id: 0fd15db20128
     last_write_checksum: sha1:1afa1e413c7ee2ec506be60200f72bdb43735191
@@ -8161,8 +8177,8 @@ trackedFiles:
     pristine_git_object: 3430b11b46e3470296396913e7072819b67c6f12
   src/SDKConfiguration.php:
     id: 9d60ab0bec0b
-    last_write_checksum: sha1:e59c07a9415c426661bc3304d63703dac4d422bd
-    pristine_git_object: 88ebbda99c62cb3e49af391a084bfd44fc683126
+    last_write_checksum: sha1:105eda587455825cf81acd9a936d8318c33eca13
+    pristine_git_object: 502d354af2af964a89b7d377d7f9728eb82ac4e4
   src/TaxEstimation.php:
     id: 354ef25b2b16
     last_write_checksum: sha1:cfce4f3307b5adbb5762e77bb7627ea917aa08a8
@@ -8201,8 +8217,8 @@ trackedFiles:
     pristine_git_object: c086efdcb1d1de87167fc18e3771ec31c6196495
   src/TenantedRegistrations.php:
     id: 11c9ca52afb5
-    last_write_checksum: sha1:b036ff6762341ff0a61fc76abc2f51b9e3691847
-    pristine_git_object: 44cad068d79f0bd8eade11350e542cfc16239557
+    last_write_checksum: sha1:afd0c5bd32555f1538906cead4d2a0fb55d8d215
+    pristine_git_object: c86225966129df49a2560850f2b6ff9b962528be
   src/TenantedTransactions.php:
     id: 11e13fc7fba5
     last_write_checksum: sha1:078e4a64d4ed363daa03b9ef8e8adc78af8b76ee
@@ -10487,7 +10503,7 @@ examples:
         application/json: {"externalId": "cust-1001", "name": "Acme Corp", "source": "API", "taxRegistrations": [{"countryCode": "CA", "taxType": "unknown", "taxId": "123456789RT0001"}], "street1": "", "street2": "", "city": "", "county": "", "state": "CA", "postalCode": "94105", "countryCode": "US"}
       responses:
         "200":
-          application/json: {"id": "<id>", "organizationId": "<id>", "name": "", "companyName": "", "email": "", "phone": "", "status": "ACTIVE", "addressStatus": "VERIFIED", "reseller": false, "source": "API", "street1": "", "street2": "", "city": "", "county": "", "state": "CA", "postalCode": "94105", "countryCode": "US", "taxRegistrations": [{"id": "<id>", "countryCode": "CA", "taxType": "gst_hst", "taxId": "<id>", "isValid": true}]}
+          application/json: {"id": "<id>", "organizationId": "<id>", "name": "", "companyName": "", "email": "", "phone": "", "status": "ACTIVE", "addressStatus": "VERIFIED", "reseller": false, "source": "API", "street1": "", "street2": "", "city": "", "county": "", "state": "CA", "postalCode": "94105", "countryCode": "US", "taxRegistrations": [{"id": "<id>", "countryCode": "CA", "taxType": "gst_hst", "taxId": "<id>", "isValid": true, "validationStatus": "valid"}]}
         "400":
           application/json: {"code": "white_label_host_mismatch", "message": "The requested resource was not found.", "requestId": "req_8f3k2mNpQr7Ls", "errors": [{"field": "lineItems[0].taxDate", "code": "invalid_type", "message": "This field is required."}]}
     default:
@@ -10502,7 +10518,7 @@ examples:
         application/json: {"externalId": "cust-1001", "name": "Acme Corp", "source": "API", "taxRegistrations": [{"countryCode": "CA", "taxType": "unknown", "taxId": "123456789RT0001"}], "street1": "", "street2": "", "city": "", "county": "", "state": "CA", "postalCode": "94105", "countryCode": "US"}
       responses:
         "200":
-          application/json: {"id": "<id>", "organizationId": "<id>", "name": "", "companyName": "", "email": "", "phone": "", "status": "ACTIVE", "addressStatus": "VERIFIED", "reseller": false, "source": "API", "street1": "", "street2": "", "city": "", "county": "", "state": "CA", "postalCode": "94105", "countryCode": "US", "taxRegistrations": [{"id": "<id>", "countryCode": "CA", "taxType": "gst_hst", "taxId": "<id>", "isValid": true}]}
+          application/json: {"id": "<id>", "organizationId": "<id>", "name": "", "companyName": "", "email": "", "phone": "", "status": "ACTIVE", "addressStatus": "VERIFIED", "reseller": false, "source": "API", "street1": "", "street2": "", "city": "", "county": "", "state": "CA", "postalCode": "94105", "countryCode": "US", "taxRegistrations": [{"id": "<id>", "countryCode": "CA", "taxType": "gst_hst", "taxId": "<id>", "isValid": true, "validationStatus": "valid"}]}
         "400":
           application/json: {"code": "white_label_host_mismatch", "message": "The requested resource was not found.", "requestId": "req_8f3k2mNpQr7Ls", "errors": [{"field": "lineItems[0].taxDate", "code": "invalid_type", "message": "This field is required."}]}
   list_customers_customers_get:
@@ -10513,6 +10529,7 @@ examples:
           state: "CA,NY"
           source: "SHOPIFY,API"
           limit: 50
+          taxIdValidationStatus: "invalid,unable_to_check"
         header:
           Api-Version: "2026-12-12"
           Organization-Id: "orgn_12345"
@@ -10521,7 +10538,7 @@ examples:
           Entity-Source: "QUICKBOOKS"
       responses:
         "200":
-          application/json: {"items": [{"id": "<id>", "organizationId": "<id>", "name": "", "companyName": "", "email": "", "phone": "", "status": "ARCHIVED", "addressStatus": "PARTIALLY_VERIFIED", "reseller": false, "source": "API", "street1": "", "street2": "", "city": "", "county": "", "state": "CA", "postalCode": "94105", "countryCode": "US", "taxRegistrations": [{"id": "<id>", "countryCode": "CA", "taxType": "pst", "taxId": "<id>", "isValid": true}]}], "hasMore": false, "hasPrevious": false}
+          application/json: {"items": [{"id": "<id>", "organizationId": "<id>", "name": "", "companyName": "", "email": "", "phone": "", "status": "ARCHIVED", "addressStatus": "PARTIALLY_VERIFIED", "reseller": false, "source": "API", "street1": "", "street2": "", "city": "", "county": "", "state": "CA", "postalCode": "94105", "countryCode": "US", "taxRegistrations": [{"id": "<id>", "countryCode": "CA", "taxType": "pst", "taxId": "<id>", "isValid": true, "validationStatus": "valid"}]}], "hasMore": false, "hasPrevious": false}
         "400":
           application/json: {"code": "white_label_host_mismatch", "message": "The requested resource was not found.", "requestId": "req_8f3k2mNpQr7Ls", "errors": [{"field": "lineItems[0].taxDate", "code": "invalid_type", "message": "This field is required."}]}
     speakeasy-default-list-customers-customers-get:
@@ -10531,6 +10548,7 @@ examples:
           state: "CA,NY"
           source: "SHOPIFY,API"
           limit: 50
+          taxIdValidationStatus: "invalid,unable_to_check"
         header:
           Api-Version: "2026-12-12"
           Organization-Id: "orgn_12345"
@@ -10539,7 +10557,7 @@ examples:
           Entity-Source: "QUICKBOOKS"
       responses:
         "200":
-          application/json: {"items": [{"id": "<id>", "organizationId": "<id>", "name": "", "companyName": "", "email": "", "phone": "", "status": "ARCHIVED", "addressStatus": "PARTIALLY_VERIFIED", "reseller": false, "source": "API", "street1": "", "street2": "", "city": "", "county": "", "state": "CA", "postalCode": "94105", "countryCode": "US", "taxRegistrations": [{"id": "<id>", "countryCode": "CA", "taxType": "pst", "taxId": "<id>", "isValid": true}]}], "hasMore": false, "hasPrevious": false}
+          application/json: {"items": [{"id": "<id>", "organizationId": "<id>", "name": "", "companyName": "", "email": "", "phone": "", "status": "ARCHIVED", "addressStatus": "PARTIALLY_VERIFIED", "reseller": false, "source": "API", "street1": "", "street2": "", "city": "", "county": "", "state": "CA", "postalCode": "94105", "countryCode": "US", "taxRegistrations": [{"id": "<id>", "countryCode": "CA", "taxType": "pst", "taxId": "<id>", "isValid": true, "validationStatus": "valid"}]}], "hasMore": false, "hasPrevious": false}
         "400":
           application/json: {"code": "white_label_host_mismatch", "message": "The requested resource was not found.", "requestId": "req_8f3k2mNpQr7Ls", "errors": [{"field": "lineItems[0].taxDate", "code": "invalid_type", "message": "This field is required."}]}
   get_customer_customers__customer_id__get:
@@ -10555,7 +10573,7 @@ examples:
           Entity-Source: "QUICKBOOKS"
       responses:
         "200":
-          application/json: {"id": "<id>", "organizationId": "<id>", "name": "", "companyName": "", "email": "", "phone": "", "status": "ARCHIVED", "addressStatus": "INVALID", "reseller": false, "source": "API", "street1": "", "street2": "", "city": "", "county": "", "state": "CA", "postalCode": "94105", "countryCode": "US", "taxRegistrations": [{"id": "<id>", "countryCode": "CA", "taxType": "hst", "taxId": "<id>", "isValid": false}]}
+          application/json: {"id": "<id>", "organizationId": "<id>", "name": "", "companyName": "", "email": "", "phone": "", "status": "ARCHIVED", "addressStatus": "INVALID", "reseller": false, "source": "API", "street1": "", "street2": "", "city": "", "county": "", "state": "CA", "postalCode": "94105", "countryCode": "US", "taxRegistrations": [{"id": "<id>", "countryCode": "CA", "taxType": "hst", "taxId": "<id>", "isValid": false, "validationStatus": "valid"}]}
         "400":
           application/json: {"code": "bank_mandate_not_required", "message": "The requested resource was not found.", "requestId": "req_8f3k2mNpQr7Ls", "errors": []}
     speakeasy-default-get-customer-customers-customer-id-get:
@@ -10570,7 +10588,7 @@ examples:
           Entity-Source: "QUICKBOOKS"
       responses:
         "200":
-          application/json: {"id": "<id>", "organizationId": "<id>", "name": "", "companyName": "", "email": "", "phone": "", "status": "ARCHIVED", "addressStatus": "INVALID", "reseller": false, "source": "API", "street1": "", "street2": "", "city": "", "county": "", "state": "CA", "postalCode": "94105", "countryCode": "US", "taxRegistrations": [{"id": "<id>", "countryCode": "CA", "taxType": "hst", "taxId": "<id>", "isValid": false}]}
+          application/json: {"id": "<id>", "organizationId": "<id>", "name": "", "companyName": "", "email": "", "phone": "", "status": "ARCHIVED", "addressStatus": "INVALID", "reseller": false, "source": "API", "street1": "", "street2": "", "city": "", "county": "", "state": "CA", "postalCode": "94105", "countryCode": "US", "taxRegistrations": [{"id": "<id>", "countryCode": "CA", "taxType": "hst", "taxId": "<id>", "isValid": false, "validationStatus": "valid"}]}
         "400":
           application/json: {"code": "bank_mandate_not_required", "message": "The requested resource was not found.", "requestId": "req_8f3k2mNpQr7Ls", "errors": []}
   update_customer_customers__customer_id__patch:
@@ -10588,7 +10606,7 @@ examples:
         application/json: {"countryCode": "US", "taxRegistrations": [{"countryCode": "CA", "taxType": "pst", "taxId": "123456789RT0001"}]}
       responses:
         "200":
-          application/json: {"id": "<id>", "organizationId": "<id>", "name": "", "companyName": "", "email": "", "phone": "", "status": "ACTIVE", "addressStatus": "UNVERIFIED", "reseller": false, "source": "API", "street1": "", "street2": "", "city": "", "county": "", "state": "CA", "postalCode": "94105", "countryCode": "US", "taxRegistrations": [{"id": "<id>", "countryCode": "CA", "taxType": "gst_hst", "taxId": "<id>", "isValid": false}]}
+          application/json: {"id": "<id>", "organizationId": "<id>", "name": "", "companyName": "", "email": "", "phone": "", "status": "ACTIVE", "addressStatus": "UNVERIFIED", "reseller": false, "source": "API", "street1": "", "street2": "", "city": "", "county": "", "state": "CA", "postalCode": "94105", "countryCode": "US", "taxRegistrations": [{"id": "<id>", "countryCode": "CA", "taxType": "gst_hst", "taxId": "<id>", "isValid": false, "validationStatus": "valid"}]}
         "400":
           application/json: {"code": "multiple_credentials", "message": "The requested resource was not found.", "requestId": "req_8f3k2mNpQr7Ls", "errors": []}
     default:
@@ -10605,7 +10623,7 @@ examples:
         application/json: {"countryCode": "US", "taxRegistrations": [{"countryCode": "CA", "taxType": "pst", "taxId": "123456789RT0001"}]}
       responses:
         "200":
-          application/json: {"id": "<id>", "organizationId": "<id>", "name": "", "companyName": "", "email": "", "phone": "", "status": "ACTIVE", "addressStatus": "UNVERIFIED", "reseller": false, "source": "API", "street1": "", "street2": "", "city": "", "county": "", "state": "CA", "postalCode": "94105", "countryCode": "US", "taxRegistrations": [{"id": "<id>", "countryCode": "CA", "taxType": "gst_hst", "taxId": "<id>", "isValid": false}]}
+          application/json: {"id": "<id>", "organizationId": "<id>", "name": "", "companyName": "", "email": "", "phone": "", "status": "ACTIVE", "addressStatus": "UNVERIFIED", "reseller": false, "source": "API", "street1": "", "street2": "", "city": "", "county": "", "state": "CA", "postalCode": "94105", "countryCode": "US", "taxRegistrations": [{"id": "<id>", "countryCode": "CA", "taxType": "gst_hst", "taxId": "<id>", "isValid": false, "validationStatus": "valid"}]}
         "400":
           application/json: {"code": "multiple_credentials", "message": "The requested resource was not found.", "requestId": "req_8f3k2mNpQr7Ls", "errors": []}
   archive_customer_customers__customer_id__delete:
@@ -10650,7 +10668,7 @@ examples:
         application/json: {"taxId": "123456789RT0001", "countryCode": "CA", "taxType": "gst_hst"}
       responses:
         "200":
-          application/json: {"id": "<id>", "countryCode": "CA", "taxType": "gst_hst", "taxId": "<id>", "isValid": true}
+          application/json: {"id": "<id>", "countryCode": "CA", "taxType": "gst_hst", "taxId": "<id>", "isValid": true, "validationStatus": "valid"}
         "400":
           application/json: {"code": "white_label_host_not_found", "message": "The requested resource was not found.", "requestId": "req_8f3k2mNpQr7Ls", "errors": []}
     default:
@@ -10667,7 +10685,7 @@ examples:
         application/json: {"taxId": "123456789RT0001", "countryCode": "CA", "taxType": "gst_hst"}
       responses:
         "200":
-          application/json: {"id": "<id>", "countryCode": "CA", "taxType": "gst_hst", "taxId": "<id>", "isValid": true}
+          application/json: {"id": "<id>", "countryCode": "CA", "taxType": "gst_hst", "taxId": "<id>", "isValid": true, "validationStatus": "valid"}
         "400":
           application/json: {"code": "white_label_host_not_found", "message": "The requested resource was not found.", "requestId": "req_8f3k2mNpQr7Ls", "errors": []}
   create_exemption_request_exemption_requests_post:
@@ -12761,7 +12779,7 @@ examples:
         "503":
           application/json: {"code": "multiple_credentials", "message": "The requested resource was not found.", "requestId": "req_8f3k2mNpQr7Ls", "errors": []}
 examplesVersion: 1.0.2
-releaseNotes: "## Php SDK Changes:\n* `sdk->addressvalidation->search()`:  `response.[]` **Changed** (Breaking ⚠️)\n* `sdk->transactions->update()`: \n  *  `request.transactionUpdate` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk->transactions->get()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk->transactions->updateCreditNote()`:  `request.creditNoteCreate` **Changed** (Breaking ⚠️)\n* `sdk->transactions->createCreditNote()`: \n  *  `request.creditNoteCreate` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk->transactions->getByFilingId()`:  `response.[]` **Changed** (Breaking ⚠️)\n* `sdk->transactions->getByExternalId()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk->transactions->create()`: \n  *  `request.transactionPublicRequest` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk->transactions->list()`:  `response.items[]` **Changed** (Breaking ⚠️)\n* `sdk->taxestimation->estimate()`: \n  *  `request.transactionEstimatePublicRequest` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk->registrations->getOssCountriesForRegistrationV1RegistrationsRegistrationIdOssCountriesGet()`:  `response.[]` **Changed** (Breaking ⚠️)\n* `sdk->registrations->deregister()`: \n  *  `request.deregisterRegistrationRequest` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk->registrations->uploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk->registrations->update()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk->registrations->getById()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk->registrations->getJurisdictionSpecificFieldsV1RegistrationsJurisdictionSpecificFieldsGet()`:  `response.obligations[]` **Changed** (Breaking ⚠️)\n* `sdk->registrations->create()`: \n  *  `requestBody` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk->registrations->list()`:  `response.items[]` **Changed** (Breaking ⚠️)\n* `sdk->products->update()`: \n  *  `requestBody` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk->products->get()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk->products->createProductV1ProductsPost()`: \n  *  `request.productCreateManual` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk->products->getProductsV1ProductsGet()`:  `response.items[]` **Changed** (Breaking ⚠️)\n* `sdk->nexus->getNexusDetailsForIdV1NexusNexusIdGet()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk->nexus->updatePhysical()`: \n  *  `request.physicalNexusUpdate` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk->nexus->createPhysical()`: \n  *  `request.physicalNexusCreate` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk->nexus->listPhysical()`:  `response.items[]` **Changed** (Breaking ⚠️)\n* `sdk->nexus->list()`:  `response.union(Page_NexusResponse_)->items[]` **Changed** (Breaking ⚠️)\n* `sdk->filings->approveFilingV1FilingsFilingIdApprovePut()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk->filings->getById()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk->filings->getByRegistrationId()`:  `response.items[]` **Changed** (Breaking ⚠️)\n* `sdk->filings->createBackFilingRequestV1FilingsBackFilingRequestPost()`:  `response.createdFilings[]` **Changed** (Breaking ⚠️)\n* `sdk->filings->get()`:  `response.items[]` **Changed** (Breaking ⚠️)\n* `sdk->exemptions->attachments->get()`:  `response.[]` **Changed** (Breaking ⚠️)\n* `sdk->exemptions->uploadCertificate()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk->exemptions->getById()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk->exemptions->listPartialCertificateTypesV1ExemptionsPartialCertificateTypesGet()`:  `response.[]` **Changed** (Breaking ⚠️)\n* `sdk->exemptions->create()`: \n  *  `request.exemptionCreate` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk->exemptions->list()`:  `response.items[]` **Changed** (Breaking ⚠️)\n* `sdk->customer tax registration->upsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsPost()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk->customers->createTransaction()`: \n  *  `request.transactionCreate` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk->customers->getTransactions()`:  `response.union(Array<TransactionRead>)[]` **Changed** (Breaking ⚠️)\n* `sdk->customers->update()`: \n  *  `request.customerUpdate` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk->customers->getById()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk->customers->getByExternalId()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk->customers->create()`: \n  *  `request.customerCreate` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk->customers->list()`:  `response.items[]` **Changed** (Breaking ⚠️)\n* `sdk->tenanted->filings->getBackFilingTermsFilingsBackFilingTermsCurrentGet()`: **Added**\n* `sdk->tenanted->imports->ingestImportImportsImportIdIngestPost()`: **Added**\n* `sdk->tenanted->physicalNexus->listPhysicalNexusCategories()`: **Added**\n* `sdk->tenanted->physicalNexus->getPhysicalNexusPhysicalNexusPhysicalNexusIdGet()`: **Added**\n* `sdk->tenanted->physicalNexus->updatePhysicalNexusPhysicalNexusPhysicalNexusIdPatch()`: **Added**\n* `sdk->tenanted->physicalNexus->deletePhysicalNexusPhysicalNexusPhysicalNexusIdDelete()`: **Added**\n* `sdk->tenanted->products->createProductProductsPost()`: **Added**\n* `sdk->tenanted->products->listProductsProductsGet()`: **Added**\n* `sdk->tenanted->products->bulkApproveProductsProductsBulkApprovePost()`: **Added**\n* `sdk->tenanted->products->listProductCategoriesProductsCategoriesGet()`: **Added**\n* `sdk->tenanted->products->getProductProductsProductIdGet()`: **Added**\n* `sdk->tenanted->products->updateProductProductsProductIdPatch()`: **Added**\n* `sdk->tenanted->products->archiveProductProductsProductIdDelete()`: **Added**\n* `sdk->tenanted->registrations->getRegistrationJurisdictionFieldsRegistrationJurisdictionFieldsGet()`: **Added**\n* `sdk->tenanted->registrations->listRegistrationJurisdictionsRegistrationJurisdictionsGet()`: **Added**\n* `sdk->tenanted->registrations->listRegistrationsRegistrationsGet()`: **Added**\n* `sdk->tenanted->registrations->createRegistrationRegistrationsPost()`: **Added**\n* `sdk->tenanted->registrations->getRegistrationRegistrationsRegistrationIdGet()`: **Added**\n* `sdk->tenanted->registrations->updateRegistrationRegistrationsRegistrationIdPatch()`: **Added**\n* `sdk->tenanted->registrations->uploadRegistrationAttachmentRegistrationsRegistrationIdAttachmentsPost()`: **Added**\n* `sdk->tenanted->registrations->deregisterRegistrationRegistrationsRegistrationIdDeregisterPost()`: **Added**\n* `sdk->tenanted->registrations->listRegistrationOssCountriesRegistrationsRegistrationIdOssCountriesGet()`: **Added**\n* `sdk->tenanted->taxEstimations->createTaxEstimateTaxEstimationsPost()`: **Added**\n* `sdk->tenanted->transactions->createTransactionTransactionsPost()`: **Added**\n* `sdk->tenanted->transactions->listTransactionsTransactionsGet()`: **Added**\n* `sdk->tenanted->transactions->archiveTransactionTransactionsArchivePost()`: **Added**\n* `sdk->tenanted->transactions->listTransactionsByFilingTransactionsFilingsFilingIdGet()`: **Added**\n* `sdk->tenanted->transactions->getTransactionTransactionsTransactionIdGet()`: **Added**\n* `sdk->tenanted->transactions->updateTransactionTransactionsTransactionIdPut()`: **Added**\n* `sdk->tenanted->transactions->updateCreditNoteTransactionsTransactionIdPatch()`: **Added**\n* `sdk->tenanted->transactions->getRelatedTransactionsTransactionsTransactionIdRelatedGet()`: **Added**\n* `sdk->tenanted->transactions->setTransactionTaxOnlyTransactionsTransactionIdTaxOnlyPatch()`: **Added**\n* `sdk->tenanted->users->listUsersUsersGet()`: **Added**\n* `sdk->tenanted->physicalNexus->listPhysicalNexus()`: **Added**\n* `sdk->tenanted->organizations->listOrganizations()`: **Added**\n* `sdk->tenanted->organizations->patchOrganizationDetails()`: **Added**\n* `sdk->tenanted->organizations->getOrganizationDetails()`: **Added**\n* `sdk->tenanted->nexus->getNexusNexusNexusIdGet()`: **Added**\n* `sdk->tenanted->nexus->listNexus()`: **Added**\n* `sdk->tenanted->physicalNexus->createPhysicalNexus()`: **Added**\n* `sdk->tenanted->imports->getImportErrorFileImportsImportIdErrorFileGet()`: **Added**\n* `sdk->tenanted->imports->getImportImportsImportIdGet()`: **Added**\n* `sdk->tenanted->imports->validateImportImportsValidatePost()`: **Added**\n* `sdk->tenanted->imports->getImportTemplateImportsTemplateGet()`: **Added**\n* `sdk->tenanted->filings->getPaymentInstructionsFilingsFilingIdPaymentInstructionsGet()`: **Added**\n* `sdk->tenanted->filings->approveFilingFilingsFilingIdApprovePost()`: **Added**\n* `sdk->tenanted->filings->getFilingFilingsFilingIdGet()`: **Added**\n* `sdk->tenanted->filings->getFilingsSummaryFilingsSummaryGet()`: **Added**\n* `sdk->tenanted->addresses->suggestAddressesAddressesSuggestionsPost()`: **Added**\n* `sdk->tenanted->filings->getBackFilingRequestOptionsFilingsBackFilingRequestOptionsGet()`: **Added**\n* `sdk->tenanted->filings->createBackFilingRequestFilingsBackFilingRequestPost()`: **Added**\n* `sdk->tenanted->filings->listFilingsFilingsGet()`: **Added**\n* `sdk->tenanted->exemptions->downloadExemptionCertificateExemptionsExemptionIdCertificatesCertificateIdGet()`: **Added**\n* `sdk->tenanted->exemptions->uploadExemptionCertificateExemptionsExemptionIdCertificatesPost()`: **Added**\n* `sdk->tenanted->exemptions->archiveExemptionExemptionsExemptionIdDelete()`: **Added**\n* `sdk->tenanted->exemptions->updateExemptionExemptionsExemptionIdPatch()`: **Added**\n* `sdk->tenanted->exemptions->getExemptionExemptionsExemptionIdGet()`: **Added**\n* `sdk->tenanted->exemptions->listExemptionsExemptionsGet()`: **Added**\n* `sdk->tenanted->exemptions->createExemptionExemptionsPost()`: **Added**\n* `sdk->tenanted->exemptionRequests->resendExemptionRequestExemptionRequestsRequestIdResendPost()`: **Added**\n* `sdk->tenanted->exemptionRequests->listExemptionRequestCertificatesExemptionRequestsRequestIdCertificatesGet()`: **Added**\n* `sdk->tenanted->exemptionRequests->listExemptionRequestsExemptionRequestsGet()`: **Added**\n* `sdk->tenanted->exemptionRequests->createExemptionRequestExemptionRequestsPost()`: **Added**\n* `sdk->tenanted->customers->upsertCustomerTaxRegistrationCustomersCustomerIdTaxRegistrationsPost()`: **Added**\n* `sdk->tenanted->customers->archiveCustomerCustomersCustomerIdDelete()`: **Added**\n* `sdk->tenanted->customers->updateCustomerCustomersCustomerIdPatch()`: **Added**\n* `sdk->tenanted->customers->getCustomerCustomersCustomerIdGet()`: **Added**\n* `sdk->tenanted->customers->listCustomersCustomersGet()`: **Added**\n* `sdk->tenanted->customers->createCustomerCustomersPost()`: **Added**\n* `sdk->tenanted->credits->createCreditCreditsPost()`: **Added**\n* `sdk->tenanted->credits->listCreditsCreditsGet()`: **Added**\n* `sdk->tenanted->connections->enableTaxCollectionConnectionsConnIdEnableTaxCollectionPost()`: **Added**\n* `sdk->tenanted->connections->listConnectionsConnectionsGet()`: **Added**\n* `sdk->tenanted->attachments->listAttachmentsAttachmentsGet()`: **Added**\n* `sdk->tenanted->apiKeys->deleteApiKey()`: **Added**\n* `sdk->tenanted->apiKeys->updateApiKeyApiKeysApiKeyIdPatch()`: **Added**\n* `sdk->tenanted->apiKeys->createApiKey()`: **Added**\n* `sdk->tenanted->apiKeys->listApiKeysApiKeysGet()`: **Added**\n* `sdk->tenanted->addresses->validateAddressAddressesValidatePost()`: **Added**\n"
+releaseNotes: "## Php SDK Changes:\n* `sdk->tenanted->customers->createCustomerCustomersPost()`:  `response.taxRegistrations[]->validationStatus` **Added**\n* `sdk->tenanted->customers->listCustomersCustomersGet()`: \n  *  `request->taxIdValidationStatus` **Added**\n  *  `response.items[]->taxRegistrations[]->validationStatus` **Added**\n* `sdk->tenanted->customers->getCustomerCustomersCustomerIdGet()`:  `response.taxRegistrations[]->validationStatus` **Added**\n* `sdk->tenanted->customers->updateCustomerCustomersCustomerIdPatch()`:  `response.taxRegistrations[]->validationStatus` **Added**\n* `sdk->tenanted->customers->upsertCustomerTaxRegistrationCustomersCustomerIdTaxRegistrationsPost()`:  `response.validationStatus` **Added**\n* `sdk->tenanted->filings->listFilingsFilingsGet()`:  `response.items[]->preparedReturn->vatReport->sections[]->boxes[]` **Changed**\n* `sdk->tenanted->filings->createBackFilingRequestFilingsBackFilingRequestPost()`:  `response.created[]->preparedReturn->vatReport->sections[]->boxes[]` **Changed**\n* `sdk->tenanted->filings->getFilingFilingsFilingIdGet()`:  `response.preparedReturn->vatReport->sections[]->boxes[]` **Changed**\n* `sdk->tenanted->filings->approveFilingFilingsFilingIdApprovePost()`:  `response.preparedReturn->vatReport->sections[]->boxes[]` **Changed**\n* `sdk->tenanted->registrations->createRegistrationRegistrationsPost()`: \n  *  `request->requestBody->union(RegistrationRegisterRequest)` **Changed**\n"
 generatedFiles:
   - .gitattributes
   - USAGE.md

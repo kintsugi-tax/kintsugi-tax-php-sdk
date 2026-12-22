@@ -69,6 +69,14 @@ class ListCustomersCustomersGetRequest
     public ?string $connectionIdQueryParameter = null;
 
     /**
+     * Comma-separated tax id validation statuses (`processing`, `valid`, `invalid`, `unverified`, `unable_to_check`). Returns customers with a tax registration in any of them.
+     *
+     * @var ?string $taxIdValidationStatus
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=taxIdValidationStatus')]
+    public ?string $taxIdValidationStatus = null;
+
+    /**
      * Opaque cursor from a prior response's nextCursor or previousCursor. Omit for the first page.
      *
      * @var ?string $cursor
@@ -133,6 +141,7 @@ class ListCustomersCustomersGetRequest
      * @param  ?string  $state
      * @param  ?string  $source
      * @param  ?string  $connectionIdQueryParameter
+     * @param  ?string  $taxIdValidationStatus
      * @param  ?string  $cursor
      * @param  ?string  $organizationId
      * @param  ?string  $connectionId
@@ -140,7 +149,7 @@ class ListCustomersCustomersGetRequest
      * @param  ?string  $entitySource
      * @phpstan-pure
      */
-    public function __construct(?\KintsugiTax\SDK\Models\Tenanted\PublicCustomerSortEnum $sort = null, ?\KintsugiTax\SDK\Models\Tenanted\PublicCustomerSortOrder $order = null, ?string $search = null, ?string $country = null, ?string $state = null, ?string $source = null, ?string $connectionIdQueryParameter = null, ?string $cursor = null, ?string $organizationId = null, ?string $connectionId = null, ?string $entityId = null, ?string $entitySource = null, ?int $limit = 50, ?LocalDate $apiVersion = LocalDate::parse('2026-12-12'))
+    public function __construct(?\KintsugiTax\SDK\Models\Tenanted\PublicCustomerSortEnum $sort = null, ?\KintsugiTax\SDK\Models\Tenanted\PublicCustomerSortOrder $order = null, ?string $search = null, ?string $country = null, ?string $state = null, ?string $source = null, ?string $connectionIdQueryParameter = null, ?string $taxIdValidationStatus = null, ?string $cursor = null, ?string $organizationId = null, ?string $connectionId = null, ?string $entityId = null, ?string $entitySource = null, ?int $limit = 50, ?LocalDate $apiVersion = LocalDate::parse('2026-12-12'))
     {
         $this->sort = $sort;
         $this->order = $order;
@@ -149,6 +158,7 @@ class ListCustomersCustomersGetRequest
         $this->state = $state;
         $this->source = $source;
         $this->connectionIdQueryParameter = $connectionIdQueryParameter;
+        $this->taxIdValidationStatus = $taxIdValidationStatus;
         $this->cursor = $cursor;
         $this->organizationId = $organizationId;
         $this->connectionId = $connectionId;

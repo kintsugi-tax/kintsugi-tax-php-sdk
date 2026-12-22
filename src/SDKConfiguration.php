@@ -26,11 +26,11 @@ class SDKConfiguration
 
     public string $openapiDocVersion = '1.0.0';
 
-    public string $sdkVersion = '0.9.0';
+    public string $sdkVersion = '0.9.1';
 
-    public string $genVersion = '2.973.8';
+    public string $genVersion = '2.973.9';
 
-    public string $userAgent = 'speakeasy-sdk/php 0.9.0 2.973.8 1.0.0 kintsugi-tax/tax-platform-sdk';
+    public string $userAgent = 'speakeasy-sdk/php 0.9.1 2.973.9 1.0.0 kintsugi-tax/tax-platform-sdk';
 
     public ?RetryConfig $retryConfig = null;
 

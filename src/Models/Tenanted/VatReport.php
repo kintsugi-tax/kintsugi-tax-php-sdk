@@ -29,7 +29,7 @@ class VatReport
     public string $organizationId;
 
     /**
-     * ISO 3166-1 alpha-2 country code of the filing's country, such as `US`, `CA` or `GB`.
+     * ISO 3166-1 alpha-2 country code of the filing's country, such as `US`, `CA` or `GB`. `ZZ_EU` for an EU-wide filing, such as a Poland IOSS return.
      *
      * @var string $countryCode
      */

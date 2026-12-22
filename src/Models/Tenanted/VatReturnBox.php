@@ -62,6 +62,25 @@ class VatReturnBox
     public ?string $tooltip = null;
 
     /**
+     * Line of the return form this box sits on, so the amounts of one line can be shown together. Set only for the German return. Null for every other return.
+     *
+     * @var ?string $lineNumber
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('lineNumber')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $lineNumber = null;
+
+    /**
+     * Column of the line this box fills: `NET` for the net amount, or `VAT` for the right-hand column. That holds the VAT amount on a calculated line, or the entered value, such as a tick box, on a line the filer fills in. Set only for the German return, null for every other one.
+     *
+     * @var ?\KintsugiTax\SDK\Models\Tenanted\VatReturnBoxColumn $column
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('column')]
+    #[\Speakeasy\Serializer\Annotation\Type('\KintsugiTax\SDK\Models\Tenanted\VatReturnBoxColumn|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?VatReturnBoxColumn $column = null;
+
+    /**
      * False when Kintsugi does not calculate this box. The box then shows 0.00; enter its value in the tax authority's portal.
      *
      * @var ?bool $calculated
@@ -78,9 +97,11 @@ class VatReturnBox
      * @param  int  $sourceTransactionCount
      * @param  ?bool  $calculated
      * @param  ?string  $tooltip
+     * @param  ?string  $lineNumber
+     * @param  ?\KintsugiTax\SDK\Models\Tenanted\VatReturnBoxColumn  $column
      * @phpstan-pure
      */
-    public function __construct(string $boxCode, string $boxLabel, string $amount, string $category, int $sourceTransactionCount, ?string $tooltip = null, ?bool $calculated = true)
+    public function __construct(string $boxCode, string $boxLabel, string $amount, string $category, int $sourceTransactionCount, ?string $tooltip = null, ?string $lineNumber = null, ?VatReturnBoxColumn $column = null, ?bool $calculated = true)
     {
         $this->boxCode = $boxCode;
         $this->boxLabel = $boxLabel;
@@ -88,6 +109,8 @@ class VatReturnBox
         $this->category = $category;
         $this->sourceTransactionCount = $sourceTransactionCount;
         $this->tooltip = $tooltip;
+        $this->lineNumber = $lineNumber;
+        $this->column = $column;
         $this->calculated = $calculated;
     }
 }
