@@ -101,7 +101,7 @@ $sdk = SDK\SDK::builder()
     )
     ->build();
 
-$exemptionCreate = new \KintsugiTax\SDK\Models\V1\ExemptionCreate(
+$v1ExemptionCreate = new \KintsugiTax\SDK\Models\V1\V1ExemptionCreate(
     exemptionType: \KintsugiTax\SDK\Models\V1\ExemptionType::Wholesale,
     jurisdiction: 'CA',
     countryCode: \KintsugiTax\SDK\Models\V1\CountryCodeEnum::Us,
@@ -116,7 +116,7 @@ $exemptionCreate = new \KintsugiTax\SDK\Models\V1\ExemptionCreate(
 );
 
 $response = $sdk->exemptions->create(
-    exemptionCreate: $exemptionCreate,
+    v1ExemptionCreate: $v1ExemptionCreate,
     xOrganizationId: 'org_12345'
 
 );
@@ -128,10 +128,10 @@ if ($response->backendSrcExemptionsSerializersExemptionRead !== null) {
 
 ### Parameters
 
-| Parameter                                                                        | Type                                                                             | Required                                                                         | Description                                                                      | Example                                                                          |
-| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `exemptionCreate`                                                                | [\KintsugiTax\SDK\Models\V1\ExemptionCreate](../../Models/v1/ExemptionCreate.md) | :heavy_check_mark:                                                               | N/A                                                                              |                                                                                  |
-| `xOrganizationId`                                                                | *string*                                                                         | :heavy_check_mark:                                                               | The unique identifier for the organization making the request                    | org_12345                                                                        |
+| Parameter                                                                            | Type                                                                                 | Required                                                                             | Description                                                                          | Example                                                                              |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `v1ExemptionCreate`                                                                  | [\KintsugiTax\SDK\Models\V1\V1ExemptionCreate](../../Models/v1/V1ExemptionCreate.md) | :heavy_check_mark:                                                                   | N/A                                                                                  |                                                                                      |
+| `xOrganizationId`                                                                    | *string*                                                                             | :heavy_check_mark:                                                                   | The unique identifier for the organization making the request                        | org_12345                                                                            |
 
 ### Response
 

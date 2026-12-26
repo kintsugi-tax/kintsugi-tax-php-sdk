@@ -55,7 +55,7 @@ class JurisdictionFormMetadata
     public ?array $helpArticles = null;
 
     /**
-     * Filing frequencies to offer for this jurisdiction. Empty when the full standard set applies.
+     * Filing frequencies the jurisdiction allows for a sales tax account. A use tax account can allow fewer.
      *
      * @var ?array<string> $filingFrequencies
      */

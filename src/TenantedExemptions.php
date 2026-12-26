@@ -474,7 +474,7 @@ class TenantedExemptions
     /**
      * Update an exemption
      *
-     * Update an exemption in the resolved organization. Only the fields you send are applied; send `endDate`, `fein` or `salesTaxId` as `null` to clear it. `customerId`, `exemptionType`, `countryCode` and `jurisdiction` cannot be changed, since they define which exemption this is: create a new exemption instead. An exemption that is or becomes ACTIVE has the transactions it covers requeued for tax recalculation, which happens after this call returns.
+     * Update an exemption in the resolved organization. Only the fields you send are applied, except `status` and `endDate`, which can also follow from other changes (see each field); send `endDate`, `fein` or `salesTaxId` as `null` to clear it. A Regular long-term MPU exemption cannot clear `endDate`. `customerId`, `exemptionType`, `countryCode` and `jurisdiction` cannot be changed, since they define which exemption this is: create a new exemption instead. Sending `reseller` as `true` on an ACTIVE exemption marks its customer a reseller, which can change the `exemptionType` of this and the customer's other active exemptions to `wholesale`. An exemption that is or becomes ACTIVE has the transactions it covers requeued for tax recalculation, which happens after this call returns.
      *
      * @param  \KintsugiTax\SDK\Models\Tenanted\UpdateExemptionExemptionsExemptionIdPatchSecurity  $security
      * @param  \KintsugiTax\SDK\Models\Operations\UpdateExemptionExemptionsExemptionIdPatchRequest  $request

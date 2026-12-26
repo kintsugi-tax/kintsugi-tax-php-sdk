@@ -13,10 +13,10 @@ class CreateExemptionV1ExemptionsPostRequest
 {
     /**
      *
-     * @var \KintsugiTax\SDK\Models\V1\ExemptionCreate $exemptionCreate
+     * @var \KintsugiTax\SDK\Models\V1\V1ExemptionCreate $v1ExemptionCreate
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
-    public \KintsugiTax\SDK\Models\V1\ExemptionCreate $exemptionCreate;
+    public \KintsugiTax\SDK\Models\V1\V1ExemptionCreate $v1ExemptionCreate;
 
     /**
      * The unique identifier for the organization making the request
@@ -27,13 +27,13 @@ class CreateExemptionV1ExemptionsPostRequest
     public ?string $xOrganizationId;
 
     /**
-     * @param  \KintsugiTax\SDK\Models\V1\ExemptionCreate  $exemptionCreate
+     * @param  \KintsugiTax\SDK\Models\V1\V1ExemptionCreate  $v1ExemptionCreate
      * @param  ?string  $xOrganizationId
      * @phpstan-pure
      */
-    public function __construct(\KintsugiTax\SDK\Models\V1\ExemptionCreate $exemptionCreate, ?string $xOrganizationId = null)
+    public function __construct(\KintsugiTax\SDK\Models\V1\V1ExemptionCreate $v1ExemptionCreate, ?string $xOrganizationId = null)
     {
-        $this->exemptionCreate = $exemptionCreate;
+        $this->v1ExemptionCreate = $v1ExemptionCreate;
         $this->xOrganizationId = $xOrganizationId;
     }
 }

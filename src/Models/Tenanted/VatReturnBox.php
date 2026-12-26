@@ -81,6 +81,15 @@ class VatReturnBox
     public ?VatReturnBoxColumn $column = null;
 
     /**
+     * Text this box holds instead of an amount, such as the year or month of a correction line on an IOSS return. The amount is then 0.00. Null for every other box.
+     *
+     * @var ?string $valueText
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('valueText')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $valueText = null;
+
+    /**
      * False when Kintsugi does not calculate this box. The box then shows 0.00; enter its value in the tax authority's portal.
      *
      * @var ?bool $calculated
@@ -99,9 +108,10 @@ class VatReturnBox
      * @param  ?string  $tooltip
      * @param  ?string  $lineNumber
      * @param  ?\KintsugiTax\SDK\Models\Tenanted\VatReturnBoxColumn  $column
+     * @param  ?string  $valueText
      * @phpstan-pure
      */
-    public function __construct(string $boxCode, string $boxLabel, string $amount, string $category, int $sourceTransactionCount, ?string $tooltip = null, ?string $lineNumber = null, ?VatReturnBoxColumn $column = null, ?bool $calculated = true)
+    public function __construct(string $boxCode, string $boxLabel, string $amount, string $category, int $sourceTransactionCount, ?string $tooltip = null, ?string $lineNumber = null, ?VatReturnBoxColumn $column = null, ?string $valueText = null, ?bool $calculated = true)
     {
         $this->boxCode = $boxCode;
         $this->boxLabel = $boxLabel;
@@ -111,6 +121,7 @@ class VatReturnBox
         $this->tooltip = $tooltip;
         $this->lineNumber = $lineNumber;
         $this->column = $column;
+        $this->valueText = $valueText;
         $this->calculated = $calculated;
     }
 }

@@ -176,6 +176,14 @@ class TransactionImportCustomer
     public ?string $externalFriendlyId = null;
 
     /**
+     *
+     * @var ?string $customerGroupId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('customer_group_id')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $customerGroupId = null;
+
+    /**
      * @param  ?\KintsugiTax\SDK\Models\V1\AddressStatus  $addressStatus
      * @param  ?string  $phone
      * @param  ?string  $street1
@@ -195,9 +203,10 @@ class TransactionImportCustomer
      * @param  ?\KintsugiTax\SDK\Models\V1\SourceEnum  $source
      * @param  ?string  $registrationNumber
      * @param  ?string  $externalFriendlyId
+     * @param  ?string  $customerGroupId
      * @phpstan-pure
      */
-    public function __construct(?AddressStatus $addressStatus = null, ?string $phone = null, ?string $street1 = null, ?string $street2 = null, ?string $city = null, ?string $county = null, ?string $state = null, ?string $postalCode = null, ?CountryCodeEnum $country = null, ?string $fullAddress = null, ?string $externalId = null, ?string $name = null, ?string $email = null, ?string $companyName = null, ?string $organizationId = null, ?string $connectionId = null, ?SourceEnum $source = null, ?string $registrationNumber = null, ?string $externalFriendlyId = null)
+    public function __construct(?AddressStatus $addressStatus = null, ?string $phone = null, ?string $street1 = null, ?string $street2 = null, ?string $city = null, ?string $county = null, ?string $state = null, ?string $postalCode = null, ?CountryCodeEnum $country = null, ?string $fullAddress = null, ?string $externalId = null, ?string $name = null, ?string $email = null, ?string $companyName = null, ?string $organizationId = null, ?string $connectionId = null, ?SourceEnum $source = null, ?string $registrationNumber = null, ?string $externalFriendlyId = null, ?string $customerGroupId = null)
     {
         $this->addressStatus = $addressStatus;
         $this->phone = $phone;
@@ -218,5 +227,6 @@ class TransactionImportCustomer
         $this->source = $source;
         $this->registrationNumber = $registrationNumber;
         $this->externalFriendlyId = $externalFriendlyId;
+        $this->customerGroupId = $customerGroupId;
     }
 }
