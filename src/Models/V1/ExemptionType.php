@@ -16,4 +16,7 @@ enum ExemptionType: string
     case Transaction = 'transaction';
     case ReverseCharge = 'reverse_charge';
     case Partial = 'partial';
+    case MpuRegularLongTermPurchase = 'mpu_regular_long_term_purchase';
+    case MpuRegularOneTimePurchase = 'mpu_regular_one_time_purchase';
+    case MpuBlanket = 'mpu_blanket';
 }

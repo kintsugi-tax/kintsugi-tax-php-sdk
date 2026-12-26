@@ -33,24 +33,33 @@ class CreateRegistrationRegistrationsPostResponse
     public \Psr\Http\Message\ResponseInterface $rawResponse;
 
     /**
+     * $headers
+     *
+     * @var array<string, array<string>> $headers
+     */
+    public array $headers;
+
+    /**
      * Successful Response
      *
-     * @var ?\KintsugiTax\SDK\Models\Tenanted\Registration $registration
+     * @var ?\KintsugiTax\SDK\Models\Tenanted\RegistrationCreateResult $registrationCreateResult
      */
-    public ?\KintsugiTax\SDK\Models\Tenanted\Registration $registration = null;
+    public ?\KintsugiTax\SDK\Models\Tenanted\RegistrationCreateResult $registrationCreateResult = null;
 
     /**
      * @param  string  $contentType
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
-     * @param  ?\KintsugiTax\SDK\Models\Tenanted\Registration  $registration
+     * @param  array<string, array<string>>  $headers
+     * @param  ?\KintsugiTax\SDK\Models\Tenanted\RegistrationCreateResult  $registrationCreateResult
      * @phpstan-pure
      */
-    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?\KintsugiTax\SDK\Models\Tenanted\Registration $registration = null)
+    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?\KintsugiTax\SDK\Models\Tenanted\RegistrationCreateResult $registrationCreateResult = null, ?array $headers = [])
     {
         $this->contentType = $contentType;
         $this->statusCode = $statusCode;
         $this->rawResponse = $rawResponse;
-        $this->registration = $registration;
+        $this->headers = $headers;
+        $this->registrationCreateResult = $registrationCreateResult;
     }
 }

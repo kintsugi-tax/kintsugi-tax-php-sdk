@@ -33,7 +33,7 @@ class UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutResponse
     public \Psr\Http\Message\ResponseInterface $rawResponse;
 
     /**
-     * Successfully created physical nexus
+     * Successfully updated physical nexus
      *
      * @var ?\KintsugiTax\SDK\Models\V1\PhysicalNexusRead $physicalNexusRead
      */

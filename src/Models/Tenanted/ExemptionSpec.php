@@ -16,10 +16,9 @@ class ExemptionSpec
      * Scope of the exemption certificate.
      *
      *
-     * ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-     * specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-     * rules. ``PARTIAL`` is a customer exemption for a named certificate form
-     * that reduces tax rather than removing it.
+     * ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+     * sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+     * tax from a named form. California MPU types are Regular or Blanket.
      *
      * @var \KintsugiTax\SDK\Models\Tenanted\PublicExemptionTypeEnum $publicExemptionTypeEnum
      */
@@ -53,6 +52,15 @@ class ExemptionSpec
     #[\Speakeasy\Serializer\Annotation\SerializedName('certificateType')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
     public ?string $certificateType = null;
+
+    /**
+     * In-jurisdiction use share percent for a Regular MPU certificate (greater than 0 and less than 100). Required for Regular MPU types; omit for Blanket and non-MPU.
+     *
+     * @var ?string $jurisdictionUsePercent
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('jurisdictionUsePercent')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $jurisdictionUsePercent = null;
 
     /**
      * Last day the exemption is in force, as YYYY-MM-DD. Omit it, or send `null`, for an exemption that does not expire. Must not precede `startDate`.
@@ -100,7 +108,7 @@ class ExemptionSpec
     public ?string $salesTaxId = null;
 
     /**
-     * Whether the exemption is claimed on the basis of resale.
+     * Whether the exemption is claimed on the basis of resale. When `true` on an ACTIVE exemption, the customer is also marked a reseller and their other active exemptions become `wholesale`.
      *
      * @var ?bool $reseller
      */
@@ -114,6 +122,7 @@ class ExemptionSpec
      * @param  ?bool  $reseller
      * @param  ?\KintsugiTax\SDK\Models\Tenanted\PublicExemptionWriteStatusEnum  $publicExemptionWriteStatusEnum
      * @param  ?string  $certificateType
+     * @param  ?string  $jurisdictionUsePercent
      * @param  ?LocalDate  $endDate
      * @param  ?string  $countryCode
      * @param  ?string  $jurisdiction
@@ -121,12 +130,13 @@ class ExemptionSpec
      * @param  ?string  $salesTaxId
      * @phpstan-pure
      */
-    public function __construct(PublicExemptionTypeEnum $publicExemptionTypeEnum, LocalDate $startDate, ?PublicExemptionWriteStatusEnum $publicExemptionWriteStatusEnum = null, ?string $certificateType = null, ?LocalDate $endDate = null, ?string $countryCode = null, ?string $jurisdiction = null, ?string $fein = null, ?string $salesTaxId = null, ?bool $reseller = false)
+    public function __construct(PublicExemptionTypeEnum $publicExemptionTypeEnum, LocalDate $startDate, ?PublicExemptionWriteStatusEnum $publicExemptionWriteStatusEnum = null, ?string $certificateType = null, ?string $jurisdictionUsePercent = null, ?LocalDate $endDate = null, ?string $countryCode = null, ?string $jurisdiction = null, ?string $fein = null, ?string $salesTaxId = null, ?bool $reseller = false)
     {
         $this->publicExemptionTypeEnum = $publicExemptionTypeEnum;
         $this->startDate = $startDate;
         $this->publicExemptionWriteStatusEnum = $publicExemptionWriteStatusEnum;
         $this->certificateType = $certificateType;
+        $this->jurisdictionUsePercent = $jurisdictionUsePercent;
         $this->endDate = $endDate;
         $this->countryCode = $countryCode;
         $this->jurisdiction = $jurisdiction;

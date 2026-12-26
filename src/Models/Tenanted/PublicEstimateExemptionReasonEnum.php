@@ -23,6 +23,9 @@ enum PublicEstimateExemptionReasonEnum: string
     case Customer = 'CUSTOMER';
     case Wholesale = 'WHOLESALE';
     case PartialCertificate = 'PARTIAL_CERTIFICATE';
+    case MpuRegularLongTermPurchase = 'MPU_REGULAR_LONG_TERM_PURCHASE';
+    case MpuRegularOneTimePurchase = 'MPU_REGULAR_ONE_TIME_PURCHASE';
+    case MpuBlanket = 'MPU_BLANKET';
     case Region = 'REGION';
     case ReverseCharge = 'REVERSE_CHARGE';
     case ZeroRateTax = 'ZERO_RATE_TAX';
