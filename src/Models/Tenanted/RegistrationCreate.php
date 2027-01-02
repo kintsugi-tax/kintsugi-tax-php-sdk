@@ -30,6 +30,16 @@ class RegistrationCreate
     public PublicFilingFrequencyEnum $publicFilingFrequencyEnum;
 
     /**
+     * Which taxes a registration account covers.
+     *
+     * @var ?\KintsugiTax\SDK\Models\Tenanted\PublicTaxTypeEnum $publicTaxTypeEnum
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('taxType')]
+    #[\Speakeasy\Serializer\Annotation\Type('\KintsugiTax\SDK\Models\Tenanted\PublicTaxTypeEnum|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?PublicTaxTypeEnum $publicTaxTypeEnum = null;
+
+    /**
      * State or province code to register in, within `countryCode`. Omit it for a country-level registration.
      *
      * @var ?string $stateCode
@@ -167,6 +177,61 @@ class RegistrationCreate
     public ?string $requestId = null;
 
     /**
+     * Month, 1 to 12, on which each filing period ends, for a filer whose fiscal year is offset from the calendar. Omit it for calendar periods. A jurisdiction or frequency without offset periods is a 400.
+     *
+     * @var ?int $periodEndMonth
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('periodEndMonth')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?int $periodEndMonth = null;
+
+    /**
+     * The organization's tax ID for this jurisdiction, such as a VAT number. It is saved on the organization, and `GET /organization-details` returns it in `taxIds`. It replaces the one for the same country and state. An empty value is ignored. An organization with no business details is a 400.
+     *
+     * @var ?string $taxId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('taxId')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $taxId = null;
+
+    /**
+     * Username for the jurisdiction's portal, up to 200 characters. Surrounding spaces are removed. Stored encrypted and write-only: reveal it through the credentials reveal endpoint.
+     *
+     * @var ?string $username
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('username')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $username = null;
+
+    /**
+     * Password for the jurisdiction's portal, up to 200 characters. Stored exactly as sent, encrypted and write-only: reveal it through the credentials reveal endpoint.
+     *
+     * @var ?string $password
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('password')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $password = null;
+
+    /**
+     * PIN for the jurisdiction's portal, up to 200 characters. Stored encrypted and write-only. It is kept only where the portal uses a PIN, and ignored elsewhere.
+     *
+     * @var ?string $pin
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('pin')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $pin = null;
+
+    /**
+     * Security questions for the jurisdiction's portal. Send at most 10, each question and answer up to 500 characters. Stored encrypted and write-only: reveal them through the credentials reveal endpoint. An empty list stores none.
+     *
+     * @var ?array<\KintsugiTax\SDK\Models\Tenanted\PublicSecurityQuestion> $securityQuestions
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('securityQuestions')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\KintsugiTax\SDK\Models\Tenanted\PublicSecurityQuestion>|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?array $securityQuestions = null;
+
+    /**
      * Values this jurisdiction requires, such as a portal id or a state account code. Names are camelCase and differ by jurisdiction. A jurisdiction that needs none rejects this field. A single local rate date sent here is ignored. Credentials are readable only through the reveal endpoint.
      *
      * @var ?array<string, string|int|bool|null> $jurisdictionSpecificFields
@@ -195,6 +260,24 @@ class RegistrationCreate
     public ?bool $doNotFile = null;
 
     /**
+     * Set true to also file the one period before the first filing period of a US registration. Needs `registrationDate`. If it cannot be filed, the registration is still created and `backFilingNotice` says why. The notice is `null` while that is undecided, such as with an UNKNOWN `filingFrequency`.
+     *
+     * @var ?bool $createBackFiling
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('createBackFiling')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?bool $createBackFiling = null;
+
+    /**
+     * Set true to collect tax now and send the details later. The registration opens in PROCESSING, and `filingFrequency` is then UNKNOWN, or the only frequency the jurisdiction offers. Sending it with `taxType` RETAIL_DELIVERY_FEE is a 400 `invalid_request`.
+     *
+     * @var ?bool $isPreCollecting
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('isPreCollecting')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?bool $isPreCollecting = null;
+
+    /**
      * Discriminates this from an SST or EU OSS registration. Defaults to REGULAR.
      *
      * @var ?string $registrationImportType
@@ -209,6 +292,9 @@ class RegistrationCreate
      * @param  ?string  $registrationImportType
      * @param  ?bool  $autoRegistered
      * @param  ?bool  $doNotFile
+     * @param  ?\KintsugiTax\SDK\Models\Tenanted\PublicTaxTypeEnum  $publicTaxTypeEnum
+     * @param  ?bool  $createBackFiling
+     * @param  ?bool  $isPreCollecting
      * @param  ?string  $stateCode
      * @param  ?string  $stateName
      * @param  ?LocalDate  $registrationDate
@@ -224,13 +310,20 @@ class RegistrationCreate
      * @param  ?string  $salesTaxId
      * @param  ?string  $iorNumber
      * @param  ?string  $requestId
+     * @param  ?int  $periodEndMonth
+     * @param  ?string  $taxId
+     * @param  ?string  $username
+     * @param  ?string  $password
+     * @param  ?string  $pin
+     * @param  ?array<\KintsugiTax\SDK\Models\Tenanted\PublicSecurityQuestion>  $securityQuestions
      * @param  ?array<string, string|int|bool|null>  $jurisdictionSpecificFields
      * @phpstan-pure
      */
-    public function __construct(string $countryCode, PublicFilingFrequencyEnum $publicFilingFrequencyEnum, ?string $stateCode = null, ?string $stateName = null, ?LocalDate $registrationDate = null, ?string $registrationEmail = null, ?LocalDate $createFilingsFrom = null, ?\DateTime $registrationRequested = null, ?\DateTime $registrationCompleted = null, ?\DateTime $deregistrationRequested = null, ?\DateTime $deregistrationCompleted = null, ?PublicRegistrationsRegimeEnum $registrationsRegime = null, ?PublicChangeRegimeStatusEnum $changeRegimeStatus = null, ?string $comment = null, ?string $salesTaxId = null, ?string $iorNumber = null, ?string $requestId = null, ?array $jurisdictionSpecificFields = null, ?bool $autoRegistered = false, ?bool $doNotFile = false, ?string $registrationImportType = 'REGULAR')
+    public function __construct(string $countryCode, PublicFilingFrequencyEnum $publicFilingFrequencyEnum, ?PublicTaxTypeEnum $publicTaxTypeEnum = null, ?string $stateCode = null, ?string $stateName = null, ?LocalDate $registrationDate = null, ?string $registrationEmail = null, ?LocalDate $createFilingsFrom = null, ?\DateTime $registrationRequested = null, ?\DateTime $registrationCompleted = null, ?\DateTime $deregistrationRequested = null, ?\DateTime $deregistrationCompleted = null, ?PublicRegistrationsRegimeEnum $registrationsRegime = null, ?PublicChangeRegimeStatusEnum $changeRegimeStatus = null, ?string $comment = null, ?string $salesTaxId = null, ?string $iorNumber = null, ?string $requestId = null, ?int $periodEndMonth = null, ?string $taxId = null, ?string $username = null, ?string $password = null, ?string $pin = null, ?array $securityQuestions = null, ?array $jurisdictionSpecificFields = null, ?bool $autoRegistered = false, ?bool $doNotFile = false, ?bool $createBackFiling = false, ?bool $isPreCollecting = false, ?string $registrationImportType = 'REGULAR')
     {
         $this->countryCode = $countryCode;
         $this->publicFilingFrequencyEnum = $publicFilingFrequencyEnum;
+        $this->publicTaxTypeEnum = $publicTaxTypeEnum;
         $this->stateCode = $stateCode;
         $this->stateName = $stateName;
         $this->registrationDate = $registrationDate;
@@ -246,9 +339,17 @@ class RegistrationCreate
         $this->salesTaxId = $salesTaxId;
         $this->iorNumber = $iorNumber;
         $this->requestId = $requestId;
+        $this->periodEndMonth = $periodEndMonth;
+        $this->taxId = $taxId;
+        $this->username = $username;
+        $this->password = $password;
+        $this->pin = $pin;
+        $this->securityQuestions = $securityQuestions;
         $this->jurisdictionSpecificFields = $jurisdictionSpecificFields;
         $this->autoRegistered = $autoRegistered;
         $this->doNotFile = $doNotFile;
+        $this->createBackFiling = $createBackFiling;
+        $this->isPreCollecting = $isPreCollecting;
         $this->registrationImportType = $registrationImportType;
     }
 }

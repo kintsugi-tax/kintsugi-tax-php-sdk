@@ -32,10 +32,9 @@ class Exemption
      * Scope of the exemption certificate.
      *
      *
-     * ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-     * specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-     * rules. ``PARTIAL`` is a customer exemption for a named certificate form
-     * that reduces tax rather than removing it.
+     * ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+     * sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+     * tax from a named form. California MPU types are Regular or Blanket.
      *
      * @var \KintsugiTax\SDK\Models\Tenanted\PublicExemptionTypeEnum $publicExemptionTypeEnum
      */
@@ -109,7 +108,7 @@ class Exemption
     public ?string $customerName = null;
 
     /**
-     * Transaction the exemption applies to. `null` when it applies to the customer's transactions generally rather than to one of them.
+     * Transaction the exemption applies to. `null` when it applies to the customer's transactions generally rather than to one of them. For `mpu_regular_one_time_purchase`, `null` means the customer's first committed California digital sale that no other one-time certificate names.
      *
      * @var ?string $transactionId
      */
@@ -125,6 +124,15 @@ class Exemption
     #[\Speakeasy\Serializer\Annotation\SerializedName('certificateType')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
     public ?string $certificateType = null;
+
+    /**
+     * In-jurisdiction use share percent for a Regular MPU certificate (greater than 0 and less than 100). Null for Blanket and non-MPU.
+     *
+     * @var ?string $jurisdictionUsePercent
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('jurisdictionUsePercent')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $jurisdictionUsePercent = null;
 
     /**
      * ISO 3166-1 alpha-2 country code the exemption is scoped to, such as `US`, `CA` or `GB`. `null` when it is not scoped to one country.
@@ -206,6 +214,7 @@ class Exemption
      * @param  ?string  $customerName
      * @param  ?string  $transactionId
      * @param  ?string  $certificateType
+     * @param  ?string  $jurisdictionUsePercent
      * @param  ?string  $countryCode
      * @param  ?string  $jurisdiction
      * @param  ?LocalDate  $endDate
@@ -213,7 +222,7 @@ class Exemption
      * @param  ?\KintsugiTax\SDK\Models\Tenanted\ExemptionCustomer  $customer
      * @phpstan-pure
      */
-    public function __construct(string $id, string $organizationId, PublicExemptionTypeEnum $publicExemptionTypeEnum, PublicExemptionStatusEnum $publicExemptionStatusEnum, LocalDate $startDate, bool $reseller, bool $hasCertificate, ?array $certificates = null, ?string $customerId = null, ?string $customerName = null, ?string $transactionId = null, ?string $certificateType = null, ?string $countryCode = null, ?string $jurisdiction = null, ?LocalDate $endDate = null, ?PublicExemptionSourceEnum $source = null, ?ExemptionCustomer $customer = null, ?string $fein = '', ?string $salesTaxId = '')
+    public function __construct(string $id, string $organizationId, PublicExemptionTypeEnum $publicExemptionTypeEnum, PublicExemptionStatusEnum $publicExemptionStatusEnum, LocalDate $startDate, bool $reseller, bool $hasCertificate, ?array $certificates = null, ?string $customerId = null, ?string $customerName = null, ?string $transactionId = null, ?string $certificateType = null, ?string $jurisdictionUsePercent = null, ?string $countryCode = null, ?string $jurisdiction = null, ?LocalDate $endDate = null, ?PublicExemptionSourceEnum $source = null, ?ExemptionCustomer $customer = null, ?string $fein = '', ?string $salesTaxId = '')
     {
         $this->id = $id;
         $this->organizationId = $organizationId;
@@ -227,6 +236,7 @@ class Exemption
         $this->customerName = $customerName;
         $this->transactionId = $transactionId;
         $this->certificateType = $certificateType;
+        $this->jurisdictionUsePercent = $jurisdictionUsePercent;
         $this->countryCode = $countryCode;
         $this->jurisdiction = $jurisdiction;
         $this->endDate = $endDate;

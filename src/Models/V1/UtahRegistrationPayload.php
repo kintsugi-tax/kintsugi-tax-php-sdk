@@ -308,7 +308,7 @@ class UtahRegistrationPayload
     public ?string $locality = null;
 
     /**
-     * 6-digit Sales Tax PIN from the Utah sales tax license or mailed separately.
+     * 6-character Sales Tax PIN from the Utah sales tax license or mailed separately (letters or digits).
      *
      * @var ?string $pinPlainText
      */

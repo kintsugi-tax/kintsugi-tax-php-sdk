@@ -10,12 +10,12 @@ namespace KintsugiTax\SDK\Models\Tenanted;
 
 use Brick\DateTime\LocalDate;
 /**
- * ExemptionUpdate - Fields accepted when updating an exemption. Send only what you change.
+ * ExemptionUpdate - Fields accepted when updating an exemption.
  *
  *
- * Omitted fields are unchanged. `null` clears only `endDate`, `fein` and
- * `salesTaxId`; `null` on any other field is a 422. A partial exemption's
- * `certificateType` cannot change; create a new exemption instead.
+ * Omitted fields are unchanged, except `status` and `endDate` (see each). `null`
+ * clears only `endDate`, `fein` and `salesTaxId`; on any other field it is a 422.
+ * A partial exemption's `certificateType` cannot change; create a new one instead.
  */
 class ExemptionUpdate
 {
@@ -29,7 +29,7 @@ class ExemptionUpdate
     public ?LocalDate $startDate = null;
 
     /**
-     * Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or `false` to replace.
+     * Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or `false` to replace. Sending `true` on an ACTIVE exemption also marks the customer a reseller and makes their other active exemptions `wholesale`.
      *
      * @var ?bool $reseller
      */

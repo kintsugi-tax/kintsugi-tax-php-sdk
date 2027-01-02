@@ -56,22 +56,22 @@ class Exemptions
      *
      * If set, this operation will use `v1APIKeyHeader` from the global security.
      *
-     * @param  \KintsugiTax\SDK\Models\V1\ExemptionCreate  $exemptionCreate
+     * @param  \KintsugiTax\SDK\Models\V1\V1ExemptionCreate  $v1ExemptionCreate
      * @param  ?string  $xOrganizationId
      * @return \KintsugiTax\SDK\Models\Operations\CreateExemptionV1ExemptionsPostResponse
      * @throws \KintsugiTax\SDK\Models\Errors\APIException
      */
-    public function create(\KintsugiTax\SDK\Models\V1\ExemptionCreate $exemptionCreate, ?string $xOrganizationId = null, ?Options $options = null): Operations\CreateExemptionV1ExemptionsPostResponse
+    public function create(\KintsugiTax\SDK\Models\V1\V1ExemptionCreate $v1ExemptionCreate, ?string $xOrganizationId = null, ?Options $options = null): Operations\CreateExemptionV1ExemptionsPostResponse
     {
         $request = new Operations\CreateExemptionV1ExemptionsPostRequest(
             xOrganizationId: $xOrganizationId,
-            exemptionCreate: $exemptionCreate,
+            v1ExemptionCreate: $v1ExemptionCreate,
         );
         $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
         $url = Utils\Utils::generateUrl($baseUrl, '/v1/exemptions');
         $urlOverride = null;
         $httpOptions = ['http_errors' => false];
-        $body = Utils\Utils::serializeRequestBody($request, 'exemptionCreate', 'json');
+        $body = Utils\Utils::serializeRequestBody($request, 'v1ExemptionCreate', 'json');
         if ($body === null) {
             throw new \Exception('Request body is required');
         }

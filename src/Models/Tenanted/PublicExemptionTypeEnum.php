@@ -13,10 +13,9 @@ namespace KintsugiTax\SDK\Models\Tenanted;
  * Scope of the exemption certificate.
  *
  *
- * ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
- * specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
- * rules. ``PARTIAL`` is a customer exemption for a named certificate form
- * that reduces tax rather than removing it.
+ * ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+ * sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+ * tax from a named form. California MPU types are Regular or Blanket.
  */
 enum PublicExemptionTypeEnum: string
 {
@@ -25,4 +24,7 @@ enum PublicExemptionTypeEnum: string
     case Transaction = 'transaction';
     case ReverseCharge = 'reverse_charge';
     case Partial = 'partial';
+    case MpuRegularLongTermPurchase = 'mpu_regular_long_term_purchase';
+    case MpuRegularOneTimePurchase = 'mpu_regular_one_time_purchase';
+    case MpuBlanket = 'mpu_blanket';
 }

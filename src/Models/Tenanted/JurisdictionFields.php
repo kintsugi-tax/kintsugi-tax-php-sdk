@@ -56,19 +56,31 @@ class JurisdictionFields
     public ?JurisdictionFormMetadata $metadata = null;
 
     /**
+     * What to have ready before importing a registration here. `null` when nothing is recorded, which does not depend on `defaultForm`.
+     *
+     * @var ?\KintsugiTax\SDK\Models\Tenanted\ImportPreparationGuide $importPreparation
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('importPreparation')]
+    #[\Speakeasy\Serializer\Annotation\Type('\KintsugiTax\SDK\Models\Tenanted\ImportPreparationGuide|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?ImportPreparationGuide $importPreparation = null;
+
+    /**
      * @param  string  $countryCode
      * @param  string  $stateCode
      * @param  bool  $defaultForm
      * @param  array<string, mixed>  $jurisdictionFieldsJsonSchema
      * @param  ?\KintsugiTax\SDK\Models\Tenanted\JurisdictionFormMetadata  $metadata
+     * @param  ?\KintsugiTax\SDK\Models\Tenanted\ImportPreparationGuide  $importPreparation
      * @phpstan-pure
      */
-    public function __construct(string $countryCode, string $stateCode, bool $defaultForm, array $jurisdictionFieldsJsonSchema, ?JurisdictionFormMetadata $metadata = null)
+    public function __construct(string $countryCode, string $stateCode, bool $defaultForm, array $jurisdictionFieldsJsonSchema, ?JurisdictionFormMetadata $metadata = null, ?ImportPreparationGuide $importPreparation = null)
     {
         $this->countryCode = $countryCode;
         $this->stateCode = $stateCode;
         $this->defaultForm = $defaultForm;
         $this->jurisdictionFieldsJsonSchema = $jurisdictionFieldsJsonSchema;
         $this->metadata = $metadata;
+        $this->importPreparation = $importPreparation;
     }
 }

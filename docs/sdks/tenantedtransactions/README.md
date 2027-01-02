@@ -393,6 +393,7 @@ $request = new Operations\UpdateTransactionTransactionsTransactionIdPutRequest(
         source: Tenanted\TransactionUpdateSource::Api,
         requiresExemption: new \KintsugiTax\SDK\Models\Tenanted\ExemptionSpec(
             publicExemptionTypeEnum: \KintsugiTax\SDK\Models\Tenanted\PublicExemptionTypeEnum::ReverseCharge,
+            jurisdictionUsePercent: '25.00',
             startDate: LocalDate::parse('2026-01-01'),
             endDate: LocalDate::parse('2026-12-31'),
             countryCode: 'US',

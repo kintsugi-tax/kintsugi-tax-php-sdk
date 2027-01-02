@@ -31,6 +31,34 @@ class OssRegistrationCreate
     public ?PublicOssTypeEnum $publicOssTypeEnum = null;
 
     /**
+     * Username for the jurisdiction's portal, up to 200 characters. Surrounding spaces are removed. Stored encrypted and write-only: reveal it through the credentials reveal endpoint.
+     *
+     * @var ?string $username
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('username')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $username = null;
+
+    /**
+     * Password for the jurisdiction's portal, up to 200 characters. Stored exactly as sent, encrypted and write-only: reveal it through the credentials reveal endpoint.
+     *
+     * @var ?string $password
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('password')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $password = null;
+
+    /**
+     * Security questions for the jurisdiction's portal. Send at most 10, each question and answer up to 500 characters. Stored encrypted and write-only: reveal them through the credentials reveal endpoint. An empty list stores none.
+     *
+     * @var ?array<\KintsugiTax\SDK\Models\Tenanted\PublicSecurityQuestion> $securityQuestions
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('securityQuestions')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\KintsugiTax\SDK\Models\Tenanted\PublicSecurityQuestion>|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?array $securityQuestions = null;
+
+    /**
      * Optional client-minted id for this confirm attempt. When present, duplicate submits of the same gesture can be grouped.
      *
      * @var ?string $requestId
@@ -61,13 +89,19 @@ class OssRegistrationCreate
      * @param  string  $ossMemberStateOfIdentificationCode
      * @param  ?\KintsugiTax\SDK\Models\Tenanted\PublicOssTypeEnum  $publicOssTypeEnum
      * @param  ?bool  $imported
+     * @param  ?string  $username
+     * @param  ?string  $password
+     * @param  ?array<\KintsugiTax\SDK\Models\Tenanted\PublicSecurityQuestion>  $securityQuestions
      * @param  ?string  $requestId
      * @phpstan-pure
      */
-    public function __construct(string $ossMemberStateOfIdentificationCode, ?PublicOssTypeEnum $publicOssTypeEnum = null, ?string $requestId = null, string $registrationImportType = 'OSS', ?bool $imported = false)
+    public function __construct(string $ossMemberStateOfIdentificationCode, ?PublicOssTypeEnum $publicOssTypeEnum = null, ?string $username = null, ?string $password = null, ?array $securityQuestions = null, ?string $requestId = null, string $registrationImportType = 'OSS', ?bool $imported = false)
     {
         $this->ossMemberStateOfIdentificationCode = $ossMemberStateOfIdentificationCode;
         $this->publicOssTypeEnum = $publicOssTypeEnum;
+        $this->username = $username;
+        $this->password = $password;
+        $this->securityQuestions = $securityQuestions;
         $this->requestId = $requestId;
         $this->registrationImportType = $registrationImportType;
         $this->imported = $imported;
