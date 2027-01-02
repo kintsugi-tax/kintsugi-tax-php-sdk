@@ -55,6 +55,8 @@ class TenantedRegistrations
      *
      * Use `POST /registration-preflights` first to see whether an existing registration would cover it
      *
+     * A REGULAR or OSS create can carry the portal sign-in you already hold: `username`, `password`, `securityQuestions`, and on REGULAR a `pin`. A REGULAR create can also carry `accessCode`, `signOnId`, `thirdPartyPassword` or `cdtfaThirdPartyAccessSecurityCode` inside `jurisdictionSpecificFields`, kept only by jurisdictions that ask for them. They are write-only. Anyone who may create the registration may send them. Viewing or changing them afterwards needs the access that `PATCH /registrations/{registrationId}/credentials` needs
+     *
      * An SST registration is write-only on this surface. It records the organization's Streamlined Sales Tax enrollment and sign-in, and unlike a REGULAR or OSS registration it is not returned by `GET /registrations/{registrationId}` or the list
      *
      * @param  \KintsugiTax\SDK\Models\Tenanted\CreateRegistrationRegistrationsPostSecurity  $security
@@ -110,18 +112,30 @@ class TenantedRegistrations
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Tenanted\Registration', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Tenanted\RegistrationCreateResult', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\CreateRegistrationRegistrationsPostResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
                     rawResponse: $httpResponse,
-                    registration: $obj);
+                    registrationCreateResult: $obj);
 
                 return $response;
             } else {
                 throw new \KintsugiTax\SDK\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
             }
         } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '409', '422'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\KintsugiTax\SDK\Models\Tenanted\ErrorEnvelope', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \KintsugiTax\SDK\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['503'])) {
             if (Utils\Utils::matchContentType($contentType, 'application/json')) {
                 $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
 
@@ -237,7 +251,7 @@ class TenantedRegistrations
     /**
      * Get a jurisdiction's registration form
      *
-     * Return the fields a jurisdiction requires on a registration: a JSON Schema plus UI metadata for rendering the form. This is reference data shared by every organization, but a valid credential is still required. The schema's property names match the `jurisdictionSpecificFields` you send on a registration create. When the jurisdiction needs no jurisdiction-specific fields, `defaultForm` is `true`, the schema is an empty object and `metadata` is `null`.
+     * Return the fields a jurisdiction requires on a registration: a JSON Schema plus UI metadata for rendering the form. This is reference data shared by every organization, but a valid credential is still required. The schema's property names match the `jurisdictionSpecificFields` you send on a registration create. When the jurisdiction needs no jurisdiction-specific fields, `defaultForm` is `true`, the schema is an empty object and `metadata` is `null`. `importPreparation` says what to have ready before an import.
      *
      * @param  \KintsugiTax\SDK\Models\Tenanted\GetRegistrationJurisdictionFieldsRegistrationJurisdictionFieldsGetSecurity  $security
      * @param  \KintsugiTax\SDK\Models\Operations\GetRegistrationJurisdictionFieldsRegistrationJurisdictionFieldsGetRequest  $request

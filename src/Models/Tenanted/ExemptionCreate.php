@@ -16,10 +16,9 @@ class ExemptionCreate
      * Scope of the exemption certificate.
      *
      *
-     * ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-     * specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-     * rules. ``PARTIAL`` is a customer exemption for a named certificate form
-     * that reduces tax rather than removing it.
+     * ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+     * sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+     * tax from a named form. California MPU types are Regular or Blanket.
      *
      * @var \KintsugiTax\SDK\Models\Tenanted\PublicExemptionTypeEnum $publicExemptionTypeEnum
      */
@@ -61,6 +60,15 @@ class ExemptionCreate
     #[\Speakeasy\Serializer\Annotation\SerializedName('certificateType')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
     public ?string $certificateType = null;
+
+    /**
+     * In-jurisdiction use share percent for a Regular MPU certificate (greater than 0 and less than 100). Required for Regular MPU types; omit for Blanket and non-MPU.
+     *
+     * @var ?string $jurisdictionUsePercent
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('jurisdictionUsePercent')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $jurisdictionUsePercent = null;
 
     /**
      * Last day the exemption is in force, as YYYY-MM-DD. Omit it, or send `null`, for an exemption that does not expire. Must not precede `startDate`.
@@ -108,7 +116,7 @@ class ExemptionCreate
     public ?string $salesTaxId = null;
 
     /**
-     * Transaction to apply the exemption to. Must belong to the resolved organization; one that does not returns 400. Omit it to exempt the customer's transactions generally.
+     * Transaction to apply the exemption to. Must be in the resolved organization, or the request returns 400. Omit it to exempt the customer's transactions generally. For `mpu_regular_one_time_purchase`, send this customer's California sale in the exemption dates, or omit it to use the first unnamed one.
      *
      * @var ?string $transactionId
      */
@@ -117,7 +125,7 @@ class ExemptionCreate
     public ?string $transactionId = null;
 
     /**
-     * Whether the exemption is claimed on the basis of resale.
+     * Whether the exemption is claimed on the basis of resale. When `true` on an ACTIVE exemption, the customer is also marked a reseller and their other active exemptions become `wholesale`.
      *
      * @var ?bool $reseller
      */
@@ -132,6 +140,7 @@ class ExemptionCreate
      * @param  ?bool  $reseller
      * @param  ?\KintsugiTax\SDK\Models\Tenanted\PublicExemptionWriteStatusEnum  $publicExemptionWriteStatusEnum
      * @param  ?string  $certificateType
+     * @param  ?string  $jurisdictionUsePercent
      * @param  ?LocalDate  $endDate
      * @param  ?string  $countryCode
      * @param  ?string  $jurisdiction
@@ -140,13 +149,14 @@ class ExemptionCreate
      * @param  ?string  $transactionId
      * @phpstan-pure
      */
-    public function __construct(PublicExemptionTypeEnum $publicExemptionTypeEnum, LocalDate $startDate, string $customerId, ?PublicExemptionWriteStatusEnum $publicExemptionWriteStatusEnum = null, ?string $certificateType = null, ?LocalDate $endDate = null, ?string $countryCode = null, ?string $jurisdiction = null, ?string $fein = null, ?string $salesTaxId = null, ?string $transactionId = null, ?bool $reseller = false)
+    public function __construct(PublicExemptionTypeEnum $publicExemptionTypeEnum, LocalDate $startDate, string $customerId, ?PublicExemptionWriteStatusEnum $publicExemptionWriteStatusEnum = null, ?string $certificateType = null, ?string $jurisdictionUsePercent = null, ?LocalDate $endDate = null, ?string $countryCode = null, ?string $jurisdiction = null, ?string $fein = null, ?string $salesTaxId = null, ?string $transactionId = null, ?bool $reseller = false)
     {
         $this->publicExemptionTypeEnum = $publicExemptionTypeEnum;
         $this->startDate = $startDate;
         $this->customerId = $customerId;
         $this->publicExemptionWriteStatusEnum = $publicExemptionWriteStatusEnum;
         $this->certificateType = $certificateType;
+        $this->jurisdictionUsePercent = $jurisdictionUsePercent;
         $this->endDate = $endDate;
         $this->countryCode = $countryCode;
         $this->jurisdiction = $jurisdiction;

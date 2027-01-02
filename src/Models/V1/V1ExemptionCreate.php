@@ -9,7 +9,8 @@ declare(strict_types=1);
 namespace KintsugiTax\SDK\Models\V1;
 
 use Brick\DateTime\LocalDate;
-class ExemptionCreate
+/** V1ExemptionCreate - ``POST /v1/exemptions`` body. MPU writes stay on the tenanted API. */
+class V1ExemptionCreate
 {
     /**
      *

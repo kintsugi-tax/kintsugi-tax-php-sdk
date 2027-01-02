@@ -29,7 +29,7 @@ class SouthCarolinaFields
     public string $scStateTaxId;
 
     /**
-     * South Carolina SID (Single Identification Number): 8 digits assigned by the state for filing returns.
+     * South Carolina SID (Single Identification Number): 7 or 8 digits assigned by the state for filing returns.
      *
      * @var string $scSid
      */
